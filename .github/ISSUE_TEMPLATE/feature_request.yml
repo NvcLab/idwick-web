@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an improvement for nvclab.com
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Summary
+      description: Describe the improvement or translation update you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why would this be useful for visitors?
+    validations:
+      required: false

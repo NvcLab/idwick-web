@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "title": "idwick — Лёгкий Headless-First OIDC Identity Provider на Rust",
+    "description": "Self-hosted, headless-first OpenID Connect (OIDC) Identity Provider и портал аккаунтов на Rust (~25–35 МБ RAM), без самописной криптографии и с опциональным SPA UI."
+  },
+  "common": {
+    "copy": "Копировать",
+    "copied": "Скопировано"
+  },
+  "nav": {
+    "skipToContent": "Перейти к основному содержимому",
+    "primaryLabel": "Основная навигация",
+    "features": "Возможности",
+    "architecture": "Архитектура",
+    "quickstart": "Быстрый старт",
+    "roadmap": "Дорожная карта",
+    "languageLabel": "Переключить язык"
+  },
+  "hero": {
+    "statusPill": "v0.x В активной разработке · MPL-2.0 Open Source",
+    "title": "Лёгкий Headless-First OIDC Identity Provider на Rust",
+    "subtitle": "— это self-hosted OpenID Connect 1.0 / OAuth 2.1 Identity Provider и портал аккаунтов с минимальным потреблением памяти (~25–35 МБ RAM), без Node.js в продакшене, без самописной криптографии и с опциональным встроенным SPA-интерфейсом.",
+    "wipNotice": "Ранний этап и активная разработка v0.x — пока не готов для продакшена. Следите за прогрессом на GitHub.",
+    "ctaGithub": "Открыть на GitHub",
+    "ctaArchitecture": "Архитектура",
+    "ctaRoadmap": "Дорожная карта",
+    "metrics": {
+      "ram": "Целевой расход RAM",
+      "runtime": "JS-рантайм в проде",
+      "crates": "Модульное ядро",
+      "license": "Open Source лицензия"
+    }
+  },
+  "features": {
+    "eyebrow": "Ключевые принципы",
+    "title": "Безопасность, модульность и простой Self-Hosting",
+    "subtitle": "Минимальная поверхность атаки при полной поддержке современных стандартов OIDC 1.0 / OAuth 2.1 и удобной эксплуатации.",
+    "items": {
+      "headless": {
+        "title": "Headless-First API + опциональный UI",
+        "description": "Все потоки OIDC, сессий, профиля и админки описаны в OpenAPI 3.1. Запускайте только бэкенд (SERVE_UI=false) под свой фронтенд или включите встроенный React + Vite SPA в одном distroless-контейнере."
+      },
+      "oidc": {
+        "title": "Строгое ядро OIDC 1.0 и OAuth 2.1",
+        "description": "Discovery, JWKS, Authorization Code с обязательным PKCE (S256), короткоживущие JWT access-токены, ротация refresh-токенов с обнаружением повторного использования и RP-Initiated / Back-Channel Logout."
+      },
+      "crypto": {
+        "title": "Никакой самописной криптографии",
+        "description": "Подпись EdDSA (Ed25519) по умолчанию с готовностью к ES256/RS256, шифрование ключей AES-256-GCM (KEK), Argon2id для паролей, WebAuthn/FIDO2 и constant-time HMAC только на проверенных библиотеках."
+      },
+      "providers": {
+        "title": "Модульный вход и привязка аккаунтов",
+        "description": "Расширяемые трейты IdentityProvider и CredentialFactor: Google, Telegram (Mini App и Widget), Passkeys, Email/Magic Links и 2FA — со строгой привязкой (provider, provider_user_id) без тихого слияния по email."
+      },
+      "selfhost": {
+        "title": "Изолированный дефолт и 0 телеметрии",
+        "description": "Рекомендуемый изолированный Docker Compose (PostgreSQL 18 + Valkey 9 во внутренней сети) или подключение внешней PostgreSQL 16+ и RESP-кеша. Никакой скрытой телеметрии и отправки данных наружу."
+      },
+      "dx": {
+        "title": "Удобство для разработчиков и Ops",
+        "description": "Декларативная конфигурация клиентов, ForwardAuth для Caddy/Nginx/Traefik, встроенный тестер OIDC и админка, Prometheus /metrics без PII, транзакционный audit_logs и тонкие SDK."
+      }
+    }
+  },
+  "architecture": {
+    "eyebrow": "Под капотом",
+    "title": "Модульная гексагональная архитектура",
+    "subtitle": "Спроектирована с первого дня для роста от базового OIDC в v0.1 до Passkeys, RBAC, Webhooks и организаций без переписывания ядра.",
+    "tabs": {
+      "workspace": "6 крейтов",
+      "modes": "Режимы запуска",
+      "security": "Гарантии безопасности"
+    },
+    "layerLabels": {
+      "domain": "Чистый домен",
+      "adapter": "Адаптер",
+      "edge": "HTTP / CLI слой"
+    },
+    "crates": {
+      "core": "Чистые доменные типы, Newtype ID и порты (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider, ClaimsEnricher, AuthPolicy) без I/O.",
+      "crypto": "Подпись JWT (EdDSA/ES256/RS256), ротация JWKS без простоя (active → verify_only → retired), шифрование KEK AES-256-GCM, Argon2id и constant-time HMAC.",
+      "storage": "Репозитории PostgreSQL 16+ на sqlx, транзакционный UnitOfWork, pg_advisory_lock, очистка устаревших записей, Valkey 9 с атомарным GETDEL и in-memory адаптеры для тестов.",
+      "oidc": "OIDC Discovery, кеш JWKS с ETag, /oauth/authorize, /oauth/token, /oauth/userinfo, /oauth/revoke, /oauth/logout и обязательный PKCE S256.",
+      "providers": "Модульные адаптеры внешнего входа (Google OIDC, Telegram Mini App и Widget, GitHub, Discord, кастомный OIDC), изолированные за трейтом IdentityProvider.",
+      "server": "HTTP-сервер Axum, OpenAPI 3.1 (utoipa), ошибки RFC 9457, rate limiting с TRUSTED_PROXIES, опциональная раздача SPA и операционный CLI на clap."
+    },
+    "modes": {
+      "headless": {
+        "badge": "SERVE_UI=false",
+        "title": "Headless-режим (только API)",
+        "description": "Предоставляет чистые OIDC и OpenAPI 3.1 эндпоинты для вашего собственного фронтенда на React, Vue, Next.js или мобильного приложения.",
+        "points": [
+          "Типизированный TypeScript-клиент напрямую из OpenAPI 3.1",
+          "Единый контракт ошибок RFC 9457 Problem Details",
+          "Минимальный расход памяти (~25 МБ RAM)"
+        ]
+      },
+      "bundled": {
+        "badge": "SERVE_UI=true",
+        "title": "Единый контейнер со встроенным SPA",
+        "description": "Раздаёт собранный React + Vite интерфейс входа, согласия, профиля и админки напрямую из Rust-бинарника без Node.js в рантайме.",
+        "points": [
+          "Защищённый non-root distroless-образ с read-only rootfs",
+          "Настройка логотипа, цветов, тёмной темы и мультиязычности",
+          "Изолированный стек PostgreSQL 18 + Valkey 9 из коробки"
+        ]
+      }
+    },
+    "security": {
+      "singleUse": {
+        "title": "Атомарные одноразовые Auth-коды",
+        "description": "Коды авторизации расходуются атомарно через Valkey GETDEL (или SQL UPDATE ... WHERE used_at IS NULL), исключая гонки повторного использования."
+      },
+      "reuseDetection": {
+        "title": "Обнаружение повтора Refresh-токенов",
+        "description": "Каждое обновление ротирует непрозрачный токен внутри семейства; повторная отправка старого токена мгновенно отзывает всё семейство."
+      },
+      "keyRotation": {
+        "title": "Ротация ключей без простоя",
+        "description": "Приватные ключи подписи шифруются версионированными KEK (AES-256-GCM) и плавно переходят через состояния active → verify_only → retired."
+      },
+      "identityBinding": {
+        "title": "Строгая привязка идентичности",
+        "description": "Внешние провайдеры сопоставляются строго по паре (provider, provider_user_id). Аккаунты никогда не склеиваются молча по email, что защищает от угона."
+      },
+      "rateLimit": {
+        "title": "Rate Limiting с учётом прокси",
+        "description": "IP клиента берётся только из доверенных TRUSTED_PROXIES; лимиты работают через Valkey с автоматическим локальным fallback при недоступности кеша."
+      },
+      "noTelemetry": {
+        "title": "Ноль скрытой телеметрии",
+        "description": "Сервер аутентификации никогда не отправляет данные наружу. Наблюдаемость остаётся только у вас: внутренний Prometheus /metrics и audit_logs."
+      }
+    }
+  },
+  "quickstart": {
+    "eyebrow": "Превью Self-Hosting",
+    "title": "Чистая эксплуатация с первого дня",
+    "subtitle": "Превью целевого Docker Compose, документа OIDC Discovery и встроенного CLI, которые выходят в этапах v0.1–v0.2.",
+    "previewBadge": "Превью (v0.x WIP)",
+    "tabs": {
+      "compose": "docker-compose.yml",
+      "discovery": "OIDC Discovery",
+      "cli": "Команды CLI"
+    }
+  },
+  "roadmap": {
+    "eyebrow": "Дорожная карта",
+    "title": "Пошаговый путь к v1.0",
+    "subtitle": "Каждый этап выходит с автоматическими тестами безопасности, чистыми миграциями и без лишнего легаси.",
+    "viewMilestones": "Этапы на GitHub",
+    "status": {
+      "active": "В работе",
+      "planned": "Запланировано",
+      "future": "После 1.0"
+    },
+    "items": {
+      "v01": {
+        "title": "Фундамент и ядро OIDC",
+        "description": "6-крейтовый Cargo workspace, миграции PostgreSQL 16+, адаптеры Valkey 9, ротация ключей EdDSA JWKS, OIDC Core + PKCE S256 + RP-Initiated Logout и тесты безопасности с 1-го дня."
+      },
+      "v02": {
+        "title": "Google Auth, Headless API, админка и SPA",
+        "description": "Вход через Google OIDC, OpenAPI 3.1 + RFC 9457, Admin API и /admin UI, опциональный React + Vite SPA, ForwardAuth, песочница --dev, Prometheus /metrics и релизы в GHCR."
+      },
+      "v03": {
+        "title": "Telegram Auth, связывание и тонкие SDK",
+        "description": "Мульти-бот Telegram Mini App initData и Login Widget, явная привязка/отвязка провайдеров, GitHub/Discord/Apple/кастомный OIDC и тонкие SDK для Python и TypeScript."
+      },
+      "v04": {
+        "title": "Passkeys (WebAuthn / FIDO2)",
+        "description": "Регистрация биометрии и YubiKey в /profile через webauthn-rs, беспарольный вход Conditional UI и отдельный набор security-тестов WebAuthn."
+      },
+      "v05": {
+        "title": "Email, пароли, Magic Links и 2FA",
+        "description": "Опциональный вход по паролю (Argon2id + проверка утечек HIBP), EmailSender (SMTP/API), Magic Links, Email OTP, защита Turnstile/hCaptcha/PoW и 2FA (TOTP + резервные коды)."
+      },
+      "v06": {
+        "title": "Продвинутый OIDC, RBAC и Webhooks",
+        "description": "Client Credentials (M2M), Device Flow, Introspection, ES256/RS256, Custom Claims, RBAC на уровне клиентов, аудит Impersonation, Back-Channel Logout, HMAC Webhooks и OTLP."
+      },
+      "v10": {
+        "title": "Стабильный публичный релиз",
+        "description": "Завершённый продакшен-догфудинг, зелёный CodeQL и регрессионный security-набор, опубликованные бенчмарки RAM/RPS, полная документация по установке и обновлению."
+      },
+      "v20": {
+        "title": "Развитие с сообществом",
+        "description": "Организации и переключение контекста, DPoP (RFC 9449), Token Exchange, адаптивная MFA, ABAC / Actions (CEL/Lua/Wasm), Hot Reload и опциональный адаптер SQLite WAL."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Open Source · MPL-2.0",
+    "title": "Следите за разработкой или участвуйте",
+    "description": "idwick создаётся открыто под лицензией Mozilla Public License 2.0. Изучайте архитектуру, просматривайте задачи v0.1 или поставьте звезду репозиторию, чтобы следить за релизами.",
+    "star": "Звезда на GitHub",
+    "issues": "Открытые Issues",
+    "security": "Политика безопасности"
+  },
+  "footer": {
+    "tagline": "Лёгкий headless-first OIDC Identity Provider на Rust.",
+    "builtBy": "Создано в NvcLab",
+    "architecture": "Архитектура",
+    "roadmap": "Дорожная карта",
+    "security": "Безопасность",
+    "status": "Статус"
+  }
+}

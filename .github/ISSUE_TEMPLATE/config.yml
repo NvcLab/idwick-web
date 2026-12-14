@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: idwick Core Issues & Feature Requests
+    url: https://github.com/NvcLab/idwick/issues
+    about: Report bugs or request features for the idwick Identity Provider itself.
+  - name: Security Vulnerability
+    url: https://github.com/NvcLab/idwick-web/security/advisories/new
+    about: Privately report a security vulnerability in idwick-web.

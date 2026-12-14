@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "title": "idwick — Lightweight Headless-First OIDC Identity Provider in Rust",
+    "description": "Self-hosted, headless-first OpenID Connect (OIDC) Identity Provider and account portal written in Rust (~25–35 MB RAM), with zero custom cryptography and an optional SPA UI."
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "primaryLabel": "Primary navigation",
+    "features": "Features",
+    "architecture": "Architecture",
+    "quickstart": "Quick Start",
+    "roadmap": "Roadmap",
+    "languageLabel": "Switch language"
+  },
+  "hero": {
+    "statusPill": "v0.x Active Development · MPL-2.0 Open Source",
+    "title": "Lightweight, Headless-First OIDC Identity Provider in Rust",
+    "subtitle": "is a self-hosted OpenID Connect 1.0 / OAuth 2.1 Identity Provider and account portal built for low memory (~25–35 MB RAM), zero Node.js runtime, zero custom cryptography, and an optional bundled SPA UI.",
+    "wipNotice": "Early design & active v0.x development — not yet ready for production use. Follow progress on GitHub.",
+    "ctaGithub": "Explore on GitHub",
+    "ctaArchitecture": "Architecture Docs",
+    "ctaRoadmap": "View Roadmap",
+    "metrics": {
+      "ram": "Target RAM Footprint",
+      "runtime": "Production JS Runtime",
+      "crates": "Hexagonal Workspace",
+      "license": "Open Source License"
+    }
+  },
+  "features": {
+    "eyebrow": "Core Design",
+    "title": "Built for Security, Modularity & Self-Hosting",
+    "subtitle": "Minimal surface area without sacrificing modern OIDC 1.0 / OAuth 2.1 capabilities, clean APIs, or operational reliability.",
+    "items": {
+      "headless": {
+        "title": "Headless-First API + Optional UI",
+        "description": "Every OIDC, session, profile, and admin flow is documented via OpenAPI 3.1. Run backend-only (SERVE_UI=false) for a custom frontend, or enable the bundled React + Vite SPA in one distroless container."
+      },
+      "oidc": {
+        "title": "Strict OIDC 1.0 & OAuth 2.1 Core",
+        "description": "Discovery, JWKS, Authorization Code with mandatory PKCE (S256), short-lived JWT access tokens, rotating opaque refresh tokens with family-wide reuse detection, and RP-Initiated / Back-Channel Logout."
+      },
+      "crypto": {
+        "title": "Zero Custom Cryptography",
+        "description": "EdDSA (Ed25519) default signing with ES256/RS256 readiness, AES-256-GCM KEK envelope encryption, Argon2id password hashing, WebAuthn/FIDO2, and constant-time HMAC built strictly on audited crates."
+      },
+      "providers": {
+        "title": "Modular Auth & Account Linking",
+        "description": "Pluggable IdentityProvider and CredentialFactor traits for Google, Telegram (Mini App & Widget), Passkeys, Email/Magic Links, and 2FA — with strict (provider, provider_user_id) binding and zero silent email auto-merge."
+      },
+      "selfhost": {
+        "title": "Isolated Defaults & Zero Telemetry",
+        "description": "Recommended isolated Docker Compose stack (PostgreSQL 18 + Valkey 9 on an internal network) or bring your own PostgreSQL 16+ and RESP cache. Zero phone-home telemetry or hidden trackers."
+      },
+      "dx": {
+        "title": "Developer & Ops Ergonomics",
+        "description": "Declarative client configuration, ForwardAuth for Caddy/Nginx/Traefik, built-in OIDC client tester & Admin UI, Prometheus /metrics without PII labels, transactional audit_logs, and thin SDKs."
+      }
+    }
+  },
+  "architecture": {
+    "eyebrow": "Under the Hood",
+    "title": "Modular Hexagonal Architecture",
+    "subtitle": "Designed from day one to grow from v0.1 OIDC core to Passkeys, RBAC, Webhooks, and Organizations without legacy rewrites.",
+    "tabs": {
+      "workspace": "6-Crate Workspace",
+      "modes": "Deployment Modes",
+      "security": "Security Invariants"
+    },
+    "layerLabels": {
+      "domain": "Pure Domain",
+      "adapter": "Adapter",
+      "edge": "HTTP / CLI Edge"
+    },
+    "crates": {
+      "core": "Pure domain types, Newtype IDs, ports (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider, ClaimsEnricher, AuthPolicy) with zero I/O.",
+      "crypto": "EdDSA/ES256/RS256 JWT signing, zero-downtime JWKS rotation (active → verify_only → retired), AES-256-GCM KEK encryption, Argon2id, constant-time HMAC.",
+      "storage": "PostgreSQL 16+ repositories via sqlx, transactional UnitOfWork, pg_advisory_lock, retention cleanup, and Valkey 9 atomic GETDEL + in-memory test adapters.",
+      "oidc": "OIDC Discovery, JWKS caching with ETag, /oauth/authorize, /oauth/token, /oauth/userinfo, /oauth/revoke, /oauth/logout, and mandatory PKCE S256.",
+      "providers": "Modular external sign-in adapters (Google OIDC, Telegram Mini App & Widget, GitHub, Discord, custom OIDC) isolated behind the IdentityProvider trait.",
+      "server": "Axum HTTP server, OpenAPI 3.1 (utoipa), RFC 9457 error responses, TRUSTED_PROXIES rate limiting, optional static SPA serving, and clap operations CLI."
+    },
+    "modes": {
+      "headless": {
+        "badge": "SERVE_UI=false",
+        "title": "Headless API-Only Mode",
+        "description": "Expose pure OIDC & OpenAPI 3.1 endpoints for your own custom React, Vue, Next.js, or mobile authentication frontend.",
+        "points": [
+          "Typed TypeScript client generated directly from OpenAPI 3.1",
+          "Consistent RFC 9457 Problem Details error contract",
+          "Smallest possible runtime footprint (~25 MB RAM)"
+        ]
+      },
+      "bundled": {
+        "badge": "SERVE_UI=true",
+        "title": "Single-Container Bundled SPA",
+        "description": "Serve the compiled React + Vite login, consent, profile, and admin UI directly from the Rust binary with zero Node.js runtime.",
+        "points": [
+          "Hardened non-root distroless image with read-only rootfs",
+          "Customizable logo, colors, dark theme, and i18n",
+          "Isolated PostgreSQL 18 + Valkey 9 default compose stack"
+        ]
+      }
+    },
+    "security": {
+      "singleUse": {
+        "title": "Atomic Single-Use Auth Codes",
+        "description": "Authorization codes are consumed atomically via Valkey GETDEL (or SQL UPDATE ... WHERE used_at IS NULL), eliminating replay race conditions."
+      },
+      "reuseDetection": {
+        "title": "Refresh Token Reuse Detection",
+        "description": "Every refresh rotates the opaque token inside a token family; presenting a previously rotated token immediately revokes the entire family."
+      },
+      "keyRotation": {
+        "title": "Zero-Downtime Key Rotation",
+        "description": "Private signing keys are encrypted at rest with versioned AES-256-GCM KEKs and transition smoothly across active → verify_only → retired states."
+      },
+      "identityBinding": {
+        "title": "Strict Identity Binding",
+        "description": "External logins match strictly on (provider, provider_user_id). Accounts are never auto-merged silently by email, preventing cross-provider ATO."
+      },
+      "rateLimit": {
+        "title": "Proxy-Aware Rate Limiting",
+        "description": "Client IPs are extracted exclusively from configured TRUSTED_PROXIES, backed by Valkey with an automatic local fallback if cache is degraded."
+      },
+      "noTelemetry": {
+        "title": "Zero Phone-Home Telemetry",
+        "description": "Your identity server never calls home. Observability stays strictly on your infrastructure via internal Prometheus /metrics and transactional audit_logs."
+      }
+    }
+  },
+  "quickstart": {
+    "eyebrow": "Self-Hosting Preview",
+    "title": "Clean Operations From Day One",
+    "subtitle": "Preview of the target Docker Compose deployment, OIDC Discovery document, and built-in operations CLI as v0.1–v0.2 land.",
+    "previewBadge": "Preview (v0.x WIP)",
+    "tabs": {
+      "compose": "docker-compose.yml",
+      "discovery": "OIDC Discovery",
+      "cli": "CLI Commands"
+    }
+  },
+  "roadmap": {
+    "eyebrow": "Public Roadmap",
+    "title": "Incremental Milestones to v1.0",
+    "subtitle": "Every milestone ships with automated security tests, clean migrations, and zero breaking bloat.",
+    "viewMilestones": "Track Milestones on GitHub",
+    "status": {
+      "active": "In Progress",
+      "planned": "Planned",
+      "future": "Post-1.0"
+    },
+    "items": {
+      "v01": {
+        "title": "Foundation & OIDC Core",
+        "description": "6-crate Cargo workspace, PostgreSQL 16+ migrations, Valkey 9 adapters, EdDSA JWKS rotation, OIDC Core + PKCE S256 + RP-Initiated Logout, and Day-1 security test suite."
+      },
+      "v02": {
+        "title": "Google Auth, Headless API, Admin & SPA",
+        "description": "Google OIDC login, OpenAPI 3.1 + RFC 9457, Admin API & /admin UI, optional React + Vite SPA, ForwardAuth, --dev sandbox, Prometheus /metrics, and GHCR releases."
+      },
+      "v03": {
+        "title": "Telegram Auth, Linking & Thin SDKs",
+        "description": "Multi-bot Telegram Mini App initData & Login Widget, explicit account linking/unlinking, GitHub/Discord/Apple/custom OIDC, and thin Python & TypeScript SDKs."
+      },
+      "v04": {
+        "title": "Passkeys (WebAuthn / FIDO2)",
+        "description": "Biometric and YubiKey registration in /profile via webauthn-rs, Conditional UI passwordless sign-in, and dedicated WebAuthn security tests."
+      },
+      "v05": {
+        "title": "Email, Password, Magic Links & 2FA",
+        "description": "Optional Argon2id passwords with HIBP breach checks, SMTP/API EmailSender, Magic Links, Email OTP, Turnstile/hCaptcha/PoW anti-abuse, and TOTP + Backup Codes."
+      },
+      "v06": {
+        "title": "Advanced OIDC, RBAC & Webhooks",
+        "description": "Client Credentials (M2M), Device Flow, Introspection, ES256/RS256, Custom Claims, per-client RBAC, audited Impersonation, Back-Channel Logout, HMAC Webhooks, and OTLP."
+      },
+      "v10": {
+        "title": "Stable Public Release",
+        "description": "Completed production dogfooding, green CodeQL & security regression suite, published RAM/RPS benchmarks, full self-hosting & upgrade docs."
+      },
+      "v20": {
+        "title": "Community-Driven Expansion",
+        "description": "Organizations & context switching, DPoP (RFC 9449), Token Exchange, Adaptive MFA, ABAC / Actions (CEL/Lua/Wasm), Hot Reload, and optional SQLite WAL adapter."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Open Source · MPL-2.0",
+    "title": "Follow Development or Contribute",
+    "description": "idwick is built in the open under the Mozilla Public License 2.0. Inspect the architecture docs, browse v0.1 issues, or star the repository to follow releases.",
+    "star": "Star on GitHub",
+    "issues": "Browse Open Issues",
+    "security": "Security Policy"
+  },
+  "footer": {
+    "tagline": "Lightweight, headless-first OIDC Identity Provider written in Rust.",
+    "builtBy": "Built by NvcLab",
+    "architecture": "Architecture",
+    "roadmap": "Roadmap",
+    "security": "Security",
+    "status": "Status"
+  }
+}
