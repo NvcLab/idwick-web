@@ -45,7 +45,7 @@ export function Navbar() {
             variant="outline"
             className="hidden border-amber-500/35 bg-amber-500/10 font-mono text-[10px] font-medium text-amber-300 sm:inline-flex"
           >
-            v0.1.0 · WIP
+            v0.2.0 · WIP
           </Badge>
         </a>
 

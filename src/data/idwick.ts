@@ -2,6 +2,7 @@ export const LINKS = {
   repo: 'https://github.com/NvcLab/idwick',
   releases: 'https://github.com/NvcLab/idwick/releases',
   releaseV01: 'https://github.com/NvcLab/idwick/releases/tag/v0.1.0',
+  releaseV02: 'https://github.com/NvcLab/idwick/releases/tag/v0.2.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -90,6 +91,7 @@ export const ROADMAP_MILESTONES: {
   key: MilestoneKey;
   version: string;
   status: 'done' | 'active' | 'planned' | 'future';
+  releaseTag?: string;
   releaseUrl?: string;
   tags: string[];
 }[] = [
@@ -97,19 +99,22 @@ export const ROADMAP_MILESTONES: {
     key: 'v01',
     version: 'v0.1',
     status: 'done',
+    releaseTag: 'v0.1.0',
     releaseUrl: LINKS.releaseV01,
     tags: ['6 Crates', 'PostgreSQL 16+', 'Valkey 9', 'EdDSA JWKS', 'PKCE S256', 'CLI'],
   },
   {
     key: 'v02',
     version: 'v0.2',
-    status: 'active',
-    tags: ['Google OIDC', 'OpenAPI 3.1', 'Admin UI', 'React SPA', 'ForwardAuth'],
+    status: 'done',
+    releaseTag: 'v0.2.0',
+    releaseUrl: LINKS.releaseV02,
+    tags: ['Google OIDC', 'OpenAPI 3.1', 'Admin UI', 'React SPA', 'ForwardAuth', 'GHCR'],
   },
   {
     key: 'v03',
     version: 'v0.3',
-    status: 'planned',
+    status: 'active',
     tags: ['Telegram Mini App', 'Account Linking', 'GitHub / Discord', 'Python & TS SDKs'],
   },
   {
@@ -145,15 +150,15 @@ export const ROADMAP_MILESTONES: {
 ];
 
 export const CODE_SNIPPETS = {
-  compose: `# Isolated self-host stack (v0.1.0 OIDC Core · GHCR image lands in v0.2)
+  compose: `# Isolated self-host stack (v0.2.0 · signed multi-arch GHCR image)
 services:
   idwick:
-    build: .
+    image: ghcr.io/nvclab/idwick:v0.2.0
     restart: unless-stopped
     read_only: true
     environment:
       OIDC_ISSUER: https://auth.example.com
-      SERVE_UI: "false" # headless API-only (set "true" for bundled SPA in v0.2+)
+      SERVE_UI: "false" # headless API-only (or "true" for bundled React SPA)
       DATABASE_URL: postgres://idwick:\${POSTGRES_PASSWORD}@postgres:5432/idwick
       VALKEY_URL: redis://valkey:6379
       MASTER_ENCRYPTION_KEY: \${MASTER_ENCRYPTION_KEY}
@@ -202,6 +207,9 @@ idwick doctor
 # Zero-downtime JWKS signing key rotation (active -> verify_only -> retired)
 idwick keys rotate
 
-# Start local sandbox with test tokens & OpenAPI docs (v0.2+)
-idwick serve --dev`,
+# Start local sandbox with mock login & OpenAPI 3.1 docs (/docs)
+idwick serve --dev
+
+# Promote an administrator directly against PostgreSQL
+idwick admin promote alice@example.com`,
 } as const;

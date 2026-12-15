@@ -906,7 +906,9 @@ export function App() {
                                   className="inline-flex items-center gap-1 rounded-full border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300 transition-colors hover:border-emerald-400/70 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                   <CheckCircle2 className="size-3" aria-hidden="true" />
-                                  {t(`roadmap.status.${milestone.status}`)}
+                                  {t('roadmap.status.done', {
+                                    version: milestone.releaseTag ?? milestone.version,
+                                  })}
                                   <ArrowUpRight className="size-3" aria-hidden="true" />
                                 </a>
                               ) : (
