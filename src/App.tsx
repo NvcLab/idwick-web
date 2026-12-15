@@ -912,7 +912,11 @@ export function App() {
                               </Badge>
                             </div>
 
-                            <div className="mt-3.5 flex flex-wrap gap-1.5">
+                            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                              {t(`roadmap.items.${milestone.key}.description`)}
+                            </p>
+
+                            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-3.5">
                               {milestone.tags.map((tag) => (
                                 <span
                                   key={tag}
