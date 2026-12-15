@@ -80,7 +80,7 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
   };
 
   return (
-    <div className="surface-card overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0b0c11]/95">
+    <div className="overflow-hidden rounded-2xl border border-white/9 bg-linear-to-b from-card/90 to-[#0b0c11]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.075),0_14px_36px_-18px_rgba(0,0,0,0.75)]">
       <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.025] px-4 py-2.5">
         <div className="flex items-center gap-3">
           <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">

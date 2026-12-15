@@ -50,6 +50,9 @@ const FEATURE_ICONS: Record<FeatureKey, LucideIcon> = {
   dx: Wrench,
 };
 
+const SURFACE_CARD =
+  'bg-linear-to-b from-card/90 to-background/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.075),0_14px_36px_-18px_rgba(0,0,0,0.75)]';
+
 const FADE_UP = {
   initial: { opacity: 0, y: 12 },
   whileInView: { opacity: 1, y: 0 },
@@ -128,7 +131,10 @@ export function App() {
                   {group.crates.map((crate) => (
                     <div
                       key={crate.key}
-                      className="surface-card flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] p-4"
+                      className={cn(
+                        SURFACE_CARD,
+                        'flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] p-4',
+                      )}
                     >
                       <div>
                         <span
@@ -173,7 +179,8 @@ export function App() {
                 <div
                   key={mode}
                   className={cn(
-                    'surface-card relative flex flex-col justify-between overflow-hidden rounded-xl border p-6',
+                    SURFACE_CARD,
+                    'relative flex flex-col justify-between overflow-hidden rounded-xl border p-6',
                     isHeadless ? 'border-amber-500/30' : 'border-white/[0.08]',
                   )}
                 >
@@ -222,7 +229,10 @@ export function App() {
             {SECURITY_INVARIANTS.map((item) => (
               <div
                 key={item}
-                className="surface-card rounded-xl border border-white/[0.08] p-5 transition-colors hover:border-amber-500/30"
+                className={cn(
+                  SURFACE_CARD,
+                  'rounded-xl border border-white/[0.08] p-5 transition-colors hover:border-amber-500/30',
+                )}
               >
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-amber-500/25 bg-amber-500/10 text-amber-400">
@@ -280,14 +290,13 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip text-foreground">
-        {/* Full-page layered atmospheric background */}
+        {/* Full-page layered atmospheric background (pure Tailwind CSS 4) */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         >
-          <div className="bg-aurora-idwick absolute inset-0" />
-          <div className="bg-site-grid absolute inset-0" />
-          <div className="bg-site-noise absolute inset-0 opacity-[0.035]" />
+          <div className="absolute inset-0 bg-[radial-gradient(60%_48%_at_16%_0%,rgba(245,158,11,0.22),transparent_68%),radial-gradient(52%_44%_at_88%_24%,rgba(234,88,12,0.18),transparent_70%),radial-gradient(58%_46%_at_46%_85%,rgba(99,102,241,0.14),transparent_74%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_90%_75%_at_50%_30%,#000_30%,transparent_100%)]" />
         </div>
 
         <div className="relative z-10">
@@ -330,7 +339,7 @@ export function App() {
                       />
                     </a>
 
-                    <h1 className="mt-6 bg-gradient-to-b from-white via-zinc-100 to-amber-100/75 bg-clip-text text-balance text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+                    <h1 className="mt-6 bg-linear-to-b from-white via-zinc-100 to-amber-100/75 bg-clip-text text-balance text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                       {t('hero.title')}
                     </h1>
 
@@ -389,14 +398,19 @@ export function App() {
                     transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                     className="hidden lg:col-span-4 lg:flex lg:justify-end"
                   >
-                    <div className="surface-card relative flex w-full max-w-[290px] flex-col items-center rounded-3xl border border-amber-500/25 p-7">
+                    <div
+                      className={cn(
+                        SURFACE_CARD,
+                        'relative flex w-full max-w-[290px] flex-col items-center rounded-3xl border border-amber-500/25 p-7',
+                      )}
+                    >
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/65 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/65 to-transparent"
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-b from-amber-500/[0.11] via-transparent to-orange-600/[0.06]"
+                        className="pointer-events-none absolute inset-0 rounded-3xl bg-linear-to-b from-amber-500/[0.11] via-transparent to-orange-600/[0.06]"
                       />
 
                       <div className="relative flex size-44 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0B1020]/90 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
@@ -428,7 +442,10 @@ export function App() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className="surface-card mt-14 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+                  className={cn(
+                    SURFACE_CARD,
+                    'mt-14 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] sm:grid-cols-4 sm:divide-x sm:divide-y-0',
+                  )}
                 >
                   {HERO_METRICS.map((metric) => (
                     <div
@@ -454,7 +471,7 @@ export function App() {
             {/* Features Bento */}
             <section
               id="features"
-              className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+              className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
             >
               <motion.div
                 {...FADE_UP}
@@ -487,11 +504,14 @@ export function App() {
                         delay: index * 0.04,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="surface-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] p-6 transition-[border-color,box-shadow,background-color] duration-300 hover:border-amber-500/40"
+                      className={cn(
+                        SURFACE_CARD,
+                        'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] p-6 transition-[border-color,box-shadow,background-color] duration-300 hover:border-amber-500/40',
+                      )}
                     >
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       />
 
                       <div>
@@ -526,7 +546,7 @@ export function App() {
             {/* Architecture — KokonutUI SmoothTab */}
             <section
               id="architecture"
-              className="border-t border-border/60 bg-white/[0.01]"
+              className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
             >
               <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
                 <motion.div
@@ -562,7 +582,7 @@ export function App() {
             {/* Quick Start Preview — KokonutUI SmoothTab + Upgraded Terminal CodeBlock */}
             <section
               id="quickstart"
-              className="border-t border-border/60"
+              className="scroll-mt-24 border-t border-border/60"
             >
               <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
                 <motion.div
@@ -606,7 +626,7 @@ export function App() {
             {/* Roadmap — Vertical Interactive Timeline */}
             <section
               id="roadmap"
-              className="border-t border-border/60 bg-white/[0.01]"
+              className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
             >
               <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
                 <motion.div
@@ -636,7 +656,7 @@ export function App() {
                   {t('roadmap.subtitle')}
                 </p>
 
-                <ol className="relative mt-10 space-y-4 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-px before:bg-gradient-to-b before:from-amber-400/70 before:via-white/15 before:to-transparent">
+                <ol className="relative mt-10 space-y-4 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-px before:bg-linear-to-b before:from-amber-400/70 before:via-white/15 before:to-transparent">
                   {ROADMAP_MILESTONES.map((milestone, index) => {
                     const isActive = milestone.status === 'active';
                     const isFuture = milestone.status === 'future';
@@ -672,7 +692,8 @@ export function App() {
 
                         <div
                           className={cn(
-                            'surface-card rounded-2xl border p-5 transition-colors',
+                            SURFACE_CARD,
+                            'rounded-2xl border p-5 transition-colors',
                             isActive
                               ? 'border-amber-500/45 shadow-[0_0_36px_-18px_rgba(249,179,28,0.35)]'
                               : 'border-white/[0.08] hover:border-white/15',
@@ -724,11 +745,14 @@ export function App() {
             <section className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
               <motion.div
                 {...FADE_UP}
-                className="surface-card relative overflow-hidden rounded-3xl border border-amber-500/30 p-8 sm:p-10"
+                className={cn(
+                  SURFACE_CARD,
+                  'relative overflow-hidden rounded-3xl border border-amber-500/30 p-8 sm:p-10',
+                )}
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/65 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/65 to-transparent"
                 />
                 <div
                   aria-hidden="true"
