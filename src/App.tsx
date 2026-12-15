@@ -279,41 +279,33 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      <div className="relative min-h-screen overflow-x-clip text-foreground">
         {/* Full-page layered atmospheric background */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         >
           <div className="bg-aurora-idwick absolute inset-0" />
           <div className="bg-site-grid absolute inset-0" />
-          <div className="bg-site-noise absolute inset-0 opacity-[0.03]" />
+          <div className="bg-site-noise absolute inset-0 opacity-[0.035]" />
         </div>
 
-        <Navbar />
+        <div className="relative z-10">
+          <Navbar />
 
-        <ScrollIndex scroller="window" selector="h2">
-          <main id="main-content">
-            {/* Hero */}
-            <section className="relative overflow-hidden border-b border-border/70">
-              {/* KokonutUI TopoBackground behind Hero */}
-              <div
-                aria-hidden="true"
-                className="topo-field-mask pointer-events-none absolute inset-0 -z-10 opacity-60"
-              >
+          <ScrollIndex scroller="window" selector="h2">
+            <main id="main-content">
+              {/* Hero */}
+              <section className="relative overflow-hidden border-b border-border/70">
                 <TopoBackground
-                  className="size-full bg-transparent"
+                  className="min-h-0 block bg-transparent text-amber-300/80 dark:bg-transparent dark:text-amber-300/80"
                   interval={0.14}
-                  speed={0.4}
-                  interactive={false}
+                  speed={0.45}
+                  interactive
                   seed={17}
                   labels={false}
                 >
-                  {null}
-                </TopoBackground>
-              </div>
-
-              <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+                  <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-14 text-foreground sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
                 <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                   <motion.div
                     initial={{ opacity: 0, y: 12 }}
@@ -454,9 +446,10 @@ export function App() {
                       </dd>
                     </div>
                   ))}
-                </motion.dl>
-              </div>
-            </section>
+                  </motion.dl>
+                  </div>
+                </TopoBackground>
+              </section>
 
             {/* Features Bento */}
             <section
@@ -858,7 +851,8 @@ export function App() {
               </span>
             </div>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     </MotionConfig>
   );
