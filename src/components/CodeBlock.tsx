@@ -1,15 +1,73 @@
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Terminal } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/lib/utils';
 
 interface CodeBlockProps {
   title: string;
   code: string;
 }
 
+function renderLine(line: string) {
+  const trimmed = line.trimStart();
+
+  // Comments
+  if (trimmed.startsWith('#')) {
+    return <span className="text-zinc-500">{line}</span>;
+  }
+
+  // HTTP request line
+  if (trimmed.startsWith('GET ') || trimmed.startsWith('Host:')) {
+    const [head, ...rest] = line.split(' ');
+    return (
+      <>
+        <span className="font-semibold text-amber-300">{head}</span>
+        {rest.length > 0 && <span className="text-zinc-200"> {rest.join(' ')}</span>}
+      </>
+    );
+  }
+
+  // CLI command line
+  if (trimmed.startsWith('idwick ')) {
+    const [bin, sub, ...rest] = line.split(' ');
+    return (
+      <>
+        <span className="text-amber-400">$ </span>
+        <span className="font-semibold text-zinc-100">{bin}</span>{' '}
+        <span className="text-amber-200">{sub}</span>
+        {rest.length > 0 && <span className="text-zinc-300"> {rest.join(' ')}</span>}
+      </>
+    );
+  }
+
+  // JSON or YAML key: value
+  const keyMatch = /^(\s*)("?[\w.-]+"?)(\s*:\s*)(.*)$/.exec(line);
+  if (keyMatch) {
+    const [, indent, key, sep, value] = keyMatch;
+    const isJsonKey = key.startsWith('"');
+    const commentIdx = !isJsonKey ? value.indexOf(' #') : -1;
+    const mainVal = commentIdx >= 0 ? value.slice(0, commentIdx) : value;
+    const comment = commentIdx >= 0 ? value.slice(commentIdx) : '';
+
+    return (
+      <>
+        <span>{indent}</span>
+        <span className={cn(isJsonKey ? 'text-amber-200' : 'text-sky-300')}>{key}</span>
+        <span className="text-zinc-500">{sep}</span>
+        <span className="text-emerald-300/90">{mainVal}</span>
+        {comment && <span className="text-zinc-500">{comment}</span>}
+      </>
+    );
+  }
+
+  return <span className="text-zinc-200">{line}</span>;
+}
+
 export function CodeBlock({ title, code }: CodeBlockProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
+
+  const lines = code.split('\n');
 
   const handleCopy = async () => {
     try {
@@ -22,15 +80,27 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border/80 bg-[#0d0e14]/90 backdrop-blur-md">
-      <div className="flex items-center justify-between border-b border-border/70 bg-card/50 px-4 py-2.5">
-        <span className="font-mono text-xs text-muted-foreground" translate="no">
-          {title}
-        </span>
+    <div className="surface-card overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0b0c11]/95">
+      <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.025] px-4 py-2.5">
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+          </div>
+          <span
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground"
+            translate="no"
+          >
+            <Terminal className="size-3.5 text-amber-400/80" aria-hidden="true" />
+            {title}
+          </span>
+        </div>
+
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-amber-500/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-background/70 px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-amber-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {copied ? (
             <>
@@ -45,8 +115,21 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-200 sm:text-[13px]">
-        <code translate="no">{code}</code>
+
+      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+        <code translate="no" className="block min-w-max">
+          {lines.map((line, index) => (
+            <div key={index} className="flex gap-4 rounded px-1 hover:bg-white/[0.02]">
+              <span
+                aria-hidden="true"
+                className="w-5 shrink-0 select-none text-right text-zinc-600 tabular-nums"
+              >
+                {index + 1}
+              </span>
+              <span className="whitespace-pre">{renderLine(line)}</span>
+            </div>
+          ))}
+        </code>
       </pre>
     </div>
   );
