@@ -774,44 +774,7 @@ export function App() {
                     </a>
                   </motion.div>
 
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                    {t('roadmap.subtitle')}
-                  </p>
-
-                  {/* Quick version jump strip */}
-                  <div
-                    className="mt-7 flex flex-wrap items-center gap-1.5"
-                    translate="no"
-                  >
-                    {ROADMAP_MILESTONES.map((m) => {
-                      const isActive = m.status === 'active';
-                      const isStable = m.key === 'v10';
-                      return (
-                        <a
-                          key={m.key}
-                          href={`#milestone-${m.key}`}
-                          className={cn(
-                            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                            isActive
-                              ? 'border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
-                              : isStable
-                                ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
-                                : 'border-white/[0.08] bg-white/[0.025] text-muted-foreground hover:border-white/20 hover:text-foreground',
-                          )}
-                        >
-                          {isActive && (
-                            <span className="size-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-                          )}
-                          {isStable && (
-                            <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                          )}
-                          {m.version}
-                        </a>
-                      );
-                    })}
-                  </div>
-
-                  <ol className="relative mt-8 space-y-5 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-linear-to-b before:from-amber-400/80 before:via-white/15 before:to-transparent sm:before:left-[87px]">
+                  <ol className="relative mt-10 space-y-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-linear-to-b before:from-amber-400/80 before:via-white/15 before:to-transparent sm:before:left-[87px]">
                     {ROADMAP_MILESTONES.map((milestone, index) => {
                       const isActive = milestone.status === 'active';
                       const isStable = milestone.key === 'v10';
@@ -949,11 +912,7 @@ export function App() {
                               </Badge>
                             </div>
 
-                            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                              {t(`roadmap.items.${milestone.key}.description`)}
-                            </p>
-
-                            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-3.5">
+                            <div className="mt-3.5 flex flex-wrap gap-1.5">
                               {milestone.tags.map((tag) => (
                                 <span
                                   key={tag}
