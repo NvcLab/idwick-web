@@ -24,29 +24,39 @@ function syncDocumentMetadata(lng: SupportedLanguage) {
   }
 }
 
+const isBrowser = typeof window !== 'undefined';
+
+if (isBrowser) {
+  i18n.use(LanguageDetector);
+}
+
 void i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources: {
       en: { translation: en },
       ru: { translation: ru },
     },
+    lng: isBrowser ? undefined : 'en',
     fallbackLng: 'en',
     supportedLngs: [...SUPPORTED_LANGUAGES],
     load: 'languageOnly',
     interpolation: {
       escapeValue: false,
     },
-    detection: {
-      order: ['querystring', 'localStorage', 'navigator'],
-      lookupQuerystring: 'lang',
-      lookupLocalStorage: 'idwick-lang',
-      caches: ['localStorage'],
-    },
+    detection: isBrowser
+      ? {
+          order: ['querystring', 'localStorage', 'navigator'],
+          lookupQuerystring: 'lang',
+          lookupLocalStorage: 'idwick-lang',
+          caches: ['localStorage'],
+        }
+      : undefined,
   })
   .then(() => {
-    syncDocumentMetadata(normalizeLanguage(i18n.resolvedLanguage));
+    if (isBrowser) {
+      syncDocumentMetadata(normalizeLanguage(i18n.resolvedLanguage));
+    }
   });
 
 i18n.on('languageChanged', (lng) => {

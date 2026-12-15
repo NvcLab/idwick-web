@@ -77,9 +77,18 @@ func main() {
 		}
 
 		if info, err := fs.Stat(staticFS, cleanPath); err == nil && !info.IsDir() {
-			if strings.HasPrefix(cleanPath, "assets/") {
+			switch {
+			case strings.HasPrefix(cleanPath, "assets/"):
 				w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
-			} else {
+			case strings.HasPrefix(cleanPath, "brand/"),
+				strings.HasSuffix(cleanPath, ".svg"),
+				strings.HasSuffix(cleanPath, ".png"),
+				strings.HasSuffix(cleanPath, ".ico"),
+				strings.HasSuffix(cleanPath, ".webp"):
+				w.Header().Set("Cache-Control", "public, max-age=2592000")
+			case cleanPath == "robots.txt":
+				w.Header().Set("Cache-Control", "public, max-age=86400")
+			default:
 				w.Header().Set("Cache-Control", "public, max-age=3600")
 			}
 			fileServer.ServeHTTP(w, r)

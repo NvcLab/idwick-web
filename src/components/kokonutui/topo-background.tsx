@@ -35,7 +35,7 @@ export interface TopoBackgroundProps {
 
 // Distance between field samples, in CSS px. Contours are traced through
 // this grid, so it trades smoothness for work per frame.
-const CELL = 12;
+const CELL = 16;
 // Width of a hill in the terrain, in px.
 const TERRAIN_SCALE = 360;
 // Every fifth line is an index contour, drawn heavier, as on a real map.
@@ -54,8 +54,8 @@ const RIPPLE_WIDTH = 42;
 const RIPPLE_HEIGHT = 0.2;
 // Distance between the crests of the wave train, in px.
 const RIPPLE_WAVELENGTH = 96;
-// When nothing is moving but the drift, a frame every 33ms is plenty.
-const IDLE_FRAME_MS = 33;
+// When nothing is moving but the drift, a frame every 50ms (~20fps) is plenty.
+const IDLE_FRAME_MS = 50;
 // Elevation labels: one per slot of this size at most (px), riding along
 // with the terrain. Elevation of level n is BASE + n * STEP metres, so the
 // index contours read as round hundreds.
@@ -440,7 +440,9 @@ export default function TopoBackground({
       rows = Math.ceil(height / CELL) + 1;
       field = new Float32Array(cols * rows);
       color = getComputedStyle(canvas).color;
-      measureContent();
+      if (labels) {
+        measureContent();
+      }
     };
 
     const sample = (now: number) => {
@@ -599,34 +601,31 @@ export default function TopoBackground({
       }
     };
 
-    // Follow light and dark mode without asking the app for a theme. The
-    // check only runs while the map is on screen.
-    let colorTimer = 0;
-    const checkColor = () => {
-      const next = getComputedStyle(canvas).color;
-      if (next !== color) {
-        color = next;
-        if (reduceMotion || !raf) {
-          paint(performance.now());
-        }
-      }
-    };
-    const watchColor = () => {
-      if (visible && !colorTimer) {
-        checkColor();
-        colorTimer = window.setInterval(checkColor, 500);
-      } else if (!visible && colorTimer) {
-        window.clearInterval(colorTimer);
-        colorTimer = 0;
-      }
+    let cancelled = false;
+    let initTimer = 0;
+    let initIdle = 0;
+
+    const initPaint = () => {
+      if (cancelled) return;
+      resize();
+      paint(performance.now());
+      canvas.style.opacity = "1";
+      start();
     };
 
-    resize();
-    paint(performance.now());
-    canvas.style.opacity = "1";
-    start();
+    const ric = window.requestIdleCallback as
+      | ((cb: IdleRequestCallback, opts?: IdleRequestOptions) => number)
+      | undefined;
+    const cic = window.cancelIdleCallback as ((id: number) => void) | undefined;
+
+    if (typeof ric === "function") {
+      initIdle = ric(initPaint, { timeout: 250 });
+    } else {
+      initTimer = window.setTimeout(initPaint, 120);
+    }
 
     const resizeObserver = new ResizeObserver(() => {
+      if (!width) return;
       resize();
       paint(performance.now());
     });
@@ -637,8 +636,7 @@ export default function TopoBackground({
     let onScreen = true;
     const updateVisible = () => {
       visible = onScreen && document.visibilityState === "visible";
-      watchColor();
-      if (visible) {
+      if (visible && width) {
         start();
       }
     };
@@ -648,7 +646,6 @@ export default function TopoBackground({
     });
     intersection.observe(root);
     document.addEventListener("visibilitychange", updateVisible);
-    watchColor();
 
     const local = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -694,11 +691,17 @@ export default function TopoBackground({
     }
 
     return () => {
+      cancelled = true;
+      if (initIdle && typeof cic === "function") {
+        cic(initIdle);
+      }
+      if (initTimer) {
+        window.clearTimeout(initTimer);
+      }
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersection.disconnect();
       document.removeEventListener("visibilitychange", updateVisible);
-      window.clearInterval(colorTimer);
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointerdown", onDown);

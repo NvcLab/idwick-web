@@ -13,7 +13,7 @@ function renderLine(line: string) {
 
   // Comments
   if (trimmed.startsWith('#')) {
-    return <span className="text-zinc-500">{line}</span>;
+    return <span className="text-zinc-400">{line}</span>;
   }
 
   // HTTP request line
@@ -53,9 +53,9 @@ function renderLine(line: string) {
       <>
         <span>{indent}</span>
         <span className={cn(isJsonKey ? 'text-amber-200' : 'text-sky-300')}>{key}</span>
-        <span className="text-zinc-500">{sep}</span>
+        <span className="text-zinc-400">{sep}</span>
         <span className="text-emerald-300/90">{mainVal}</span>
-        {comment && <span className="text-zinc-500">{comment}</span>}
+        {comment && <span className="text-zinc-400">{comment}</span>}
       </>
     );
   }
@@ -101,7 +101,7 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
           type="button"
           onClick={handleCopy}
           aria-live="polite"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-background/70 px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-amber-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-white/[0.09] bg-background/70 px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-amber-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {copied ? (
             <>
@@ -117,7 +117,12 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
         </button>
       </div>
 
-      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+      <pre
+        tabIndex={0}
+        role="region"
+        aria-label={title}
+        className="overflow-x-auto p-4 font-mono text-xs leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:text-[13px]"
+      >
         <code translate="no" className="block min-w-max">
           {lines.map((line, index) => (
             <div key={index} className="flex gap-4 rounded px-1 hover:bg-white/[0.02]">

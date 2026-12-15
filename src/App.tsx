@@ -18,7 +18,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { MotionConfig, motion } from 'motion/react';
+import { LazyMotion, MotionConfig, domAnimation, m } from 'motion/react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CodeBlock } from '@/components/CodeBlock';
@@ -348,7 +348,8 @@ export function App() {
   ];
 
   return (
-    <MotionConfig reducedMotion="user">
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip text-foreground">
         {/* Full-page layered atmospheric background (pure Tailwind CSS 4) */}
         <div
@@ -376,12 +377,7 @@ export function App() {
                 >
                   <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-14 text-foreground sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
                     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-                      <motion.div
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-                        className="min-w-0 lg:col-span-7"
-                      >
+                      <div className="min-w-0 lg:col-span-7">
                         <a
                           href={LINKS.milestones}
                           target="_blank"
@@ -450,15 +446,10 @@ export function App() {
                             {t('hero.ctaRoadmap')}
                           </a>
                         </div>
-                      </motion.div>
+                      </div>
 
                       {/* Runtime Spec Preview Panel */}
-                      <motion.div
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.52, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        className="min-w-0 lg:col-span-5"
-                      >
+                      <div className="min-w-0 lg:col-span-5">
                         <div
                           className={cn(
                             SURFACE_CARD,
@@ -480,10 +471,10 @@ export function App() {
                               <span className="flex size-7 items-center justify-center rounded-lg border border-amber-500/30 bg-[#0B1020] p-1">
                                 <img
                                   src="/brand/idwick.svg"
-                                  alt="idwick emblem"
+                                  alt=""
+                                  aria-hidden="true"
                                   width={24}
                                   height={24}
-                                  fetchPriority="high"
                                   className="size-full object-contain"
                                 />
                               </span>
@@ -541,14 +532,11 @@ export function App() {
                             )}
                           </div>
                         </div>
-                      </motion.div>
+                      </div>
                     </div>
 
                     {/* Segmented Metric Bar */}
-                    <motion.dl
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    <dl
                       className={cn(
                         SURFACE_CARD,
                         'mt-14 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] sm:grid-cols-4 sm:divide-x sm:divide-y-0',
@@ -570,7 +558,7 @@ export function App() {
                           </dd>
                         </div>
                       ))}
-                    </motion.dl>
+                    </dl>
                   </div>
                 </TopoBackground>
               </section>
@@ -580,7 +568,7 @@ export function App() {
                 id="features"
                 className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
               >
-                <motion.div
+                <m.div
                   {...FADE_UP}
                   className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
                 >
@@ -595,14 +583,14 @@ export function App() {
                   <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                     {t('features.subtitle')}
                   </p>
-                </motion.div>
+                </m.div>
 
                 <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
                   {orderedFeatures.map((feature, index) => {
                     const Icon = FEATURE_ICONS[feature.key];
                     const isFeatured = feature.key === 'headless' || feature.key === 'providers';
                     return (
-                      <motion.article
+                      <m.article
                         key={feature.key}
                         initial={{ opacity: 0, y: 14 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -659,7 +647,7 @@ export function App() {
                             </span>
                           ))}
                         </div>
-                      </motion.article>
+                      </m.article>
                     );
                   })}
                 </div>
@@ -671,7 +659,7 @@ export function App() {
                 className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
               >
                 <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                  <motion.div
+                  <m.div
                     {...FADE_UP}
                     className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
                   >
@@ -686,7 +674,7 @@ export function App() {
                     <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                       {t('architecture.subtitle')}
                     </p>
-                  </motion.div>
+                  </m.div>
 
                   <div className="mt-10">
                     <SmoothTab
@@ -707,7 +695,7 @@ export function App() {
                 className="scroll-mt-24 border-t border-border/60"
               >
                 <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                  <motion.div
+                  <m.div
                     {...FADE_UP}
                     className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
                   >
@@ -730,7 +718,7 @@ export function App() {
                     <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                       {t('quickstart.subtitle')}
                     </p>
-                  </motion.div>
+                  </m.div>
 
                   <div className="mt-10">
                     <SmoothTab
@@ -751,7 +739,7 @@ export function App() {
                 className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
               >
                 <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                  <motion.div
+                  <m.div
                     {...FADE_UP}
                     className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
                   >
@@ -772,7 +760,7 @@ export function App() {
                       {t('roadmap.viewMilestones')}
                       <ArrowUpRight className="size-3.5 text-amber-400" aria-hidden="true" />
                     </a>
-                  </motion.div>
+                  </m.div>
 
                   <ol className="relative mt-10 space-y-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-linear-to-b before:from-amber-400/80 before:via-white/15 before:to-transparent sm:before:left-[87px]">
                     {ROADMAP_MILESTONES.map((milestone, index) => {
@@ -780,7 +768,7 @@ export function App() {
                       const isStable = milestone.key === 'v10';
                       const isFuture = milestone.status === 'future';
                       return (
-                        <motion.li
+                        <m.li
                           id={`milestone-${milestone.key}`}
                           key={milestone.key}
                           initial={{ opacity: 0, y: 10 }}
@@ -802,7 +790,7 @@ export function App() {
                                 : isStable
                                   ? 'text-emerald-300'
                                   : isFuture
-                                    ? 'text-muted-foreground/75'
+                                    ? 'text-muted-foreground'
                                     : 'text-zinc-400',
                             )}
                             translate="no"
@@ -935,7 +923,7 @@ export function App() {
                               ))}
                             </div>
                           </div>
-                        </motion.li>
+                        </m.li>
                       );
                     })}
                   </ol>
@@ -944,7 +932,7 @@ export function App() {
 
               {/* Open Source CTA */}
               <section className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-                <motion.div
+                <m.div
                   {...FADE_UP}
                   className={cn(
                     SURFACE_CARD,
@@ -1007,7 +995,7 @@ export function App() {
                       </a>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               </section>
             </main>
           </ScrollIndex>
@@ -1019,7 +1007,8 @@ export function App() {
                 <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-amber-500/30 bg-[#0F172A] p-1">
                   <img
                     src="/brand/idwick.svg"
-                    alt="idwick"
+                    alt=""
+                    aria-hidden="true"
                     width={30}
                     height={30}
                     loading="lazy"
@@ -1034,12 +1023,12 @@ export function App() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                 <a
                   href={LINKS.nvclab}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center gap-1 py-1.5 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   translate="no"
                 >
                   nvclab.com
@@ -1049,7 +1038,7 @@ export function App() {
                   href={LINKS.status}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center gap-1.5 py-1.5 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Activity className="size-3.5 text-amber-400" aria-hidden="true" />
                   {t('footer.status')}
@@ -1058,7 +1047,7 @@ export function App() {
                   href={LINKS.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center gap-1 py-1.5 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   translate="no"
                 >
                   GitHub
@@ -1068,12 +1057,12 @@ export function App() {
                   href={LINKS.license}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-xs transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center py-1.5 font-mono text-xs transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   translate="no"
                 >
                   MPL-2.0
                 </a>
-                <span className="font-mono text-xs text-muted-foreground/75" translate="no">
+                <span className="py-1.5 font-mono text-xs text-muted-foreground" translate="no">
                   © {currentYear} NvcLab
                 </span>
               </div>
@@ -1081,7 +1070,8 @@ export function App() {
           </footer>
         </div>
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

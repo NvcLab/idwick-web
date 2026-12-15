@@ -13,6 +13,7 @@ RUN --mount=type=cache,target=/root/.npm \
 
 COPY index.html tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts components.json ./
 COPY public ./public
+COPY scripts ./scripts
 COPY src ./src
 RUN npm run build
 

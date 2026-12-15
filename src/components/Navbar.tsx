@@ -1,5 +1,4 @@
 import { ArrowUpRight, Globe, Terminal } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { LINKS } from '@/data/idwick';
@@ -32,7 +31,8 @@ export function Navbar() {
           <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-amber-500/30 bg-[#0F172A] p-1 shadow-sm transition-colors group-hover:border-amber-400/70">
             <img
               src="/brand/idwick.svg"
-              alt="idwick"
+              alt=""
+              aria-hidden="true"
               width={26}
               height={26}
               className="size-full object-contain"
@@ -83,7 +83,7 @@ export function Navbar() {
           <div
             role="group"
             aria-label={t('nav.languageLabel')}
-            className="relative inline-flex items-center rounded-xl border border-white/[0.08] bg-white/[0.03] p-0.5"
+            className="relative inline-flex items-center gap-0.5 rounded-xl border border-white/[0.08] bg-white/[0.03] p-0.5"
             translate="no"
           >
             <Globe className="ml-1.5 mr-1 size-3.5 text-muted-foreground" aria-hidden="true" />
@@ -96,18 +96,13 @@ export function Navbar() {
                   onClick={() => setAppLanguage(lng)}
                   aria-pressed={active}
                   className={cn(
-                    'relative rounded-lg px-2 py-1 font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    active ? 'text-zinc-950' : 'text-muted-foreground hover:text-foreground',
+                    'relative inline-flex min-h-8 min-w-8 items-center justify-center rounded-lg px-2.5 py-1 font-mono text-xs font-medium uppercase transition-[color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    active
+                      ? 'bg-amber-400 text-zinc-950 shadow-[0_0_16px_rgba(251,191,36,0.35)]'
+                      : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="idwick-lang-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                      className="absolute inset-0 rounded-lg bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.35)]"
-                    />
-                  )}
-                  <span className="relative z-10">{lng}</span>
+                  {lng}
                 </button>
               );
             })}
@@ -117,10 +112,10 @@ export function Navbar() {
             href={LINKS.repo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3 text-xs font-medium text-foreground transition-colors hover:border-amber-400/40 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3 text-xs font-medium text-foreground transition-colors hover:border-amber-400/40 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Terminal className="size-3.5 text-amber-400" aria-hidden="true" />
-            <span className="hidden sm:inline" translate="no">
+            <span className="sr-only sm:not-sr-only" translate="no">
               GitHub
             </span>
             <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />

@@ -115,6 +115,9 @@ export default function ScrollIndex({
       return;
     }
     const usesWindow = scroller === "window";
+    if (usesWindow && !window.matchMedia("(min-width: 1280px)").matches) {
+      return;
+    }
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -484,10 +487,7 @@ export default function ScrollIndex({
           {sections.map((section, index) => (
             <button
               aria-label={section.text}
-              className={cn(
-                "absolute right-0 h-4 -translate-y-1/2 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-zinc-400",
-                section.level <= 2 ? "w-3.5" : "w-2"
-              )}
+              className="absolute right-0 flex h-6 w-6 -translate-y-1/2 items-center justify-end rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
               data-state="ahead"
               key={`${index}-${section.text}`}
               onBlur={() => labelRef.current?.style.setProperty("opacity", "0")}
@@ -506,7 +506,12 @@ export default function ScrollIndex({
               tabIndex={index === 0 ? 0 : -1}
               type="button"
             >
-              <span className="absolute top-1/2 right-0 h-[1.5px] w-full origin-right -translate-y-1/2 scale-x-[var(--swell,1)] rounded-full bg-zinc-700 in-data-[state=current]:bg-amber-400 in-data-[state=passed]:bg-zinc-300 transition-colors duration-200 ease-out" />
+              <span
+                className={cn(
+                  "h-[1.5px] origin-right scale-x-[var(--swell,1)] rounded-full bg-zinc-700 in-data-[state=current]:bg-amber-400 in-data-[state=passed]:bg-zinc-300 transition-colors duration-200 ease-out",
+                  section.level <= 2 ? "w-3.5" : "w-2"
+                )}
+              />
             </button>
           ))}
           {/* Where the reader is, between ticks too. */}
