@@ -196,7 +196,9 @@ export default function SmoothTab({
     [count]
   );
 
-  // Measure the tabs before paint, and again on resize and font load.
+  const titlesKey = items.map((item) => item.title).join("|");
+
+  // Measure the tabs before paint, and again on resize, language change, and font load.
   useLayoutEffect(() => {
     const tablist = tablistRef.current;
     if (!tablist) {
@@ -235,7 +237,7 @@ export default function SmoothTab({
       alive = false;
       observer.disconnect();
     };
-  }, [count, paint, progress]);
+  }, [count, paint, progress, titlesKey]);
 
   useEffect(() => {
     const unsubscribe = progress.on("change", paint);
@@ -399,10 +401,10 @@ export default function SmoothTab({
 
   return (
     <div className={cn("flex w-full max-w-md flex-col gap-3", className)}>
-      <div className="flex justify-start overflow-x-auto pb-1">
+      <div className="flex max-w-full justify-start overflow-x-auto pb-1">
         <div
           aria-label={label}
-          className="relative inline-flex max-w-full rounded-full border border-white/[0.08] bg-white/[0.03] p-1"
+          className="relative inline-flex w-max shrink-0 rounded-full bg-card/90 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_24px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/12 backdrop-blur-md"
           ref={tablistRef}
           role="tablist"
         >
