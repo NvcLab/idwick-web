@@ -266,16 +266,16 @@ export function App() {
           </div>
 
           <Tabs defaultValue="workspace" className="mt-10">
-            <TabsList className="h-auto flex-wrap gap-1 border border-border/70 bg-card/70 p-1">
-              <TabsTrigger value="workspace" className="gap-1.5 text-xs sm:text-sm">
+            <TabsList>
+              <TabsTrigger value="workspace" className="text-xs sm:text-sm">
                 <Box className="size-3.5 text-amber-400" aria-hidden="true" />
                 {t('architecture.tabs.workspace')}
               </TabsTrigger>
-              <TabsTrigger value="modes" className="gap-1.5 text-xs sm:text-sm">
+              <TabsTrigger value="modes" className="text-xs sm:text-sm">
                 <Cpu className="size-3.5 text-amber-400" aria-hidden="true" />
                 {t('architecture.tabs.modes')}
               </TabsTrigger>
-              <TabsTrigger value="security" className="gap-1.5 text-xs sm:text-sm">
+              <TabsTrigger value="security" className="text-xs sm:text-sm">
                 <ShieldCheck className="size-3.5 text-amber-400" aria-hidden="true" />
                 {t('architecture.tabs.security')}
               </TabsTrigger>
@@ -428,7 +428,7 @@ export function App() {
           </div>
 
           <Tabs defaultValue="compose" className="mt-8">
-            <TabsList className="h-auto flex-wrap gap-1 border border-border/70 bg-card/70 p-1">
+            <TabsList>
               <TabsTrigger value="compose" className="font-mono text-xs">
                 {t('quickstart.tabs.compose')}
               </TabsTrigger>
