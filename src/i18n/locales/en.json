@@ -17,10 +17,10 @@
     "languageLabel": "Switch language"
   },
   "hero": {
-    "statusPill": "v0.x Active Development · MPL-2.0",
+    "statusPill": "v0.1.0 Released · v0.2 In Progress · MPL-2.0",
     "title": "Self-hosted OIDC in 30\u00A0MB of RAM",
     "subtitle": "is a headless-first OpenID Connect 1.0 and OAuth 2.1 Identity Provider written in Rust. Run the OpenAPI 3.1 backend alone, or ship the bundled React UI inside one distroless binary with zero Node.js runtime.",
-    "wipNotice": "Active v0.x development: APIs and schema may change before v1.0. Follow milestones on GitHub.",
+    "wipNotice": "v0.1.0 OIDC Core is released; v0.2 (Google Auth, Admin API, SPA UI) is now in progress. APIs and schema may change before v1.0.",
     "ctaGithub": "View on GitHub",
     "ctaArchitecture": "Read Architecture",
     "ctaRoadmap": "Roadmap",
@@ -146,10 +146,10 @@
     }
   },
   "quickstart": {
-    "eyebrow": "Self-Hosting Preview",
-    "title": "Inspect the target deployment and CLI",
-    "subtitle": "Preview of the Docker Compose stack, OIDC Discovery document, and built-in operations CLI landing in v0.1–v0.2.",
-    "previewBadge": "Preview (v0.x WIP)",
+    "eyebrow": "Self-Hosting & CLI",
+    "title": "Inspect the deployment stack and CLI",
+    "subtitle": "Docker Compose stack, OIDC Discovery document, and built-in operations CLI shipped in v0.1.0 (with --dev sandbox and GHCR images landing in v0.2).",
+    "previewBadge": "v0.1.0 Core Ready",
     "tabs": {
       "compose": "docker-compose.yml",
       "discovery": "OIDC Discovery",
@@ -162,6 +162,7 @@
     "subtitle": "Every milestone ships with automated security tests, clean migrations, and zero legacy bloat.",
     "viewMilestones": "Track Milestones on GitHub",
     "status": {
+      "done": "Released · v0.1.0",
       "active": "In Progress",
       "planned": "Planned",
       "future": "Post-1.0"
@@ -204,7 +205,7 @@
   "cta": {
     "eyebrow": "Open Source · MPL-2.0",
     "title": "Follow development or contribute",
-    "description": "idwick is built in the open under the Mozilla Public License 2.0. Read the architecture docs, check v0.1 issues, or star the repository to track releases.",
+    "description": "idwick is built in the open under the Mozilla Public License 2.0. Read the architecture docs, check v0.2 issues, or star the repository to track releases.",
     "star": "Star on GitHub",
     "issues": "Open Issues",
     "security": "Security Policy"

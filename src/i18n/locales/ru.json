@@ -17,10 +17,10 @@
     "languageLabel": "Переключить язык"
   },
   "hero": {
-    "statusPill": "v0.x В активной разработке · MPL-2.0",
+    "statusPill": "Вышел v0.1.0 · v0.2 в работе · MPL-2.0",
     "title": "Self-hosted OIDC в 30\u00A0МБ RAM",
     "subtitle": "— это headless-first OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Запускайте чистый OpenAPI 3.1 бэкенд или раздавайте встроенный React SPA из одного distroless-бинарника без Node.js.",
-    "wipNotice": "Активная разработка v0.x: API и схема БД могут меняться до v1.0. Следите за этапами на GitHub.",
+    "wipNotice": "Ядро OIDC v0.1.0 выпущено; сейчас в работе v0.2 (Google Auth, Admin API, SPA UI). API и схема БД могут меняться до v1.0.",
     "ctaGithub": "Открыть на GitHub",
     "ctaArchitecture": "Архитектура",
     "ctaRoadmap": "Дорожная карта",
@@ -146,10 +146,10 @@
     }
   },
   "quickstart": {
-    "eyebrow": "Превью Self-Hosting",
-    "title": "Целевой деплой и команды CLI",
-    "subtitle": "Превью Docker Compose, документа OIDC Discovery и встроенного CLI, которые выходят на этапах v0.1–v0.2.",
-    "previewBadge": "Превью (v0.x WIP)",
+    "eyebrow": "Self-Hosting и CLI",
+    "title": "Стек деплоя и встроенный CLI",
+    "subtitle": "Стек Docker Compose, документ OIDC Discovery и CLI-команды из v0.1.0 (песочница --dev и образы GHCR выйдут в v0.2).",
+    "previewBadge": "Ядро v0.1.0 готово",
     "tabs": {
       "compose": "docker-compose.yml",
       "discovery": "OIDC Discovery",
@@ -162,6 +162,7 @@
     "subtitle": "Каждый релиз выходит с тестами безопасности, чистыми миграциями и без лишнего легаси.",
     "viewMilestones": "Этапы на GitHub",
     "status": {
+      "done": "Выпущен · v0.1.0",
       "active": "В работе",
       "planned": "Запланировано",
       "future": "После 1.0"
@@ -204,7 +205,7 @@
   "cta": {
     "eyebrow": "Open Source · MPL-2.0",
     "title": "Следите за разработкой или участвуйте",
-    "description": "idwick развивается открыто под лицензией Mozilla Public License 2.0. Изучайте архитектуру, смотрите задачи v0.1 или поставьте звезду репозиторию.",
+    "description": "idwick развивается открыто под лицензией Mozilla Public License 2.0. Изучайте архитектуру, смотрите задачи v0.2 или поставьте звезду репозиторию.",
     "star": "Звезда на GitHub",
     "issues": "Открытые Issues",
     "security": "Политика безопасности"

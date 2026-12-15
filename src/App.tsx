@@ -764,6 +764,7 @@ export function App() {
 
                   <ol className="relative mt-10 space-y-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-linear-to-b before:from-amber-400/80 before:via-white/15 before:to-transparent sm:before:left-[87px]">
                     {ROADMAP_MILESTONES.map((milestone, index) => {
+                      const isDone = milestone.status === 'done';
                       const isActive = milestone.status === 'active';
                       const isStable = milestone.key === 'v10';
                       const isFuture = milestone.status === 'future';
@@ -785,13 +786,15 @@ export function App() {
                           <span
                             className={cn(
                               'absolute left-0 top-5 hidden w-16 text-right font-mono text-xs font-semibold sm:block',
-                              isActive
-                                ? 'text-amber-300'
-                                : isStable
-                                  ? 'text-emerald-300'
-                                  : isFuture
-                                    ? 'text-muted-foreground'
-                                    : 'text-zinc-400',
+                              isDone
+                                ? 'text-emerald-300'
+                                : isActive
+                                  ? 'text-amber-300'
+                                  : isStable
+                                    ? 'text-emerald-300'
+                                    : isFuture
+                                      ? 'text-muted-foreground'
+                                      : 'text-zinc-400',
                             )}
                             translate="no"
                           >
@@ -803,25 +806,29 @@ export function App() {
                             aria-hidden="true"
                             className={cn(
                               'absolute left-[7px] top-[21px] flex size-[17px] items-center justify-center rounded-full border sm:left-[79px]',
-                              isActive
-                                ? 'border-amber-300 bg-amber-400/20 shadow-[0_0_18px_rgba(251,191,36,0.55)]'
-                                : isStable
-                                  ? 'border-emerald-400/70 bg-emerald-500/20 shadow-[0_0_16px_rgba(52,211,153,0.35)]'
-                                  : isFuture
-                                    ? 'border-white/15 bg-zinc-950'
-                                    : 'border-white/25 bg-zinc-950',
+                              isDone
+                                ? 'border-emerald-400 bg-emerald-500/25 shadow-[0_0_18px_rgba(52,211,153,0.45)]'
+                                : isActive
+                                  ? 'border-amber-300 bg-amber-400/20 shadow-[0_0_18px_rgba(251,191,36,0.55)]'
+                                  : isStable
+                                    ? 'border-emerald-400/70 bg-emerald-500/20 shadow-[0_0_16px_rgba(52,211,153,0.35)]'
+                                    : isFuture
+                                      ? 'border-white/15 bg-zinc-950'
+                                      : 'border-white/25 bg-zinc-950',
                             )}
                           >
                             <span
                               className={cn(
                                 'size-2 rounded-full',
-                                isActive
-                                  ? 'bg-amber-400'
-                                  : isStable
-                                    ? 'bg-emerald-400'
-                                    : isFuture
-                                      ? 'bg-zinc-600'
-                                      : 'bg-zinc-400',
+                                isDone
+                                  ? 'bg-emerald-400'
+                                  : isActive
+                                    ? 'bg-amber-400'
+                                    : isStable
+                                      ? 'bg-emerald-400'
+                                      : isFuture
+                                        ? 'bg-zinc-600'
+                                        : 'bg-zinc-400',
                               )}
                             />
                             {isActive && (
@@ -834,11 +841,13 @@ export function App() {
                             aria-hidden="true"
                             className={cn(
                               'absolute left-[24px] top-[29px] h-px w-5 sm:left-[96px] sm:w-7',
-                              isActive
-                                ? 'bg-amber-400/50'
-                                : isStable
-                                  ? 'bg-emerald-400/40'
-                                  : 'bg-white/10',
+                              isDone
+                                ? 'bg-emerald-400/50'
+                                : isActive
+                                  ? 'bg-amber-400/50'
+                                  : isStable
+                                    ? 'bg-emerald-400/40'
+                                    : 'bg-white/10',
                             )}
                           />
 
@@ -846,21 +855,23 @@ export function App() {
                             className={cn(
                               SURFACE_CARD,
                               'relative overflow-hidden rounded-2xl border p-5 transition-[border-color,box-shadow,background-color] duration-250',
-                              isActive
-                                ? 'border-amber-500/45 shadow-[0_0_38px_-16px_rgba(249,179,28,0.38)]'
-                                : isStable
-                                  ? 'border-emerald-500/35 hover:border-emerald-400/55'
-                                  : 'border-white/[0.08] hover:border-white/15',
+                              isDone
+                                ? 'border-emerald-500/40 shadow-[0_0_32px_-18px_rgba(52,211,153,0.32)]'
+                                : isActive
+                                  ? 'border-amber-500/45 shadow-[0_0_38px_-16px_rgba(249,179,28,0.38)]'
+                                  : isStable
+                                    ? 'border-emerald-500/35 hover:border-emerald-400/55'
+                                    : 'border-white/[0.08] hover:border-white/15',
                             )}
                           >
-                            {(isActive || isStable) && (
+                            {(isDone || isActive || isStable) && (
                               <div
                                 aria-hidden="true"
                                 className={cn(
                                   'pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r',
                                   isActive
                                     ? 'from-transparent via-amber-400/75 to-transparent'
-                                    : 'from-transparent via-emerald-400/65 to-transparent',
+                                    : 'from-transparent via-emerald-400/70 to-transparent',
                                 )}
                               />
                             )}
@@ -870,11 +881,13 @@ export function App() {
                                 <span
                                   className={cn(
                                     'rounded-md border px-2 py-0.5 font-mono text-xs font-semibold sm:hidden',
-                                    isActive
-                                      ? 'border-amber-400/45 bg-amber-500/15 text-amber-300'
-                                      : isStable
-                                        ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
-                                        : 'border-white/10 bg-white/[0.04] text-foreground',
+                                    isDone
+                                      ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-300'
+                                      : isActive
+                                        ? 'border-amber-400/45 bg-amber-500/15 text-amber-300'
+                                        : isStable
+                                          ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                                          : 'border-white/10 bg-white/[0.04] text-foreground',
                                   )}
                                   translate="no"
                                 >
@@ -885,19 +898,34 @@ export function App() {
                                 </h3>
                               </div>
 
-                              <Badge
-                                variant="outline"
-                                className={cn(
-                                  'font-mono text-[10px]',
-                                  isActive
-                                    ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
-                                    : isStable
-                                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                                      : 'border-white/[0.09] bg-background/60 text-muted-foreground',
-                                )}
-                              >
-                                {t(`roadmap.status.${milestone.status}`)}
-                              </Badge>
+                              {isDone && milestone.releaseUrl ? (
+                                <a
+                                  href={milestone.releaseUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-full border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300 transition-colors hover:border-emerald-400/70 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                >
+                                  <CheckCircle2 className="size-3" aria-hidden="true" />
+                                  {t(`roadmap.status.${milestone.status}`)}
+                                  <ArrowUpRight className="size-3" aria-hidden="true" />
+                                </a>
+                              ) : (
+                                <Badge
+                                  variant="outline"
+                                  className={cn(
+                                    'font-mono text-[10px]',
+                                    isDone
+                                      ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300'
+                                      : isActive
+                                        ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                                        : isStable
+                                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                                          : 'border-white/[0.09] bg-background/60 text-muted-foreground',
+                                  )}
+                                >
+                                  {t(`roadmap.status.${milestone.status}`)}
+                                </Badge>
+                              )}
                             </div>
 
                             <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
@@ -910,11 +938,13 @@ export function App() {
                                   key={tag}
                                   className={cn(
                                     'rounded-md border px-2 py-0.5 font-mono text-[11px]',
-                                    isActive
-                                      ? 'border-amber-500/25 bg-amber-500/[0.08] text-amber-200/90'
-                                      : isStable
-                                        ? 'border-emerald-500/25 bg-emerald-500/[0.07] text-emerald-200/90'
-                                        : 'border-white/[0.07] bg-background/60 text-muted-foreground',
+                                    isDone
+                                      ? 'border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-200/90'
+                                      : isActive
+                                        ? 'border-amber-500/25 bg-amber-500/[0.08] text-amber-200/90'
+                                        : isStable
+                                          ? 'border-emerald-500/25 bg-emerald-500/[0.07] text-emerald-200/90'
+                                          : 'border-white/[0.07] bg-background/60 text-muted-foreground',
                                   )}
                                   translate="no"
                                 >

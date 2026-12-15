@@ -1,5 +1,7 @@
 export const LINKS = {
   repo: 'https://github.com/NvcLab/idwick',
+  releases: 'https://github.com/NvcLab/idwick/releases',
+  releaseV01: 'https://github.com/NvcLab/idwick/releases/tag/v0.1.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -87,19 +89,21 @@ export type MilestoneKey =
 export const ROADMAP_MILESTONES: {
   key: MilestoneKey;
   version: string;
-  status: 'active' | 'planned' | 'future';
+  status: 'done' | 'active' | 'planned' | 'future';
+  releaseUrl?: string;
   tags: string[];
 }[] = [
   {
     key: 'v01',
     version: 'v0.1',
-    status: 'active',
-    tags: ['6 Crates', 'PostgreSQL 16+', 'Valkey 9', 'EdDSA JWKS', 'PKCE S256'],
+    status: 'done',
+    releaseUrl: LINKS.releaseV01,
+    tags: ['6 Crates', 'PostgreSQL 16+', 'Valkey 9', 'EdDSA JWKS', 'PKCE S256', 'CLI'],
   },
   {
     key: 'v02',
     version: 'v0.2',
-    status: 'planned',
+    status: 'active',
     tags: ['Google OIDC', 'OpenAPI 3.1', 'Admin UI', 'React SPA', 'ForwardAuth'],
   },
   {
@@ -141,21 +145,22 @@ export const ROADMAP_MILESTONES: {
 ];
 
 export const CODE_SNIPPETS = {
-  compose: `# Preview: isolated self-host stack (planned v0.1+ release)
+  compose: `# Isolated self-host stack (v0.1.0 OIDC Core · GHCR image lands in v0.2)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.2
+    build: .
     restart: unless-stopped
     read_only: true
     environment:
-      ISSUER_URL: https://auth.example.com
-      SERVE_UI: "true" # set "false" for headless API-only mode
-      DATABASE_URL: postgres://idwick:\${DB_PASS}@postgres:5432/idwick
-      VALKEY_URL: redis://valkey:6379/0
-      MASTER_KEK_V1: \${IDWICK_KEK_V1}
+      OIDC_ISSUER: https://auth.example.com
+      SERVE_UI: "false" # headless API-only (set "true" for bundled SPA in v0.2+)
+      DATABASE_URL: postgres://idwick:\${POSTGRES_PASSWORD}@postgres:5432/idwick
+      VALKEY_URL: redis://valkey:6379
+      MASTER_ENCRYPTION_KEY: \${MASTER_ENCRYPTION_KEY}
+      TRUSTED_PROXIES: "127.0.0.1/32,10.0.0.0/8"
     ports:
       - "127.0.0.1:8080:8080"
-    networks: [internal, edge]
+    networks: [internal, ingress]
 
   postgres:
     image: postgres:18-alpine
@@ -169,7 +174,7 @@ services:
 networks:
   internal:
     internal: true
-  edge: {}`,
+  ingress: {}`,
   discovery: `GET /.well-known/openid-configuration HTTP/1.1
 Host: auth.example.com
 
