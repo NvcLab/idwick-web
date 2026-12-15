@@ -88,15 +88,56 @@ export const ROADMAP_MILESTONES: {
   key: MilestoneKey;
   version: string;
   status: 'active' | 'planned' | 'future';
+  tags: string[];
 }[] = [
-  { key: 'v01', version: 'v0.1', status: 'active' },
-  { key: 'v02', version: 'v0.2', status: 'planned' },
-  { key: 'v03', version: 'v0.3', status: 'planned' },
-  { key: 'v04', version: 'v0.4', status: 'planned' },
-  { key: 'v05', version: 'v0.5', status: 'planned' },
-  { key: 'v06', version: 'v0.6', status: 'planned' },
-  { key: 'v10', version: 'v1.0', status: 'planned' },
-  { key: 'v20', version: 'v2.0+', status: 'future' },
+  {
+    key: 'v01',
+    version: 'v0.1',
+    status: 'active',
+    tags: ['6 Crates', 'PostgreSQL 16+', 'Valkey 9', 'EdDSA JWKS', 'PKCE S256'],
+  },
+  {
+    key: 'v02',
+    version: 'v0.2',
+    status: 'planned',
+    tags: ['Google OIDC', 'OpenAPI 3.1', 'Admin UI', 'React SPA', 'ForwardAuth'],
+  },
+  {
+    key: 'v03',
+    version: 'v0.3',
+    status: 'planned',
+    tags: ['Telegram Mini App', 'Account Linking', 'GitHub / Discord', 'Python & TS SDKs'],
+  },
+  {
+    key: 'v04',
+    version: 'v0.4',
+    status: 'planned',
+    tags: ['Passkeys', 'WebAuthn / FIDO2', 'webauthn-rs', 'Conditional UI'],
+  },
+  {
+    key: 'v05',
+    version: 'v0.5',
+    status: 'planned',
+    tags: ['Argon2id', 'HIBP', 'Magic Links', 'Email OTP', 'TOTP 2FA'],
+  },
+  {
+    key: 'v06',
+    version: 'v0.6',
+    status: 'planned',
+    tags: ['M2M / Device Flow', 'RBAC', 'Back-Channel Logout', 'HMAC Webhooks'],
+  },
+  {
+    key: 'v10',
+    version: 'v1.0',
+    status: 'planned',
+    tags: ['Production Ready', 'CodeQL', 'RAM / RPS Benchmarks', 'Upgrade Guides'],
+  },
+  {
+    key: 'v20',
+    version: 'v2.0+',
+    status: 'future',
+    tags: ['Organizations', 'DPoP', 'Token Exchange', 'ABAC / Wasm', 'SQLite WAL'],
+  },
 ];
 
 export const CODE_SNIPPETS = {
