@@ -51,9 +51,9 @@ const FEATURE_ICONS: Record<FeatureKey, LucideIcon> = {
 };
 
 const FADE_UP = {
-  initial: { opacity: 0, y: 14 },
+  initial: { opacity: 0, y: 12 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
+  viewport: { once: true, amount: 0.12 },
   transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
 };
 
@@ -280,11 +280,15 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
-        {/* Subtle warm top radial wash */}
+        {/* Full-page layered atmospheric background */}
         <div
           aria-hidden="true"
-          className="hero-top-glow pointer-events-none fixed inset-x-0 top-0 -z-10 h-[36rem]"
-        />
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <div className="bg-aurora-idwick absolute inset-0" />
+          <div className="bg-site-grid absolute inset-0" />
+          <div className="bg-site-noise absolute inset-0 opacity-[0.03]" />
+        </div>
 
         <Navbar />
 
@@ -295,7 +299,7 @@ export function App() {
               {/* KokonutUI TopoBackground behind Hero */}
               <div
                 aria-hidden="true"
-                className="topo-field-mask pointer-events-none absolute inset-0 -z-10 opacity-45"
+                className="topo-field-mask pointer-events-none absolute inset-0 -z-10 opacity-60"
               >
                 <TopoBackground
                   className="size-full bg-transparent"
@@ -484,13 +488,13 @@ export function App() {
                       key={feature.key}
                       initial={{ opacity: 0, y: 14 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-40px' }}
+                      viewport={{ once: true, amount: 0.12 }}
                       transition={{
                         duration: 0.4,
                         delay: index * 0.04,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="surface-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-500/40"
+                      className="surface-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] p-6 transition-[border-color,box-shadow,background-color] duration-300 hover:border-amber-500/40"
                     >
                       <div
                         aria-hidden="true"
@@ -648,7 +652,7 @@ export function App() {
                         key={milestone.key}
                         initial={{ opacity: 0, x: -8 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-30px' }}
+                        viewport={{ once: true, amount: 0.15 }}
                         transition={{
                           duration: 0.35,
                           delay: index * 0.03,
