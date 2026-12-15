@@ -100,6 +100,7 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
         <button
           type="button"
           onClick={handleCopy}
+          aria-live="polite"
           className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-background/70 px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-amber-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {copied ? (

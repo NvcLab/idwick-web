@@ -22,7 +22,6 @@ import { MotionConfig, motion } from 'motion/react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CodeBlock } from '@/components/CodeBlock';
-import GradientButton from '@/components/kokonutui/gradient-button';
 import ScrollIndex from '@/components/kokonutui/scroll-index';
 import SmoothTab from '@/components/kokonutui/smooth-tab';
 import type { SwipeTabItem } from '@/components/kokonutui/smooth-tab';
@@ -50,14 +49,35 @@ const FEATURE_ICONS: Record<FeatureKey, LucideIcon> = {
   dx: Wrench,
 };
 
+const FEATURE_SPAN: Record<FeatureKey, string> = {
+  headless: 'lg:col-span-7',
+  crypto: 'lg:col-span-5',
+  oidc: 'lg:col-span-5',
+  providers: 'lg:col-span-7',
+  selfhost: 'lg:col-span-6',
+  dx: 'lg:col-span-6',
+};
+
+const FEATURE_ORDER: FeatureKey[] = [
+  'headless',
+  'crypto',
+  'oidc',
+  'providers',
+  'selfhost',
+  'dx',
+];
+
 const SURFACE_CARD =
   'bg-linear-to-b from-card/90 to-background/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.075),0_14px_36px_-18px_rgba(0,0,0,0.75)]';
+
+const PRIMARY_GRADIENT_LINK =
+  'group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-xl border border-amber-400/45 bg-linear-to-b from-amber-500/25 via-orange-500/15 to-amber-950/60 px-5 text-sm font-medium text-amber-100 shadow-[inset_0_1px_0_rgba(254,215,170,0.28),0_10px_28px_-12px_rgba(245,158,11,0.55)] transition-[border-color,background-color,box-shadow] duration-200 hover:border-amber-300/70 hover:from-amber-400/30 hover:via-orange-500/20 hover:shadow-[inset_0_1px_0_rgba(254,215,170,0.4),0_12px_32px_-10px_rgba(245,158,11,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 const FADE_UP = {
   initial: { opacity: 0, y: 12 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.12 },
-  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 export function App() {
@@ -71,6 +91,14 @@ export function App() {
     returnObjects: true,
   }) as string[];
 
+  const orderedFeatures = useMemo(
+    () =>
+      FEATURE_ORDER.map((key) => FEATURES.find((f) => f.key === key)).filter(
+        (f): f is (typeof FEATURES)[number] => Boolean(f),
+      ),
+    [],
+  );
+
   const domainCrates = WORKSPACE_CRATES.filter((c) => c.layer === 'domain');
   const adapterCrates = WORKSPACE_CRATES.filter((c) => c.layer === 'adapter');
   const edgeCrates = WORKSPACE_CRATES.filter((c) => c.layer === 'edge');
@@ -83,15 +111,14 @@ export function App() {
         icon: Box,
         content: (
           <div className="space-y-4">
-            {/* Layered hexagonal architecture visual */}
             {(
               [
                 {
-                  layer: 'domain' as const,
-                  crates: domainCrates,
+                  layer: 'edge' as const,
+                  crates: edgeCrates,
                   cols: 'grid-cols-1',
-                  accent: 'border-amber-500/35 bg-amber-500/[0.06]',
-                  badge: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
+                  accent: 'border-orange-500/30 bg-orange-500/[0.05]',
+                  badge: 'border-orange-500/40 bg-orange-500/15 text-orange-300',
                 },
                 {
                   layer: 'adapter' as const,
@@ -101,11 +128,11 @@ export function App() {
                   badge: 'border-white/15 bg-white/[0.05] text-zinc-300',
                 },
                 {
-                  layer: 'edge' as const,
-                  crates: edgeCrates,
+                  layer: 'domain' as const,
+                  crates: domainCrates,
                   cols: 'grid-cols-1',
-                  accent: 'border-orange-500/30 bg-orange-500/[0.05]',
-                  badge: 'border-orange-500/40 bg-orange-500/15 text-orange-300',
+                  accent: 'border-amber-500/35 bg-amber-500/[0.06]',
+                  badge: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
                 },
               ] as const
             ).map((group) => (
@@ -116,11 +143,17 @@ export function App() {
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <Badge
                     variant="outline"
-                    className={cn('font-mono text-[10px] uppercase tracking-wider', group.badge)}
+                    className={cn(
+                      'font-mono text-[10px] uppercase tracking-wider',
+                      group.badge,
+                    )}
                   >
                     {t(`architecture.layerLabels.${group.layer}`)}
                   </Badge>
-                  <span className="font-mono text-[11px] text-muted-foreground" translate="no">
+                  <span
+                    className="font-mono text-[11px] text-muted-foreground"
+                    translate="no"
+                  >
                     {group.crates.length === 1
                       ? group.crates[0].name
                       : `${group.crates.length} crates`}
@@ -133,7 +166,7 @@ export function App() {
                       key={crate.key}
                       className={cn(
                         SURFACE_CARD,
-                        'flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] p-4',
+                        'flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-white/[0.08] p-4',
                       )}
                     >
                       <div>
@@ -180,7 +213,7 @@ export function App() {
                   key={mode}
                   className={cn(
                     SURFACE_CARD,
-                    'relative flex flex-col justify-between overflow-hidden rounded-xl border p-6',
+                    'relative flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border p-6',
                     isHeadless ? 'border-amber-500/30' : 'border-white/[0.08]',
                   )}
                 >
@@ -231,7 +264,7 @@ export function App() {
                 key={item}
                 className={cn(
                   SURFACE_CARD,
-                  'rounded-xl border border-white/[0.08] p-5 transition-colors hover:border-amber-500/30',
+                  'min-w-0 rounded-xl border border-white/[0.08] p-5 transition-colors hover:border-amber-500/30',
                 )}
               >
                 <div className="flex items-center gap-2.5">
@@ -251,7 +284,15 @@ export function App() {
         ),
       },
     ],
-    [t, i18n.resolvedLanguage, headlessPoints, bundledPoints, domainCrates, adapterCrates, edgeCrates],
+    [
+      t,
+      i18n.resolvedLanguage,
+      headlessPoints,
+      bundledPoints,
+      domainCrates,
+      adapterCrates,
+      edgeCrates,
+    ],
   );
 
   const quickstartTabs = useMemo<SwipeTabItem[]>(
@@ -283,9 +324,28 @@ export function App() {
     [t, i18n.resolvedLanguage],
   );
 
-  const openExternal = (url: string) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
+  const previewRows = [
+    {
+      label: t('hero.preview.memoryLabel'),
+      value: t('hero.preview.memoryValue'),
+      accent: true,
+    },
+    {
+      label: t('hero.preview.signingLabel'),
+      value: t('hero.preview.signingValue'),
+      accent: false,
+    },
+    {
+      label: t('hero.preview.flowLabel'),
+      value: t('hero.preview.flowValue'),
+      accent: false,
+    },
+    {
+      label: t('hero.preview.uiLabel'),
+      value: t('hero.preview.uiValue'),
+      accent: false,
+    },
+  ];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -307,7 +367,7 @@ export function App() {
               {/* Hero */}
               <section className="relative overflow-hidden border-b border-border/70">
                 <TopoBackground
-                  className="min-h-0 block bg-transparent text-amber-300/80 dark:bg-transparent dark:text-amber-300/80"
+                  className="block min-h-0 bg-transparent text-amber-300/80 dark:bg-transparent dark:text-amber-300/80"
                   interval={0.14}
                   speed={0.45}
                   interactive
@@ -315,566 +375,629 @@ export function App() {
                   labels={false}
                 >
                   <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-14 text-foreground sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
-                <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="lg:col-span-8"
-                  >
-                    <a
-                      href={LINKS.milestones}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1 text-xs font-medium text-amber-300 backdrop-blur-md transition-colors hover:border-amber-400/50 hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <span className="relative flex size-2" aria-hidden="true">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                        <span className="relative inline-flex size-2 rounded-full bg-amber-400" />
-                      </span>
-                      {t('hero.statusPill')}
-                      <ArrowUpRight
-                        className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </a>
+                    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                        className="min-w-0 lg:col-span-7"
+                      >
+                        <a
+                          href={LINKS.milestones}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1 text-xs font-medium text-amber-300 backdrop-blur-md transition-colors hover:border-amber-400/50 hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          <span className="relative flex size-2" aria-hidden="true">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                            <span className="relative inline-flex size-2 rounded-full bg-amber-400" />
+                          </span>
+                          {t('hero.statusPill')}
+                          <ArrowUpRight
+                            className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
 
-                    <h1 className="mt-6 bg-linear-to-b from-white via-zinc-100 to-amber-100/75 bg-clip-text text-balance text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-                      {t('hero.title')}
-                    </h1>
+                        <h1 className="mt-6 bg-linear-to-b from-white via-zinc-100 to-amber-100/80 bg-clip-text text-balance text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+                          {t('hero.title')}
+                        </h1>
 
-                    <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-                      <span translate="no" className="font-semibold text-foreground">
-                        idwick
-                      </span>{' '}
-                      {t('hero.subtitle')}
-                    </p>
+                        <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                          <span translate="no" className="font-semibold text-foreground">
+                            idwick
+                          </span>{' '}
+                          {t('hero.subtitle')}
+                        </p>
 
-                    <div className="mt-5 inline-flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-amber-200/90 backdrop-blur-sm sm:text-sm">
-                      <Sparkles
-                        className="mt-0.5 size-4 shrink-0 text-amber-400"
-                        aria-hidden="true"
-                      />
-                      <span>{t('hero.wipNotice')}</span>
+                        <div className="mt-5 inline-flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-amber-200/90 backdrop-blur-sm sm:text-sm">
+                          <Sparkles
+                            className="mt-0.5 size-4 shrink-0 text-amber-400"
+                            aria-hidden="true"
+                          />
+                          <span>{t('hero.wipNotice')}</span>
+                        </div>
+
+                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                          <a
+                            href={LINKS.repo}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={PRIMARY_GRADIENT_LINK}
+                          >
+                            <GitBranch className="size-4 text-amber-300" aria-hidden="true" />
+                            {t('hero.ctaGithub')}
+                            <ArrowUpRight
+                              className="size-4 text-amber-300/90 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+
+                          <a
+                            href={LINKS.architecture}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:border-amber-400/40 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <Layers className="size-4 text-amber-400" aria-hidden="true" />
+                            {t('hero.ctaArchitecture')}
+                          </a>
+
+                          <a
+                            href="#roadmap"
+                            className="inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            {t('hero.ctaRoadmap')}
+                          </a>
+                        </div>
+                      </motion.div>
+
+                      {/* Runtime Spec Preview Panel */}
+                      <motion.div
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.52, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                        className="min-w-0 lg:col-span-5"
+                      >
+                        <div
+                          className={cn(
+                            SURFACE_CARD,
+                            'relative overflow-hidden rounded-3xl border border-amber-500/25',
+                          )}
+                        >
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/70 to-transparent"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-linear-to-b from-amber-500/[0.09] via-transparent to-orange-600/[0.05]"
+                          />
+
+                          {/* Header bar */}
+                          <div className="relative flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-5 py-3.5">
+                            <div className="flex items-center gap-2.5">
+                              <span className="flex size-7 items-center justify-center rounded-lg border border-amber-500/30 bg-[#0B1020] p-1">
+                                <img
+                                  src="/brand/idwick.svg"
+                                  alt="idwick emblem"
+                                  width={24}
+                                  height={24}
+                                  fetchPriority="high"
+                                  className="size-full object-contain"
+                                />
+                              </span>
+                              <span
+                                className="font-mono text-xs font-medium text-zinc-200"
+                                translate="no"
+                              >
+                                {t('hero.preview.header')}
+                              </span>
+                            </div>
+                            <span
+                              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300"
+                              translate="no"
+                            >
+                              <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                              {t('hero.preview.status')}
+                            </span>
+                          </div>
+
+                          {/* Spec rows */}
+                          <dl className="relative divide-y divide-white/[0.06] px-5 py-2">
+                            {previewRows.map((row) => (
+                              <div
+                                key={row.label}
+                                className="flex items-center justify-between gap-4 py-3"
+                              >
+                                <dt className="text-xs text-muted-foreground">{row.label}</dt>
+                                <dd
+                                  className={cn(
+                                    'font-mono text-xs font-medium tabular-nums',
+                                    row.accent ? 'text-amber-300' : 'text-zinc-100',
+                                  )}
+                                  translate="no"
+                                >
+                                  {row.value}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+
+                          {/* Endpoint strip */}
+                          <div
+                            className="relative flex flex-wrap gap-1.5 border-t border-white/[0.07] bg-black/25 px-5 py-3.5 font-mono text-[11px] text-zinc-400"
+                            translate="no"
+                          >
+                            {['/.well-known/jwks.json', '/oauth/authorize', '/oauth/token', '/metrics'].map(
+                              (ep) => (
+                                <span
+                                  key={ep}
+                                  className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-amber-200/85"
+                                >
+                                  {ep}
+                                </span>
+                              ),
+                            )}
+                          </div>
+                        </div>
+                      </motion.div>
                     </div>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-3">
-                      <GradientButton
-                        type="button"
-                        variant="orange"
-                        onClick={() => openExternal(LINKS.repo)}
-                        className="h-11 rounded-xl px-5 text-sm font-medium"
-                      >
-                        <span className="inline-flex items-center gap-2 text-amber-100">
-                          <GitBranch className="size-4" aria-hidden="true" />
-                          {t('hero.ctaGithub')}
-                          <ArrowUpRight className="size-4" aria-hidden="true" />
-                        </span>
-                      </GradientButton>
-
-                      <a
-                        href={LINKS.architecture}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 text-sm font-medium text-foreground backdrop-blur-md transition-colors hover:border-amber-400/40 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        <Layers className="size-4 text-amber-400" aria-hidden="true" />
-                        {t('hero.ctaArchitecture')}
-                      </a>
-
-                      <a
-                        href="#roadmap"
-                        className="inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {t('hero.ctaRoadmap')}
-                      </a>
-                    </div>
-                  </motion.div>
-
-                  {/* Brand emblem showcase panel */}
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                    className="hidden lg:col-span-4 lg:flex lg:justify-end"
-                  >
-                    <div
+                    {/* Segmented Metric Bar */}
+                    <motion.dl
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                       className={cn(
                         SURFACE_CARD,
-                        'relative flex w-full max-w-[290px] flex-col items-center rounded-3xl border border-amber-500/25 p-7',
+                        'mt-14 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] sm:grid-cols-4 sm:divide-x sm:divide-y-0',
                       )}
                     >
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/65 to-transparent"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 rounded-3xl bg-linear-to-b from-amber-500/[0.11] via-transparent to-orange-600/[0.06]"
-                      />
-
-                      <div className="relative flex size-44 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0B1020]/90 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                        <img
-                          src="/brand/idwick.svg"
-                          alt="idwick emblem"
-                          width={144}
-                          height={144}
-                          className="size-32 object-contain drop-shadow-[0_12px_28px_rgba(235,85,12,0.4)]"
-                        />
-                      </div>
-
-                      <div className="relative mt-5 flex flex-wrap justify-center gap-1.5" translate="no">
-                        {['OIDC 1.0', 'PKCE S256', 'Ed25519'].map((chip) => (
-                          <span
-                            key={chip}
-                            className="rounded-md border border-amber-500/25 bg-amber-500/[0.08] px-2 py-0.5 font-mono text-[11px] text-amber-200/90"
+                      {HERO_METRICS.map((metric) => (
+                        <div
+                          key={metric.key}
+                          className="px-5 py-4 transition-colors hover:bg-white/[0.025]"
+                        >
+                          <dt className="text-xs font-medium text-muted-foreground">
+                            {t(`hero.metrics.${metric.key}`)}
+                          </dt>
+                          <dd
+                            className="mt-1.5 font-mono text-xl font-semibold tracking-tight tabular-nums text-foreground sm:text-2xl"
+                            translate="no"
                           >
-                            {chip}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Segmented Metric Bar */}
-                <motion.dl
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className={cn(
-                    SURFACE_CARD,
-                    'mt-14 grid grid-cols-2 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] sm:grid-cols-4 sm:divide-x sm:divide-y-0',
-                  )}
-                >
-                  {HERO_METRICS.map((metric) => (
-                    <div
-                      key={metric.key}
-                      className="px-5 py-4 transition-colors hover:bg-white/[0.025]"
-                    >
-                      <dt className="text-xs font-medium text-muted-foreground">
-                        {t(`hero.metrics.${metric.key}`)}
-                      </dt>
-                      <dd
-                        className="mt-1.5 font-mono text-xl font-semibold tracking-tight tabular-nums text-foreground sm:text-2xl"
-                        translate="no"
-                      >
-                        {metric.value}
-                      </dd>
-                    </div>
-                  ))}
-                  </motion.dl>
+                            {metric.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </motion.dl>
                   </div>
                 </TopoBackground>
               </section>
 
-            {/* Features Bento */}
-            <section
-              id="features"
-              className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
-            >
-              <motion.div
-                {...FADE_UP}
-                className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+              {/* Features — Asymmetric 12-Col Bento */}
+              <section
+                id="features"
+                className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
               >
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
-                    {t('features.eyebrow')}
-                  </p>
-                  <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
-                    {t('features.title')}
-                  </h2>
-                </div>
-                <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                  {t('features.subtitle')}
-                </p>
-              </motion.div>
-
-              <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {FEATURES.map((feature, index) => {
-                  const Icon = FEATURE_ICONS[feature.key];
-                  return (
-                    <motion.article
-                      key={feature.key}
-                      initial={{ opacity: 0, y: 14 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.12 }}
-                      transition={{
-                        duration: 0.4,
-                        delay: index * 0.04,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className={cn(
-                        SURFACE_CARD,
-                        'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] p-6 transition-[border-color,box-shadow,background-color] duration-300 hover:border-amber-500/40',
-                      )}
-                    >
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                      />
-
-                      <div>
-                        <div className="flex size-10 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400 transition-transform duration-300 group-hover:scale-105">
-                          <Icon className="size-5" aria-hidden="true" />
-                        </div>
-                        <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
-                          {t(`features.items.${feature.key}.title`)}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {t(`features.items.${feature.key}.description`)}
-                        </p>
-                      </div>
-
-                      <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
-                        {feature.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md border border-white/[0.07] bg-background/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-                            translate="no"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </motion.article>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Architecture — KokonutUI SmoothTab */}
-            <section
-              id="architecture"
-              className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
-            >
-              <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
                 <motion.div
                   {...FADE_UP}
                   className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
                 >
                   <div>
                     <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
-                      {t('architecture.eyebrow')}
+                      {t('features.eyebrow')}
                     </p>
                     <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
-                      {t('architecture.title')}
+                      {t('features.title')}
                     </h2>
                   </div>
                   <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                    {t('architecture.subtitle')}
+                    {t('features.subtitle')}
                   </p>
                 </motion.div>
 
-                <div className="mt-10">
-                  <SmoothTab
-                    items={architectureTabs}
-                    defaultTabId="workspace"
-                    activeColor="bg-amber-400"
-                    activeTextColor="text-zinc-950"
-                    label={t('architecture.title')}
-                    className="max-w-none"
-                  />
-                </div>
-              </div>
-            </section>
-
-            {/* Quick Start Preview — KokonutUI SmoothTab + Upgraded Terminal CodeBlock */}
-            <section
-              id="quickstart"
-              className="scroll-mt-24 border-t border-border/60"
-            >
-              <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                <motion.div
-                  {...FADE_UP}
-                  className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-                >
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
-                        {t('quickstart.eyebrow')}
-                      </p>
-                      <Badge
-                        variant="outline"
-                        className="border-amber-500/35 bg-amber-500/10 font-mono text-[10px] text-amber-300"
-                      >
-                        {t('quickstart.previewBadge')}
-                      </Badge>
-                    </div>
-                    <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
-                      {t('quickstart.title')}
-                    </h2>
-                  </div>
-                  <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                    {t('quickstart.subtitle')}
-                  </p>
-                </motion.div>
-
-                <div className="mt-10">
-                  <SmoothTab
-                    items={quickstartTabs}
-                    defaultTabId="compose"
-                    activeColor="bg-amber-400"
-                    activeTextColor="text-zinc-950"
-                    label={t('quickstart.title')}
-                    className="max-w-none"
-                  />
-                </div>
-              </div>
-            </section>
-
-            {/* Roadmap — Vertical Interactive Timeline */}
-            <section
-              id="roadmap"
-              className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
-            >
-              <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                <motion.div
-                  {...FADE_UP}
-                  className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-                >
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
-                      {t('roadmap.eyebrow')}
-                    </p>
-                    <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
-                      {t('roadmap.title')}
-                    </h2>
-                  </div>
-                  <a
-                    href={LINKS.milestones}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-amber-400/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {t('roadmap.viewMilestones')}
-                    <ArrowUpRight className="size-3.5 text-amber-400" aria-hidden="true" />
-                  </a>
-                </motion.div>
-
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                  {t('roadmap.subtitle')}
-                </p>
-
-                <ol className="relative mt-10 space-y-4 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-px before:bg-linear-to-b before:from-amber-400/70 before:via-white/15 before:to-transparent">
-                  {ROADMAP_MILESTONES.map((milestone, index) => {
-                    const isActive = milestone.status === 'active';
-                    const isFuture = milestone.status === 'future';
+                <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
+                  {orderedFeatures.map((feature, index) => {
+                    const Icon = FEATURE_ICONS[feature.key];
+                    const isFeatured = feature.key === 'headless' || feature.key === 'providers';
                     return (
-                      <motion.li
-                        key={milestone.key}
-                        initial={{ opacity: 0, x: -8 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
+                      <motion.article
+                        key={feature.key}
+                        initial={{ opacity: 0, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.12 }}
                         transition={{
-                          duration: 0.35,
-                          delay: index * 0.03,
+                          duration: 0.4,
+                          delay: index * 0.04,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="relative pl-12"
+                        className={cn(
+                          SURFACE_CARD,
+                          'group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] p-6 transition-[border-color,box-shadow,background-color] duration-300 hover:border-amber-500/40',
+                          FEATURE_SPAN[feature.key],
+                        )}
                       >
-                        {/* Timeline node */}
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            'absolute left-3 top-6 flex size-3.5 items-center justify-center rounded-full border',
-                            isActive
-                              ? 'border-amber-300 bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.7)]'
-                              : isFuture
-                                ? 'border-white/20 bg-zinc-900'
-                                : 'border-amber-500/40 bg-zinc-950',
-                          )}
-                        >
-                          {isActive && (
-                            <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                          )}
-                        </span>
-
                         <div
-                          className={cn(
-                            SURFACE_CARD,
-                            'rounded-2xl border p-5 transition-colors',
-                            isActive
-                              ? 'border-amber-500/45 shadow-[0_0_36px_-18px_rgba(249,179,28,0.35)]'
-                              : 'border-white/[0.08] hover:border-white/15',
-                          )}
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-3">
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        />
+
+                        <div>
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex size-10 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
+                              <Icon className="size-5" aria-hidden="true" />
+                            </div>
+                            {isFeatured && (
                               <span
-                                className={cn(
-                                  'rounded-md border px-2 py-0.5 font-mono text-xs font-semibold',
-                                  isActive
-                                    ? 'border-amber-400/45 bg-amber-500/15 text-amber-300'
-                                    : 'border-white/10 bg-white/[0.04] text-foreground',
-                                )}
+                                className="rounded-full border border-amber-500/25 bg-amber-500/[0.07] px-2.5 py-0.5 font-mono text-[10px] text-amber-300"
                                 translate="no"
                               >
-                                {milestone.version}
+                                {feature.key === 'headless'
+                                  ? 'SERVE_UI=false | true'
+                                  : '(provider, id)'}
                               </span>
-                              <h3 className="text-base font-semibold tracking-tight text-foreground">
-                                {t(`roadmap.items.${milestone.key}.title`)}
-                              </h3>
-                            </div>
-
-                            <Badge
-                              variant="outline"
-                              className={cn(
-                                'font-mono text-[10px]',
-                                isActive
-                                  ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
-                                  : 'border-white/[0.09] bg-background/60 text-muted-foreground',
-                              )}
-                            >
-                              {t(`roadmap.status.${milestone.status}`)}
-                            </Badge>
+                            )}
                           </div>
 
-                          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                            {t(`roadmap.items.${milestone.key}.description`)}
+                          <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
+                            {t(`features.items.${feature.key}.title`)}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                            {t(`features.items.${feature.key}.description`)}
                           </p>
                         </div>
-                      </motion.li>
+
+                        <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
+                          {feature.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md border border-white/[0.07] bg-background/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                              translate="no"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </motion.article>
                     );
                   })}
-                </ol>
-              </div>
-            </section>
+                </div>
+              </section>
 
-            {/* Open Source CTA */}
-            <section className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-              <motion.div
-                {...FADE_UP}
-                className={cn(
-                  SURFACE_CARD,
-                  'relative overflow-hidden rounded-3xl border border-amber-500/30 p-8 sm:p-10',
-                )}
+              {/* Architecture — KokonutUI SmoothTab */}
+              <section
+                id="architecture"
+                className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/65 to-transparent"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-amber-500/12 blur-3xl"
-                />
-
-                <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-                  <div className="max-w-2xl">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
-                      {t('cta.eyebrow')}
+                <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+                  <motion.div
+                    {...FADE_UP}
+                    className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+                  >
+                    <div>
+                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
+                        {t('architecture.eyebrow')}
+                      </p>
+                      <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+                        {t('architecture.title')}
+                      </h2>
+                    </div>
+                    <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                      {t('architecture.subtitle')}
                     </p>
-                    <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
-                      {t('cta.title')}
-                    </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                      {t('cta.description')}
-                    </p>
-                  </div>
+                  </motion.div>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    <GradientButton
-                      type="button"
-                      variant="orange"
-                      onClick={() => openExternal(LINKS.repo)}
-                      className="h-11 rounded-xl px-5 text-sm font-medium"
-                    >
-                      <span className="inline-flex items-center gap-2 text-amber-100">
-                        <Terminal className="size-4" aria-hidden="true" />
-                        {t('cta.star')}
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
-                      </span>
-                    </GradientButton>
-
-                    <a
-                      href={LINKS.issues}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-11 items-center rounded-xl border border-white/[0.1] bg-background/60 px-4 text-sm font-medium text-foreground transition-colors hover:border-amber-400/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {t('cta.issues')}
-                    </a>
-
-                    <a
-                      href={LINKS.security}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {t('cta.security')}
-                    </a>
+                  <div className="mt-10">
+                    <SmoothTab
+                      items={architectureTabs}
+                      defaultTabId="workspace"
+                      activeColor="bg-amber-400"
+                      activeTextColor="text-zinc-950"
+                      label={t('architecture.title')}
+                      className="max-w-none"
+                    />
                   </div>
                 </div>
-              </motion.div>
-            </section>
-          </main>
-        </ScrollIndex>
+              </section>
 
-        {/* Footer */}
-        <footer className="border-t border-white/[0.07] bg-background/80">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-amber-500/30 bg-[#0F172A] p-1">
-                <img
-                  src="/brand/idwick.svg"
-                  alt="idwick"
-                  width={30}
-                  height={30}
-                  className="size-full object-contain"
-                />
-              </span>
-              <div className="space-y-0.5">
-                <span className="font-semibold tracking-tight" translate="no">
-                  idwick
+              {/* Quick Start Preview — KokonutUI SmoothTab + Terminal CodeBlock */}
+              <section
+                id="quickstart"
+                className="scroll-mt-24 border-t border-border/60"
+              >
+                <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+                  <motion.div
+                    {...FADE_UP}
+                    className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
+                          {t('quickstart.eyebrow')}
+                        </p>
+                        <Badge
+                          variant="outline"
+                          className="border-amber-500/35 bg-amber-500/10 font-mono text-[10px] text-amber-300"
+                        >
+                          {t('quickstart.previewBadge')}
+                        </Badge>
+                      </div>
+                      <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+                        {t('quickstart.title')}
+                      </h2>
+                    </div>
+                    <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                      {t('quickstart.subtitle')}
+                    </p>
+                  </motion.div>
+
+                  <div className="mt-10">
+                    <SmoothTab
+                      items={quickstartTabs}
+                      defaultTabId="compose"
+                      activeColor="bg-amber-400"
+                      activeTextColor="text-zinc-950"
+                      label={t('quickstart.title')}
+                      className="max-w-none"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              {/* Roadmap — Vertical Timeline */}
+              <section
+                id="roadmap"
+                className="scroll-mt-24 border-t border-border/60 bg-white/[0.01]"
+              >
+                <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+                  <motion.div
+                    {...FADE_UP}
+                    className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+                  >
+                    <div>
+                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
+                        {t('roadmap.eyebrow')}
+                      </p>
+                      <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+                        {t('roadmap.title')}
+                      </h2>
+                    </div>
+                    <a
+                      href={LINKS.milestones}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-amber-400/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {t('roadmap.viewMilestones')}
+                      <ArrowUpRight className="size-3.5 text-amber-400" aria-hidden="true" />
+                    </a>
+                  </motion.div>
+
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                    {t('roadmap.subtitle')}
+                  </p>
+
+                  <ol className="relative mt-10 space-y-4 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-px before:bg-linear-to-b before:from-amber-400/70 before:via-white/15 before:to-transparent">
+                    {ROADMAP_MILESTONES.map((milestone, index) => {
+                      const isActive = milestone.status === 'active';
+                      const isFuture = milestone.status === 'future';
+                      return (
+                        <motion.li
+                          key={milestone.key}
+                          initial={{ opacity: 0, x: -8 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true, amount: 0.15 }}
+                          transition={{
+                            duration: 0.35,
+                            delay: index * 0.03,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="relative pl-12"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              'absolute left-3 top-6 flex size-3.5 items-center justify-center rounded-full border',
+                              isActive
+                                ? 'border-amber-300 bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.7)]'
+                                : isFuture
+                                  ? 'border-white/20 bg-zinc-900'
+                                  : 'border-amber-500/40 bg-zinc-950',
+                            )}
+                          >
+                            {isActive && (
+                              <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                            )}
+                          </span>
+
+                          <div
+                            className={cn(
+                              SURFACE_CARD,
+                              'rounded-2xl border p-5 transition-colors',
+                              isActive
+                                ? 'border-amber-500/45 shadow-[0_0_36px_-18px_rgba(249,179,28,0.35)]'
+                                : 'border-white/[0.08] hover:border-white/15',
+                            )}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex items-center gap-3">
+                                <span
+                                  className={cn(
+                                    'rounded-md border px-2 py-0.5 font-mono text-xs font-semibold',
+                                    isActive
+                                      ? 'border-amber-400/45 bg-amber-500/15 text-amber-300'
+                                      : 'border-white/10 bg-white/[0.04] text-foreground',
+                                  )}
+                                  translate="no"
+                                >
+                                  {milestone.version}
+                                </span>
+                                <h3 className="text-base font-semibold tracking-tight text-foreground">
+                                  {t(`roadmap.items.${milestone.key}.title`)}
+                                </h3>
+                              </div>
+
+                              <Badge
+                                variant="outline"
+                                className={cn(
+                                  'font-mono text-[10px]',
+                                  isActive
+                                    ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                                    : 'border-white/[0.09] bg-background/60 text-muted-foreground',
+                                )}
+                              >
+                                {t(`roadmap.status.${milestone.status}`)}
+                              </Badge>
+                            </div>
+
+                            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                              {t(`roadmap.items.${milestone.key}.description`)}
+                            </p>
+                          </div>
+                        </motion.li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              </section>
+
+              {/* Open Source CTA */}
+              <section className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+                <motion.div
+                  {...FADE_UP}
+                  className={cn(
+                    SURFACE_CARD,
+                    'relative overflow-hidden rounded-3xl border border-amber-500/30 p-8 sm:p-10',
+                  )}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-amber-400/65 to-transparent"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-amber-500/12 blur-3xl"
+                  />
+
+                  <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+                    <div className="max-w-2xl">
+                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
+                        {t('cta.eyebrow')}
+                      </p>
+                      <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+                        {t('cta.title')}
+                      </h2>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {t('cta.description')}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={LINKS.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={PRIMARY_GRADIENT_LINK}
+                      >
+                        <Terminal className="size-4 text-amber-300" aria-hidden="true" />
+                        {t('cta.star')}
+                        <ArrowUpRight
+                          className="size-4 text-amber-300/90 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+
+                      <a
+                        href={LINKS.issues}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex h-11 items-center rounded-xl border border-white/[0.1] bg-background/60 px-4 text-sm font-medium text-foreground transition-colors hover:border-amber-400/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {t('cta.issues')}
+                      </a>
+
+                      <a
+                        href={LINKS.security}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {t('cta.security')}
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              </section>
+            </main>
+          </ScrollIndex>
+
+          {/* Footer */}
+          <footer className="border-t border-white/[0.07] bg-background/80">
+            <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-amber-500/30 bg-[#0F172A] p-1">
+                  <img
+                    src="/brand/idwick.svg"
+                    alt="idwick"
+                    width={30}
+                    height={30}
+                    loading="lazy"
+                    className="size-full object-contain"
+                  />
                 </span>
-                <p className="text-xs text-muted-foreground">{t('footer.tagline')}</p>
+                <div className="space-y-0.5">
+                  <span className="font-semibold tracking-tight" translate="no">
+                    idwick
+                  </span>
+                  <p className="text-xs text-muted-foreground">{t('footer.tagline')}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                <a
+                  href={LINKS.nvclab}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  translate="no"
+                >
+                  nvclab.com
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={LINKS.status}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Activity className="size-3.5 text-amber-400" aria-hidden="true" />
+                  {t('footer.status')}
+                </a>
+                <a
+                  href={LINKS.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  translate="no"
+                >
+                  GitHub
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={LINKS.license}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-xs transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  translate="no"
+                >
+                  MPL-2.0
+                </a>
+                <span className="font-mono text-xs text-muted-foreground/75" translate="no">
+                  © {currentYear} NvcLab
+                </span>
               </div>
             </div>
-
-            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <a
-                href={LINKS.nvclab}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                translate="no"
-              >
-                nvclab.com
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={LINKS.status}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <Activity className="size-3.5 text-amber-400" aria-hidden="true" />
-                {t('footer.status')}
-              </a>
-              <a
-                href={LINKS.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                translate="no"
-              >
-                GitHub
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={LINKS.license}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-xs transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                translate="no"
-              >
-                MPL-2.0
-              </a>
-              <span className="font-mono text-xs text-muted-foreground/75" translate="no">
-                © {currentYear} NvcLab
-              </span>
-            </div>
-          </div>
           </footer>
         </div>
       </div>

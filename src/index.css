@@ -64,7 +64,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans scroll-smooth motion-reduce:scroll-auto;
+    @apply font-sans scroll-smooth touch-manipulation motion-reduce:scroll-auto;
   }
   body {
     @apply bg-background text-foreground overflow-x-hidden;
