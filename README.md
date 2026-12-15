@@ -1,50 +1,39 @@
 <div align="center">
 
-<img src="public/brand/idwick.svg" alt="idwick logo" width="84" height="84" />
+<img src="public/brand/idwick.svg" alt="idwick logo" width="76" height="76" />
 
 # idwick Web
 
 **Official website for [idwick](https://github.com/NvcLab/idwick) — [idwick.nvclab.com](https://idwick.nvclab.com)**
 
-[![CI](https://github.com/NvcLab/idwick-web/actions/workflows/ci.yml/badge.svg)](https://github.com/NvcLab/idwick-web/actions/workflows/ci.yml)
-[![Release](https://github.com/NvcLab/idwick-web/actions/workflows/release.yml/badge.svg)](https://github.com/NvcLab/idwick-web/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
-[![Live](https://img.shields.io/badge/Live-idwick.nvclab.com-f59e0b)](https://idwick.nvclab.com)
+[![Live](https://img.shields.io/badge/Live-idwick.nvclab.com-f59e0b?style=flat-square)](https://idwick.nvclab.com)
+[![CI](https://img.shields.io/github/actions/workflow/status/NvcLab/idwick-web/ci.yml?label=CI&style=flat-square)](https://github.com/NvcLab/idwick-web/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/actions/workflow/status/NvcLab/idwick-web/release.yml?label=Release&style=flat-square)](https://github.com/NvcLab/idwick-web/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-zinc?style=flat-square)](./LICENSE)
 
 </div>
 
 ---
 
-## Overview
+Public website and architecture showcase for **[idwick](https://github.com/NvcLab/idwick)** — a lightweight, headless-first OpenID Connect (OIDC) Identity Provider written in Rust (`~25–35 MB` RAM, zero custom cryptography, optional bundled SPA UI).
 
-`idwick-web` is the official public website and architecture showcase for **[idwick](https://github.com/NvcLab/idwick)** — a lightweight, headless-first OpenID Connect (OIDC) Identity Provider written in Rust.
+## What's Inside
 
-## Stack
+- **Core Design:** Overview of idwick's OIDC 1.0 / OAuth 2.1 core, audited cryptography, modular auth providers, and zero-telemetry self-hosting defaults.
+- **Architecture:** Interactive breakdown of the 6-crate hexagonal Rust workspace, headless vs. bundled deployment modes, and security invariants.
+- **Self-Hosting Preview:** Target `docker-compose.yml`, OIDC Discovery document, and `idwick` CLI reference.
+- **Public Roadmap:** Incremental milestone timeline from `v0.1` to `v1.0` and beyond.
 
-- **Frontend:** React 19, strict TypeScript, Vite 6, Tailwind CSS 4, `shadcn/ui`, self-hosted Geist Variable typography, and EN/RU `i18next` localization.
-- **Runtime:** Zero-dependency Go HTTP static server (`server/main.go`) with immutable asset caching, strict security headers (CSP, Trusted Types, HSTS, COOP, `nosniff`, `DENY`), `/health` probe, and graceful shutdown.
-- **Container:** Multi-stage BuildKit `Dockerfile` with digest-pinned base images and a non-root `distroless` runtime stage.
+## Built With
 
-## Quick Start
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, `shadcn/ui`, `KokonutUI`, `Motion`, self-hosted Geist Variable typography, and EN/RU `i18next` localization.
+- **Runtime:** Zero-dependency Go static server (`server/main.go`) in a non-root `distroless` container with strict security headers (CSP, Trusted Types, HSTS, COOP) and `/health` probe.
 
-```bash
-npm ci
-npm run dev
-```
+## Links
 
-Build and verify locally:
-
-```bash
-npm run typecheck
-npm run build
-```
-
-Run with Docker:
-
-```bash
-docker build -t idwick-web .
-docker run --rm -p 8080:8080 idwick-web
-```
+- **Live site:** [idwick.nvclab.com](https://idwick.nvclab.com) · **NvcLab:** [nvclab.com](https://nvclab.com)
+- **idwick source & docs:** [NvcLab/idwick](https://github.com/NvcLab/idwick)
+- **Contributing:** see [CONTRIBUTING.md](./CONTRIBUTING.md) · **Security:** see [SECURITY.md](./SECURITY.md)
 
 ## License
 

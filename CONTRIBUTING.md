@@ -18,4 +18,4 @@ Thank you for your interest in contributing to `idwick-web`!
 
 - Keep PRs focused and small.
 - Do not commit secrets, environment files, or private infrastructure details.
-- Follow existing TypeScript, Tailwind CSS, and `shadcn/ui` conventions.
+- Follow existing TypeScript, Tailwind CSS, `shadcn/ui`, and `KokonutUI` conventions.
