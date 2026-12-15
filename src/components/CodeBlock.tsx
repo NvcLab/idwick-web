@@ -80,20 +80,20 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/9 bg-linear-to-b from-card/90 to-[#0b0c11]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.075),0_14px_36px_-18px_rgba(0,0,0,0.75)]">
-      <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.025] px-4 py-2.5">
-        <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
+    <div className="min-w-0 overflow-hidden rounded-2xl border border-white/9 bg-linear-to-b from-card/90 to-[#0b0c11]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.075),0_14px_36px_-18px_rgba(0,0,0,0.75)]">
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-white/[0.025] px-3 py-2.5 sm:px-4">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+          <div className="hidden shrink-0 items-center gap-1.5 sm:flex" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-white/15" />
             <span className="size-2.5 rounded-full bg-white/15" />
             <span className="size-2.5 rounded-full bg-white/15" />
           </div>
           <span
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground"
+            className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-foreground"
             translate="no"
           >
-            <Terminal className="size-3.5 text-amber-400/80" aria-hidden="true" />
-            {title}
+            <Terminal className="size-3.5 shrink-0 text-amber-400/80" aria-hidden="true" />
+            <span className="truncate">{title}</span>
           </span>
         </div>
 
@@ -101,7 +101,7 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
           type="button"
           onClick={handleCopy}
           aria-live="polite"
-          className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-white/[0.09] bg-background/70 px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-amber-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/[0.09] bg-background/70 px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-amber-400/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {copied ? (
             <>
@@ -121,11 +121,12 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
         tabIndex={0}
         role="region"
         aria-label={title}
-        className="overflow-x-auto p-4 font-mono text-xs leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:text-[13px]"
+        data-no-swipe=""
+        className="max-w-full touch-auto overflow-x-auto p-3 font-mono text-xs leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-4 sm:text-[13px]"
       >
         <code translate="no" className="block min-w-max">
           {lines.map((line, index) => (
-            <div key={index} className="flex gap-4 rounded px-1 hover:bg-white/[0.02]">
+            <div key={index} className="flex gap-3 rounded px-1 hover:bg-white/[0.02] sm:gap-4">
               <span
                 aria-hidden="true"
                 className="w-5 shrink-0 select-none text-right text-zinc-600 tabular-nums"

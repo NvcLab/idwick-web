@@ -160,9 +160,12 @@ export default function SmoothTab({
   const baseId = useId();
   const tablistRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [panelHeight, setPanelHeight] = useState<number | undefined>(undefined);
+  const didMount = useRef(false);
   const rects = useRef<TabRect[]>([]);
   const size = useRef({ width: 0, height: 0 });
   const anim = useRef<AnimationPlaybackControls | null>(null);
@@ -230,14 +233,49 @@ export default function SmoothTab({
       paint(progress.get());
     };
     measure();
+    const rafId = window.requestAnimationFrame(measure);
     const observer = new ResizeObserver(measure);
     observer.observe(tablist);
+    window.addEventListener("resize", measure);
     document.fonts.ready.then(measure).catch(() => undefined);
     return () => {
       alive = false;
+      window.cancelAnimationFrame(rafId);
       observer.disconnect();
+      window.removeEventListener("resize", measure);
     };
   }, [count, paint, progress, titlesKey]);
+
+  // Fit viewport height to the active panel so shorter tabs (e.g. CLI) have no empty void.
+  useEffect(() => {
+    const activePanel = panelRefs.current[selected];
+    if (!activePanel) {
+      return;
+    }
+    const syncHeight = () => {
+      const next = Math.ceil(activePanel.getBoundingClientRect().height);
+      if (next > 0) {
+        setPanelHeight(next);
+      }
+    };
+    syncHeight();
+    const ro = new ResizeObserver(syncHeight);
+    ro.observe(activePanel);
+    return () => ro.disconnect();
+  }, [selected, titlesKey]);
+
+  // Keep the selected tab scrolled into view inside horizontally scrollable mobile tablists.
+  useEffect(() => {
+    if (!didMount.current) {
+      didMount.current = true;
+      return;
+    }
+    tabRefs.current[selected]?.scrollIntoView({
+      behavior: reducedMotion.current ? "auto" : "smooth",
+      block: "nearest",
+      inline: "center",
+    });
+  }, [selected]);
 
   useEffect(() => {
     const unsubscribe = progress.on("change", paint);
@@ -310,6 +348,13 @@ export default function SmoothTab({
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (count < 2 || (e.pointerType === "mouse" && e.button !== 0)) {
+      return;
+    }
+    if (
+      (e.target as HTMLElement | null)?.closest(
+        "pre, code, [data-no-swipe], button, a, input, textarea"
+      )
+    ) {
       return;
     }
     drag.current = {
@@ -401,7 +446,7 @@ export default function SmoothTab({
 
   return (
     <div className={cn("flex w-full max-w-md flex-col gap-3", className)}>
-      <div className="flex max-w-full justify-start overflow-x-auto pb-1">
+      <div className="-mx-1 flex max-w-[calc(100%+0.5rem)] justify-start overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div
           aria-label={label}
           className="relative inline-flex w-max shrink-0 rounded-full bg-card/90 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_24px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/12 backdrop-blur-md"
@@ -416,7 +461,7 @@ export default function SmoothTab({
                 aria-controls={panelId(i)}
                 aria-selected={isSelected}
                 className={cn(
-                  "relative flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium text-sm",
+                  "relative flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 font-medium text-xs sm:px-3.5 sm:py-1.5 sm:text-sm",
                   "text-zinc-500 transition-colors duration-150 ease-out hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
                   "outline-none focus-visible:outline-2 focus-visible:outline-zinc-400 focus-visible:outline-offset-2"
                 )}
@@ -431,7 +476,7 @@ export default function SmoothTab({
                 tabIndex={isSelected ? 0 : -1}
                 type="button"
               >
-                {Icon && <Icon aria-hidden="true" className="size-4" />}
+                {Icon && <Icon aria-hidden="true" className="size-3.5 sm:size-4" />}
                 <span className="whitespace-nowrap">{item.title}</span>
               </button>
             );
@@ -453,12 +498,12 @@ export default function SmoothTab({
               return (
                 <span
                   className={cn(
-                    "flex shrink-0 items-center gap-1.5 px-3.5 py-1.5 font-medium text-sm",
+                    "flex shrink-0 items-center gap-1.5 px-3 py-2 font-medium text-xs sm:px-3.5 sm:py-1.5 sm:text-sm",
                     activeTextColor
                   )}
                   key={item.id}
                 >
-                  {Icon && <Icon className="size-4" />}
+                  {Icon && <Icon className="size-3.5 sm:size-4" />}
                   <span className="whitespace-nowrap">{item.title}</span>
                 </span>
               );
@@ -468,7 +513,9 @@ export default function SmoothTab({
       </div>
 
       <div
-        className="relative touch-pan-y overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] data-dragging:cursor-grabbing"
+        className="relative touch-pan-y overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.015] transition-[height] duration-250 ease-out data-dragging:cursor-grabbing"
+        ref={viewportRef}
+        style={panelHeight !== undefined ? { height: panelHeight } : undefined}
         onClickCapture={(e) => {
           if (suppressClick.current) {
             suppressClick.current = false;
@@ -483,7 +530,7 @@ export default function SmoothTab({
         onPointerUp={(e) => endDrag(e, false)}
       >
         <div
-          className="flex will-change-transform"
+          className="flex items-start will-change-transform"
           ref={trackRef}
           style={{
             width: `${count * 100}%`,
@@ -493,7 +540,7 @@ export default function SmoothTab({
           {items.map((item, i) => (
             <div
               aria-labelledby={tabId(i)}
-              className="min-h-[220px] p-5 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset"
+              className="min-w-0 p-3 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset sm:p-5"
               id={panelId(i)}
               inert={i !== selected}
               key={item.id}
