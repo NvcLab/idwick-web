@@ -187,9 +187,11 @@ Host: auth.example.com
   "end_session_endpoint": "https://auth.example.com/oauth/logout",
   "jwks_uri": "https://auth.example.com/.well-known/jwks.json",
   "response_types_supported": ["code"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "scopes_supported": ["openid", "profile", "email", "offline_access"],
   "code_challenge_methods_supported": ["S256"],
   "id_token_signing_alg_values_supported": ["EdDSA"],
-  "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"]
+  "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post", "none"]
 }`,
   cli: `# Generate a 256-bit Key Encryption Key (AES-256-GCM)
 idwick keys generate-kek

@@ -21,7 +21,7 @@ Public website and architecture showcase for **[idwick](https://github.com/NvcLa
 
 - **Core Design:** Overview of idwick's OIDC 1.0 / OAuth 2.1 core, audited cryptography, modular auth providers, and zero-telemetry self-hosting defaults.
 - **Architecture:** Interactive breakdown of the 6-crate hexagonal Rust workspace, headless vs. bundled deployment modes, and security invariants.
-- **Self-Hosting Preview:** Target `docker-compose.yml`, OIDC Discovery document, and `idwick` CLI reference.
+- **Self-Hosting & CLI:** Isolated `docker-compose.yml`, OIDC Discovery document, and `idwick` CLI reference (`v0.1.0`).
 - **Public Roadmap:** Incremental milestone timeline from `v0.1` to `v1.0` and beyond.
 
 ## Built With
