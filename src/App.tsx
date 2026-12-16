@@ -762,12 +762,27 @@ export function App() {
                     </a>
                   </m.div>
 
-                  <ol className="relative mt-10 space-y-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-linear-to-b before:from-amber-400/80 before:via-white/15 before:to-transparent sm:before:left-[87px]">
+                  <ol className="relative mt-10 space-y-4">
                     {ROADMAP_MILESTONES.map((milestone, index) => {
                       const isDone = milestone.status === 'done';
                       const isActive = milestone.status === 'active';
                       const isStable = milestone.key === 'v10';
                       const isFuture = milestone.status === 'future';
+                      const nextMilestone = ROADMAP_MILESTONES[index + 1];
+                      const isLastSegment = index === ROADMAP_MILESTONES.length - 2;
+                      const connectorClass = nextMilestone
+                        ? isDone && nextMilestone.status === 'done'
+                          ? 'bg-emerald-400/80'
+                          : isDone && nextMilestone.status === 'active'
+                            ? 'bg-linear-to-b from-emerald-400/80 to-amber-400/85'
+                            : isDone
+                              ? 'bg-linear-to-b from-emerald-400/80 to-white/15'
+                              : isActive
+                                ? 'bg-linear-to-b from-amber-400/85 to-white/15'
+                                : isLastSegment
+                                  ? 'bg-linear-to-b from-white/15 to-transparent'
+                                  : 'bg-white/15'
+                        : null;
                       return (
                         <m.li
                           id={`milestone-${milestone.key}`}
@@ -782,6 +797,17 @@ export function App() {
                           }}
                           className="relative scroll-mt-28 pl-11 sm:pl-[124px]"
                         >
+                          {/* Per-segment vertical timeline rail */}
+                          {connectorClass && (
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                'pointer-events-none absolute -bottom-[38px] left-[15px] top-[37px] z-0 w-px sm:left-[87px]',
+                                connectorClass,
+                              )}
+                            />
+                          )}
+
                           {/* Desktop left version label */}
                           <span
                             className={cn(
@@ -805,7 +831,7 @@ export function App() {
                           <span
                             aria-hidden="true"
                             className={cn(
-                              'absolute left-[7px] top-[21px] flex size-[17px] items-center justify-center rounded-full border sm:left-[79px]',
+                              'absolute left-[7px] top-[21px] z-10 flex size-[17px] items-center justify-center rounded-full border sm:left-[79px]',
                               isDone
                                 ? 'border-emerald-400 bg-emerald-500/25 shadow-[0_0_18px_rgba(52,211,153,0.45)]'
                                 : isActive
