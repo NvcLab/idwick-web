@@ -17,10 +17,10 @@
     "languageLabel": "Switch language"
   },
   "hero": {
-    "statusPill": "v0.2.0 Released · v0.3 In Progress · MPL-2.0",
+    "statusPill": "v0.3.0 Released · v0.4 Up Next · MPL-2.0",
     "title": "Self-hosted OIDC in 30\u00A0MB of RAM",
     "subtitle": "is a headless-first OpenID Connect 1.0 and OAuth 2.1 Identity Provider written in Rust. Run the OpenAPI 3.1 backend alone, or ship the bundled React UI inside one distroless binary with zero Node.js runtime.",
-    "wipNotice": "v0.2.0 (Google Auth, Admin API, SPA UI, ForwardAuth, GHCR) is released; v0.3 (Telegram Auth & multi-provider linking) is now in progress. APIs and schema may change before v1.0.",
+    "wipNotice": "v0.3.0 (Telegram Auth, multi-provider account linking, GitHub/Discord/Apple/custom OIDC, Python & TypeScript SDKs) is released; v0.4 (Passkeys / WebAuthn) is up next. APIs and schema may change before v1.0.",
     "ctaGithub": "View on GitHub",
     "ctaArchitecture": "Read Architecture",
     "ctaRoadmap": "Roadmap",
@@ -148,8 +148,8 @@
   "quickstart": {
     "eyebrow": "Self-Hosting & CLI",
     "title": "Inspect the deployment stack and CLI",
-    "subtitle": "Signed multi-arch GHCR Docker Compose stack, OIDC Discovery document, and built-in operations CLI shipped in v0.2.0.",
-    "previewBadge": "v0.2.0 Ready",
+    "subtitle": "Signed multi-arch GHCR Docker Compose stack, OIDC Discovery document, and built-in operations CLI shipped in v0.3.0.",
+    "previewBadge": "v0.3.0 Ready",
     "tabs": {
       "compose": "docker-compose.yml",
       "discovery": "OIDC Discovery",
@@ -205,7 +205,7 @@
   "cta": {
     "eyebrow": "Open Source · MPL-2.0",
     "title": "Follow development or contribute",
-    "description": "idwick is built in the open under the Mozilla Public License 2.0. Read the architecture docs, check v0.3 issues, or star the repository to track releases.",
+    "description": "idwick is built in the open under the Mozilla Public License 2.0. Read the architecture docs, check v0.4 issues, or star the repository to track releases.",
     "star": "Star on GitHub",
     "issues": "Open Issues",
     "security": "Security Policy"
