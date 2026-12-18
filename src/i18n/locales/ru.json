@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "idwick — Self-hosted OIDC Identity Provider на Rust",
-    "description": "Headless-first OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Работает в 25–35 МБ RAM, без самописной криптографии и с опциональным встроенным SPA."
+    "description": "Headless-first OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Потребляет ~18 МБ RSS, без самописной криптографии и с опциональным встроенным SPA."
   },
   "common": {
     "copy": "Копировать",
@@ -18,7 +18,7 @@
   },
   "hero": {
     "statusPill": "Вышел v0.3.0 · Далее v0.4 · MPL-2.0",
-    "title": "Self-hosted OIDC в 30\u00A0МБ RAM",
+    "title": "Self-hosted OIDC в ~18\u00A0МБ RAM",
     "subtitle": "— это headless-first OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Запускайте чистый OpenAPI 3.1 бэкенд или раздавайте встроенный React SPA из одного distroless-бинарника без Node.js.",
     "wipNotice": "Вышел релиз v0.3.0 (Telegram Auth, связывание провайдеров, GitHub/Discord/Apple/кастомный OIDC, Python и TypeScript SDK); далее в работе v0.4 (Passkeys / WebAuthn). API и схема БД могут меняться до v1.0.",
     "ctaGithub": "Открыть на GitHub",
@@ -27,8 +27,8 @@
     "preview": {
       "header": "idwick-server · distroless",
       "status": "OIDC 1.0",
-      "memoryLabel": "Целевой RSS",
-      "memoryValue": "~28\u00A0МБ",
+      "memoryLabel": "Фактический RSS",
+      "memoryValue": "~18\u00A0МБ",
       "signingLabel": "Подпись токенов",
       "signingValue": "Ed25519 (EdDSA)",
       "flowLabel": "Auth Code Flow",
@@ -37,7 +37,7 @@
       "uiValue": "SERVE_UI=true|false"
     },
     "metrics": {
-      "ram": "Целевой расход RAM",
+      "ram": "Фактический RAM (RSS)",
       "runtime": "Node.js в продакшене",
       "crates": "Модульное ядро",
       "license": "Open Source лицензия"
@@ -104,7 +104,7 @@
         "points": [
           "Типизированный клиент напрямую из схемы OpenAPI 3.1",
           "Единый контракт ошибок RFC 9457 Problem Details",
-          "Минимальный расход памяти (~25\u00A0МБ RAM)"
+          "Минимальный расход памяти (~18\u00A0МБ RSS, ~3–6\u00A0МБ в docker stats)"
         ]
       },
       "bundled": {

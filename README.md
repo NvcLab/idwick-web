@@ -15,7 +15,7 @@
 
 ---
 
-Public website and architecture showcase for **[idwick](https://github.com/NvcLab/idwick)** — a lightweight, headless-first OpenID Connect (OIDC) Identity Provider written in Rust (`~25–35 MB` RAM, zero custom cryptography, optional bundled SPA UI).
+Public website and architecture showcase for **[idwick](https://github.com/NvcLab/idwick)** — a lightweight, headless-first OpenID Connect (OIDC) Identity Provider written in Rust (`~18 MB` RSS, zero custom cryptography, optional bundled SPA UI).
 
 ## What's Inside
 

@@ -16,7 +16,7 @@ export const LINKS = {
 } as const;
 
 export const HERO_METRICS = [
-  { key: 'ram', value: '~25–35 MB' },
+  { key: 'ram', value: '~18 MB' },
   { key: 'runtime', value: '0 Node.js' },
   { key: 'crates', value: '6 Crates' },
   { key: 'license', value: 'MPL-2.0' },
