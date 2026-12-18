@@ -86,6 +86,9 @@ export type MilestoneKey =
   | 'v04'
   | 'v05'
   | 'v06'
+  | 'v07'
+  | 'v08'
+  | 'v09'
   | 'v10'
   | 'v20';
 
@@ -142,6 +145,24 @@ export const ROADMAP_MILESTONES: {
     tags: ['M2M / Device Flow', 'RBAC', 'Back-Channel Logout', 'HMAC Webhooks'],
   },
   {
+    key: 'v07',
+    version: 'v0.7',
+    status: 'planned',
+    tags: ['Invite-Only', 'Suspend / Ban', 'Step-Up Auth', 'Login Alerts', 'GDPR Export'],
+  },
+  {
+    key: 'v08',
+    version: 'v0.8',
+    status: 'planned',
+    tags: ['App Presets', 'SQLite WAL Mode', 'KEK Rotation CLI', 'Offline GeoIP'],
+  },
+  {
+    key: 'v09',
+    version: 'v0.9',
+    status: 'planned',
+    tags: ['PAR (RFC 9126)', 'Personal Access Tokens', 'MCP OAuth 2.1', 'DCR (RFC 7591)'],
+  },
+  {
     key: 'v10',
     version: 'v1.0',
     status: 'planned',
@@ -151,7 +172,7 @@ export const ROADMAP_MILESTONES: {
     key: 'v20',
     version: 'v2.0+',
     status: 'future',
-    tags: ['Organizations', 'DPoP', 'Token Exchange', 'ABAC / Wasm', 'SQLite WAL'],
+    tags: ['Organizations', 'DPoP', 'Token Exchange', 'ABAC / Wasm', 'Hot Reload'],
   },
 ];
 

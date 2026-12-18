@@ -192,13 +192,25 @@
         "title": "Продвинутый OIDC, RBAC и Webhooks",
         "description": "Client Credentials (M2M), Device Flow, Introspection, ES256/RS256, Custom Claims, RBAC для клиентов, аудит Impersonation, Back-Channel Logout и HMAC Webhooks."
       },
+      "v07": {
+        "title": "Контроль доступа, алерты и приватность",
+        "description": "Регистрация по инвайтам и белым спискам доменов, блокировка пользователей с мгновенным отзывом сессий, OIDC step-up auth, уведомления о новых входах (Email/Telegram), лента активности в /profile и GDPR-экспорт."
+      },
+      "v08": {
+        "title": "Удобство self-hosting, пресеты и SQLite-режим",
+        "description": "Пресеты OIDC-клиентов в /admin (Grafana, Forgejo, Nextcloud/OpenCloud, Immich, Outline, Portainer), однофайловый режим SQLite WAL без внешних БД, ротация KEK через CLI и офлайн MaxMind GeoIP."
+      },
+      "v09": {
+        "title": "Современный OAuth 2.1, PAT и MCP Auth",
+        "description": "Pushed Authorization Requests (PAR, RFC 9126), личные API-ключи (PAT) с областями доступа в /profile и MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591) для AI-серверов."
+      },
       "v10": {
         "title": "Стабильный публичный релиз",
         "description": "Продакшен-догфудинг, зелёный CodeQL и регрессионный security-набор, опубликованные бенчмарки RAM/RPS и полные гайды по обновлению."
       },
       "v20": {
         "title": "Развитие с сообществом",
-        "description": "Организации, DPoP (RFC 9449), Token Exchange, адаптивная MFA, ABAC / Actions (CEL/Lua/Wasm), Hot Reload и опциональный адаптер SQLite WAL."
+        "description": "Организации, DPoP (RFC 9449), Token Exchange, адаптивная MFA, ABAC / Actions (CEL/Lua/Wasm), Hot Reload конфигурации и CLI-мигратор из Keycloak/Auth0/Authentik."
       }
     }
   },

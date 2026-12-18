@@ -192,13 +192,25 @@
         "title": "Advanced OIDC, RBAC, and Webhooks",
         "description": "Client Credentials (M2M), Device Flow, Introspection, ES256/RS256, Custom Claims, per-client RBAC, audited Impersonation, Back-Channel Logout, and HMAC Webhooks."
       },
+      "v07": {
+        "title": "Account governance, security alerts, and privacy",
+        "description": "Invite-Only and domain allowlist policies, user suspend/ban with instant revocation, OIDC step-up auth, new-device Email/Telegram login alerts, /profile activity feed, and GDPR export/deletion."
+      },
+      "v08": {
+        "title": "Self-host ergonomics, presets, and SQLite mode",
+        "description": "One-click Admin OIDC presets (Grafana, Forgejo, Nextcloud/OpenCloud, Immich, Outline, Portainer), zero-config single-file SQLite WAL mode, keys rotate-kek CLI, and offline MaxMind GeoIP."
+      },
+      "v09": {
+        "title": "Modern OAuth 2.1, PATs, and MCP auth",
+        "description": "Pushed Authorization Requests (PAR, RFC 9126), self-service scoped Personal Access Tokens in /profile, and MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591) for AI tools."
+      },
       "v10": {
         "title": "Stable public release",
         "description": "Production dogfooding, green CodeQL and security regression suite, published RAM/RPS benchmarks, and complete self-hosting upgrade guides."
       },
       "v20": {
         "title": "Community-driven expansion",
-        "description": "Organizations, DPoP (RFC 9449), Token Exchange, adaptive MFA, ABAC / Actions (CEL/Lua/Wasm), hot reload, and optional SQLite WAL adapter."
+        "description": "Organizations, DPoP (RFC 9449), Token Exchange, adaptive MFA, ABAC / Actions (CEL/Lua/Wasm), live config hot reload, and Keycloak/Auth0/Authentik CLI migrator."
       }
     }
   },
