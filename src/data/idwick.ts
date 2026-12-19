@@ -5,6 +5,7 @@ export const LINKS = {
   releaseV02: 'https://github.com/NvcLab/idwick/releases/tag/v0.2.0',
   releaseV03: 'https://github.com/NvcLab/idwick/releases/tag/v0.3.0',
   releaseV04: 'https://github.com/NvcLab/idwick/releases/tag/v0.4.0',
+  releaseV05: 'https://github.com/NvcLab/idwick/releases/tag/v0.5.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -135,13 +136,15 @@ export const ROADMAP_MILESTONES: {
   {
     key: 'v05',
     version: 'v0.5',
-    status: 'active',
-    tags: ['Argon2id', 'HIBP', 'Magic Links', 'Email OTP', 'TOTP 2FA'],
+    status: 'done',
+    releaseTag: 'v0.5.0',
+    releaseUrl: LINKS.releaseV05,
+    tags: ['Argon2id', 'HIBP', 'Magic Links', 'Email OTP', 'TOTP / WebAuthn 2FA'],
   },
   {
     key: 'v06',
     version: 'v0.6',
-    status: 'planned',
+    status: 'active',
     tags: ['M2M / Device Flow', 'RBAC', 'Back-Channel Logout', 'HMAC Webhooks'],
   },
   {
@@ -177,10 +180,10 @@ export const ROADMAP_MILESTONES: {
 ];
 
 export const CODE_SNIPPETS = {
-  compose: `# Isolated self-host stack (v0.4.0 · signed multi-arch GHCR image)
+  compose: `# Isolated self-host stack (v0.5.0 · signed multi-arch GHCR image)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.4.0
+    image: ghcr.io/nvclab/idwick:v0.5.0
     restart: unless-stopped
     read_only: true
     environment:

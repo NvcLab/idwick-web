@@ -17,10 +17,10 @@
     "languageLabel": "Переключить язык"
   },
   "hero": {
-    "statusPill": "Вышел v0.4.0 · Далее v0.5 · MPL-2.0",
+    "statusPill": "Вышел v0.5.0 · Далее v0.6 · MPL-2.0",
     "title": "Self-hosted OIDC в ~18\u00A0МБ RAM",
     "subtitle": "— это headless-first OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Запускайте чистый OpenAPI 3.1 бэкенд или раздавайте встроенный React SPA из одного distroless-бинарника без Node.js.",
-    "wipNotice": "Вышел релиз v0.4.0 (Passkeys / WebAuthn, управление ключами в /profile и беспарольный вход Conditional UI); далее в работе v0.5 (Email, пароли, Magic Links и 2FA). API и схема БД могут меняться до v1.0.",
+    "wipNotice": "Вышел релиз v0.5.0 (SMTP EmailSender, Magic Links, Email OTP, опциональные пароли Argon2id + HIBP, антибот-защита и 2FA: TOTP, Email OTP, WebAuthn и резервные коды); далее в работе v0.6 (M2M, RBAC и Webhooks). API и схема БД могут меняться до v1.0.",
     "ctaGithub": "Открыть на GitHub",
     "ctaArchitecture": "Архитектура",
     "ctaRoadmap": "Дорожная карта",
@@ -148,8 +148,8 @@
   "quickstart": {
     "eyebrow": "Self-Hosting и CLI",
     "title": "Стек деплоя и встроенный CLI",
-    "subtitle": "Подписанный multi-arch стек Docker Compose (GHCR), документ OIDC Discovery и встроенный CLI из v0.4.0.",
-    "previewBadge": "v0.4.0 готов",
+    "subtitle": "Подписанный multi-arch стек Docker Compose (GHCR), документ OIDC Discovery и встроенный CLI из v0.5.0.",
+    "previewBadge": "v0.5.0 готов",
     "tabs": {
       "compose": "docker-compose.yml",
       "discovery": "OIDC Discovery",
@@ -217,7 +217,7 @@
   "cta": {
     "eyebrow": "Open Source · MPL-2.0",
     "title": "Следите за разработкой или участвуйте",
-    "description": "idwick развивается открыто под лицензией Mozilla Public License 2.0. Изучайте архитектуру, смотрите задачи v0.5 или поставьте звезду репозиторию.",
+    "description": "idwick развивается открыто под лицензией Mozilla Public License 2.0. Изучайте архитектуру, смотрите задачи v0.6 или поставьте звезду репозиторию.",
     "star": "Звезда на GitHub",
     "issues": "Открытые Issues",
     "security": "Политика безопасности"
