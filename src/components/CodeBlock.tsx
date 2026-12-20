@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 interface CodeBlockProps {
   title: string;
   code: string;
+  preClassName?: string;
 }
 
 function renderLine(line: string) {
@@ -63,7 +64,7 @@ function renderLine(line: string) {
   return <span className="text-zinc-200">{line}</span>;
 }
 
-export function CodeBlock({ title, code }: CodeBlockProps) {
+export function CodeBlock({ title, code, preClassName }: CodeBlockProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
 
@@ -122,7 +123,10 @@ export function CodeBlock({ title, code }: CodeBlockProps) {
         role="region"
         aria-label={title}
         data-no-swipe=""
-        className="max-w-full touch-auto overflow-x-auto p-3 font-mono text-xs leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-4 sm:text-[13px]"
+        className={cn(
+          'max-w-full touch-auto overflow-x-auto p-3 font-mono text-xs leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-4 sm:text-[13px]',
+          preClassName,
+        )}
       >
         <code translate="no" className="block min-w-max">
           {lines.map((line, index) => (
