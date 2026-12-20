@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "idwick — Self-hosted OIDC Identity Provider in Rust",
-    "description": "Headless-first OpenID Connect 1.0 and OAuth 2.1 Identity Provider written in Rust. Runs in ~18 MB RSS with zero custom cryptography and an optional bundled UI."
+    "description": "Self-hosted OpenID Connect 1.0 and OAuth 2.1 Identity Provider in Rust. Runs in ~18 MB RAM with no Node.js runtime, no custom cryptography, and an optional built-in UI."
   },
   "common": {
     "copy": "Copy",
@@ -12,218 +12,218 @@
     "primaryLabel": "Primary navigation",
     "features": "Features",
     "architecture": "Architecture",
-    "quickstart": "Quick Start",
+    "quickstart": "Quick start",
     "roadmap": "Roadmap",
     "languageLabel": "Switch language"
   },
   "hero": {
-    "statusPill": "v0.5.0 Released · v0.6 Up Next · MPL-2.0",
-    "title": "Self-hosted OIDC in ~18\u00A0MB of RAM",
-    "subtitle": "is a headless-first OpenID Connect 1.0 and OAuth 2.1 Identity Provider written in Rust. Run the OpenAPI 3.1 backend alone, or ship the bundled React UI inside one distroless binary with zero Node.js runtime.",
-    "wipNotice": "v0.5.0 (SMTP EmailSender, Magic Links, Email OTP, optional Argon2id passwords + HIBP, anti-abuse, and 2FA via TOTP / Email OTP / WebAuthn / Backup Codes) is released; v0.6 (M2M, RBAC & Webhooks) is up next. APIs and schema may change before v1.0.",
-    "ctaGithub": "View on GitHub",
-    "ctaArchitecture": "Read Architecture",
+    "statusPill": "v0.5.0 Released · v0.6 Next · MPL-2.0",
+    "title": "Self-hosted OIDC in ~18\u00A0MB of RAM.",
+    "subtitle": "is an OpenID Connect 1.0 and OAuth 2.1 Identity Provider written in Rust. Run it as a headless API or serve the built-in React UI from one binary with no Node.js runtime.",
+    "wipNotice": "v0.5.0 is out with SMTP email, Magic Links, Email OTP, optional Argon2id passwords + HIBP checks, anti-abuse, and 2FA (TOTP, Email OTP, WebAuthn, backup codes). v0.6 (M2M, RBAC, Webhooks) is next. APIs and schema may change before v1.0.",
+    "ctaGithub": "GitHub",
+    "ctaArchitecture": "Architecture",
     "ctaRoadmap": "Roadmap",
     "preview": {
       "header": "idwick-server · distroless",
-      "status": "OIDC 1.0 Ready",
+      "status": "OIDC 1.0",
       "memoryLabel": "Measured RSS",
       "memoryValue": "~18\u00A0MB",
-      "signingLabel": "Default Signing",
+      "signingLabel": "Default signing",
       "signingValue": "Ed25519 (EdDSA)",
-      "flowLabel": "Auth Code Flow",
+      "flowLabel": "Auth code flow",
       "flowValue": "PKCE S256 + GETDEL",
-      "uiLabel": "Bundled UI",
+      "uiLabel": "Built-in UI",
       "uiValue": "SERVE_UI=true|false"
     },
     "metrics": {
       "ram": "Measured RAM (RSS)",
-      "runtime": "Node.js in Production",
-      "crates": "Hexagonal Workspace",
-      "license": "Open Source License"
+      "runtime": "Node.js in production",
+      "crates": "Rust workspace",
+      "license": "License"
     }
   },
   "features": {
-    "eyebrow": "Core Design",
-    "title": "Built for security, low overhead, and clean self-hosting",
-    "subtitle": "Full OpenID Connect 1.0 and OAuth 2.1 coverage without a heavy runtime or opaque magic.",
+    "eyebrow": "How it works",
+    "title": "Small footprint, plain defaults",
+    "subtitle": "One Rust binary for OIDC login, sessions, and reverse-proxy auth on a VPS or homelab.",
     "items": {
       "headless": {
-        "title": "Headless-first API with optional UI",
-        "description": "Every login, consent, session, and admin flow is documented in OpenAPI 3.1. Set SERVE_UI=false to bring your own frontend, or enable the bundled React SPA served directly by Rust."
+        "title": "API first, optional UI",
+        "description": "Every login, consent, session, and admin action has an OpenAPI 3.1 endpoint. Set SERVE_UI=false to use your own frontend, or SERVE_UI=true to serve the built-in React UI from the same binary."
       },
       "crypto": {
-        "title": "Zero custom cryptography",
-        "description": "Ed25519 (EdDSA) signing by default, AES-256-GCM key envelope encryption, Argon2id password hashing, and constant-time HMAC built exclusively on audited Rust crates."
+        "title": "No custom cryptography",
+        "description": "Tokens are signed with Ed25519 (EdDSA) by default. Private signing keys are encrypted at rest with AES-256-GCM, passwords use Argon2id, and all primitives come from vetted Rust crates."
       },
       "oidc": {
-        "title": "Strict OIDC 1.0 and OAuth 2.1 core",
-        "description": "Discovery, JWKS, Authorization Code with mandatory PKCE (S256), short-lived JWT access tokens, rotating refresh tokens with reuse detection, and standard logout flows."
+        "title": "OIDC 1.0 and OAuth 2.1",
+        "description": "Standard Discovery, JWKS, Authorization Code with required PKCE (S256), short-lived JWT access tokens, rotating refresh tokens with reuse detection, and RP-Initiated Logout."
       },
       "providers": {
-        "title": "Modular sign-in and strict account linking",
-        "description": "Plug in Google, Telegram (Mini App and Widget), Passkeys, Email, or 2FA via clean Rust traits. Accounts match strictly on (provider, provider_user_id) and never auto-merge silently by email."
+        "title": "Explicit account linking",
+        "description": "Enable Google, GitHub, Discord, Apple, Telegram, Passkeys, Email, or 2FA through config. Accounts match only by (provider, provider_user_id) and are never merged by email."
       },
       "selfhost": {
-        "title": "Isolated defaults and zero telemetry",
-        "description": "Deploy with an isolated Docker Compose stack (PostgreSQL 18 + Valkey 9) or connect your existing database and cache. Nothing ever phones home."
+        "title": "Homelab-ready deployment",
+        "description": "Run docker compose up -d for an isolated PostgreSQL 18 + Valkey 9 stack with no exposed database ports, or point DATABASE_URL and VALKEY_URL at your existing servers. Nothing phones home."
       },
       "dx": {
-        "title": "Predictable operations from day one",
-        "description": "Declarative YAML client config, ForwardAuth for Caddy, Nginx, and Traefik, built-in OIDC tester, PII-free Prometheus /metrics, and transactional audit logs."
+        "title": "Built for reverse proxies",
+        "description": "Put idwick in front of internal apps with ForwardAuth for Caddy, Nginx, and Traefik, configure OIDC clients in YAML, test flows in the built-in OIDC tester, and scrape PII-free Prometheus /metrics."
       }
     }
   },
   "architecture": {
-    "eyebrow": "Under the Hood",
-    "title": "Hexagonal 6-crate Rust workspace",
-    "subtitle": "Clean boundaries keep domain logic free of I/O so new providers, Passkeys, and RBAC land without rewrites.",
+    "eyebrow": "Architecture",
+    "title": "Six crates, clear boundaries",
+    "subtitle": "Core OIDC and domain rules stay free of database and HTTP code. New providers and policies plug in through traits.",
     "tabs": {
-      "workspace": "6-Crate Workspace",
-      "modes": "Deployment Modes",
-      "security": "Security Invariants"
+      "workspace": "6 crates",
+      "modes": "Run modes",
+      "security": "Security rules"
     },
     "layerLabels": {
-      "domain": "Pure Domain",
+      "domain": "Domain",
       "adapter": "Adapters",
-      "edge": "HTTP & CLI Edge"
+      "edge": "HTTP & CLI"
     },
     "crates": {
-      "core": "Domain types, Newtype IDs, and trait ports (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider) with zero I/O.",
-      "crypto": "EdDSA, ES256, and RS256 JWT signing, zero-downtime JWKS rotation, AES-256-GCM KEK encryption, Argon2id, and constant-time HMAC.",
-      "storage": "PostgreSQL 16+ repositories via sqlx, transactional UnitOfWork, advisory locks, Valkey 9 atomic GETDEL, and in-memory test adapters.",
-      "oidc": "OIDC Discovery, ETag-cached JWKS, authorize, token, userinfo, revoke, and logout endpoints with mandatory PKCE S256.",
-      "providers": "External sign-in adapters (Google OIDC, Telegram Mini App and Widget, GitHub, Discord, custom OIDC) behind IdentityProvider.",
-      "server": "Axum HTTP server, OpenAPI 3.1 (utoipa), RFC 9457 error responses, proxy-aware rate limiting, optional SPA serving, and clap CLI."
+      "core": "Domain types, Newtype IDs, and traits (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider). No I/O.",
+      "crypto": "EdDSA, ES256, and RS256 JWT signing, JWKS key rotation, AES-256-GCM KEK encryption, Argon2id, and constant-time HMAC.",
+      "storage": "PostgreSQL 16+ repositories via sqlx, transactional UnitOfWork, advisory locks, Valkey 9 GETDEL, and in-memory test stores.",
+      "oidc": "OIDC Discovery, ETag-cached JWKS, authorize, token, userinfo, revoke, and logout with required PKCE S256.",
+      "providers": "Sign-in providers (Google, GitHub, Discord, Apple, Telegram, custom OIDC, Passkeys, Email, passwords, 2FA) behind traits.",
+      "server": "Axum HTTP server, OpenAPI 3.1 (utoipa), RFC 9457 errors, proxy-aware rate limiting, optional SPA serving, and clap CLI."
     },
     "modes": {
       "headless": {
         "badge": "SERVE_UI=false",
-        "title": "Headless API-only mode",
-        "description": "Expose pure OIDC and OpenAPI 3.1 endpoints for your own React, Vue, Next.js, or mobile authentication UI.",
+        "title": "Headless API",
+        "description": "Run only OIDC and OpenAPI 3.1 endpoints behind your own React, Vue, Next.js, or mobile frontend.",
         "points": [
-          "Generate a typed client straight from OpenAPI 3.1",
-          "Consistent RFC 9457 Problem Details error contract",
-          "Smallest runtime footprint (~18\u00A0MB RSS, ~3–6\u00A0MB working set)"
+          "Generate typed clients directly from /openapi.json",
+          "RFC 9457 Problem Details errors with stable error codes",
+          "~18\u00A0MB RSS (~3–6\u00A0MB container working set)"
         ]
       },
       "bundled": {
         "badge": "SERVE_UI=true",
-        "title": "Single-container bundled SPA",
-        "description": "Serve the compiled login, consent, profile, and admin SPA directly from the Rust binary with zero Node.js.",
+        "title": "Single container with built-in UI",
+        "description": "Serve the compiled login, consent, profile, and admin UI directly from the Rust binary with no Node.js process.",
         "points": [
-          "Non-root distroless image with read-only rootfs",
-          "Configurable logo, colors, dark theme, and i18n",
-          "Isolated PostgreSQL 18 + Valkey 9 default compose stack"
+          "Non-root distroless image with read-only root filesystem",
+          "Custom logo, accent color, dark/light theme, and EN/RU locales",
+          "Isolated PostgreSQL 18 + Valkey 9 default Docker Compose stack"
         ]
       }
     },
     "security": {
       "singleUse": {
-        "title": "Atomic single-use auth codes",
-        "description": "Codes are consumed atomically via Valkey GETDEL or guarded SQL updates, preventing replay race conditions."
+        "title": "Single-use auth codes",
+        "description": "Authorization codes are consumed atomically with Valkey GETDEL or guarded SQL updates, so a code cannot be replayed twice."
       },
       "reuseDetection": {
         "title": "Refresh token reuse detection",
-        "description": "Every refresh rotates the token inside a family. Presenting a rotated token revokes the entire family immediately."
+        "description": "Each refresh issues a new token in the same family. Presenting an already-used token revokes the entire family."
       },
       "keyRotation": {
         "title": "Zero-downtime key rotation",
-        "description": "Signing keys stay encrypted at rest with versioned AES-256-GCM KEKs and transition across active → verify_only → retired."
+        "description": "Private signing keys stay encrypted in PostgreSQL with versioned AES-256-GCM KEKs and rotate through active -> verify_only -> retired."
       },
       "identityBinding": {
-        "title": "Strict identity binding",
-        "description": "External logins match strictly on (provider, provider_user_id). Emails never silently merge accounts across providers."
+        "title": "No silent account merging",
+        "description": "External logins match only on (provider, provider_user_id). Matching emails never auto-link accounts across providers."
       },
       "rateLimit": {
         "title": "Proxy-aware rate limiting",
-        "description": "Client IPs are read only from TRUSTED_PROXIES, backed by Valkey with an automatic local fallback."
+        "description": "Client IPs are read only from TRUSTED_PROXIES CIDRs. Limits run in Valkey and fall back to local memory if Valkey is down."
       },
       "noTelemetry": {
-        "title": "Zero phone-home telemetry",
-        "description": "All observability stays on your own infrastructure via internal Prometheus /metrics and transactional audit logs."
+        "title": "No telemetry",
+        "description": "idwick makes no outbound phone-home requests. Metrics stay on a local Prometheus port and security events stay in audit_logs."
       }
     }
   },
   "quickstart": {
-    "eyebrow": "Self-Hosting & CLI",
-    "title": "Inspect the deployment stack and CLI",
-    "subtitle": "Signed multi-arch GHCR Docker Compose stack, OIDC Discovery document, and built-in operations CLI shipped in v0.5.0.",
-    "previewBadge": "v0.5.0 Ready",
+    "eyebrow": "Deploy",
+    "title": "Docker Compose, Discovery, and CLI",
+    "subtitle": "Signed multi-arch GHCR images (amd64/arm64), OIDC Discovery output, and CLI commands included in v0.5.0.",
+    "previewBadge": "v0.5.0",
     "tabs": {
       "compose": "docker-compose.yml",
       "discovery": "OIDC Discovery",
-      "cli": "CLI Commands"
+      "cli": "CLI"
     }
   },
   "roadmap": {
-    "eyebrow": "Public Roadmap",
-    "title": "Incremental milestones to v1.0",
-    "subtitle": "Every milestone ships with automated security tests, clean migrations, and zero legacy bloat.",
-    "viewMilestones": "Track Milestones on GitHub",
+    "eyebrow": "Roadmap",
+    "title": "Milestones to v1.0",
+    "subtitle": "Each release adds automated security tests and tested SQL migrations.",
+    "viewMilestones": "Milestones on GitHub",
     "status": {
       "done": "Released · {{version}}",
-      "active": "In Progress",
+      "active": "Next",
       "planned": "Planned",
       "future": "Post-1.0"
     },
     "items": {
       "v01": {
         "title": "Foundation and OIDC core",
-        "description": "6-crate Cargo workspace, PostgreSQL 16+ migrations, Valkey 9 adapters, EdDSA JWKS rotation, OIDC Core with PKCE S256, and day-one security tests."
+        "description": "6-crate Cargo workspace, PostgreSQL 16+ migrations, Valkey 9 adapters, EdDSA JWKS rotation, OIDC Core with PKCE S256, and security tests."
       },
       "v02": {
-        "title": "Google Auth, Headless API, Admin, and SPA",
-        "description": "Google OIDC login, OpenAPI 3.1 + RFC 9457, Admin API and UI, optional React SPA, ForwardAuth, --dev sandbox, Prometheus /metrics, and GHCR images."
+        "title": "Google Auth, headless API, Admin, and SPA",
+        "description": "Google OIDC login, OpenAPI 3.1 + RFC 9457, Admin API and UI, optional React SPA, ForwardAuth, --dev mode, Prometheus /metrics, and GHCR images."
       },
       "v03": {
-        "title": "Telegram Auth, account linking, and thin SDKs",
-        "description": "Multi-bot Telegram Mini App initData and Login Widget, explicit account linking, GitHub/Discord/Apple OIDC, and thin Python & TypeScript SDKs."
+        "title": "Telegram Auth, account linking, and SDKs",
+        "description": "Multi-bot Telegram Mini App initData and Login Widget, explicit account linking, GitHub/Discord/Apple OIDC, and Python & TypeScript SDKs."
       },
       "v04": {
         "title": "Passkeys (WebAuthn / FIDO2)",
-        "description": "Biometric and security-key registration in /profile via webauthn-rs, passwordless Conditional UI sign-in, and dedicated WebAuthn security tests."
+        "description": "Passkey and security-key registration in /profile via webauthn-rs, passwordless Conditional UI sign-in, and WebAuthn security tests."
       },
       "v05": {
         "title": "Email, passwords, Magic Links, and 2FA",
-        "description": "Optional Argon2id passwords with HIBP breach checks, SMTP/API email delivery, Magic Links, Email OTP, anti-abuse guards, and TOTP with backup codes."
+        "description": "Optional Argon2id passwords with HIBP breach checks, SMTP email delivery, Magic Links, Email OTP, anti-abuse guards, and TOTP/WebAuthn 2FA with backup codes."
       },
       "v06": {
-        "title": "Advanced OIDC, RBAC, and Webhooks",
+        "title": "M2M, Device Flow, RBAC, and Webhooks",
         "description": "Client Credentials (M2M), Device Flow, Introspection, ES256/RS256, Custom Claims, per-client RBAC, audited Impersonation, Back-Channel Logout, and HMAC Webhooks."
       },
       "v07": {
-        "title": "Account governance, security alerts, and privacy",
-        "description": "Invite-Only and domain allowlist policies, user suspend/ban with instant revocation, OIDC step-up auth, new-device Email/Telegram login alerts, /profile activity feed, and GDPR export/deletion."
+        "title": "Registration policies, alerts, and GDPR",
+        "description": "Invite-only and domain allowlist policies, user suspend/ban with instant session revocation, OIDC step-up auth, new-device login alerts, /profile activity feed, and GDPR export/delete."
       },
       "v08": {
-        "title": "Self-host ergonomics, presets, and SQLite mode",
-        "description": "One-click Admin OIDC presets (Grafana, Forgejo, Nextcloud/OpenCloud, Immich, Outline, Portainer), zero-config single-file SQLite WAL mode, keys rotate-kek CLI, and offline MaxMind GeoIP."
+        "title": "Homelab presets and SQLite mode",
+        "description": "One-click OIDC presets for Grafana, Forgejo, Nextcloud, Immich, Outline, and Portainer; single-file SQLite WAL mode with no external DB; keys rotate-kek CLI; offline MaxMind GeoIP."
       },
       "v09": {
-        "title": "Modern OAuth 2.1, PATs, and MCP auth",
-        "description": "Pushed Authorization Requests (PAR, RFC 9126), self-service scoped Personal Access Tokens in /profile, and MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591) for AI tools."
+        "title": "OAuth 2.1, PATs, and MCP auth",
+        "description": "Pushed Authorization Requests (PAR, RFC 9126), user Personal Access Tokens in /profile, and MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591)."
       },
       "v10": {
-        "title": "Stable public release",
-        "description": "Production dogfooding, green CodeQL and security regression suite, published RAM/RPS benchmarks, and complete self-hosting upgrade guides."
+        "title": "Stable release",
+        "description": "Production dogfooding, green CodeQL and security regression suite, published RAM/RPS benchmarks, and upgrade guides."
       },
       "v20": {
-        "title": "Community-driven expansion",
-        "description": "Organizations, DPoP (RFC 9449), Token Exchange, adaptive MFA, ABAC / Actions (CEL/Lua/Wasm), live config hot reload, and Keycloak/Auth0/Authentik CLI migrator."
+        "title": "Post-1.0 exploration",
+        "description": "Organizations, DPoP (RFC 9449), Token Exchange, adaptive MFA, ABAC / Actions (CEL/Lua/Wasm), config hot reload, and Keycloak/Auth0/Authentik migrator."
       }
     }
   },
   "cta": {
     "eyebrow": "Open Source · MPL-2.0",
-    "title": "Follow development or contribute",
-    "description": "idwick is built in the open under the Mozilla Public License 2.0. Read the architecture docs, check v0.6 issues, or star the repository to track releases.",
-    "star": "Star on GitHub",
-    "issues": "Open Issues",
-    "security": "Security Policy"
+    "title": "idwick is open source",
+    "description": "Read the source code, inspect the architecture docs, or report bugs on GitHub. Licensed under MPL-2.0 — free to self-host, fork, and integrate.",
+    "star": "GitHub",
+    "issues": "Issues",
+    "security": "Security"
   },
   "footer": {
-    "tagline": "Lightweight headless-first OIDC Identity Provider in Rust by NvcLab.",
+    "tagline": "Self-hosted OIDC Identity Provider in Rust by NvcLab.",
     "status": "Status"
   }
 }

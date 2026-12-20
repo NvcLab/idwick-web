@@ -1,5 +1,5 @@
-name: Bug Report
-description: Report a bug or visual issue on nvclab.com
+name: Bug report
+description: Report a bug or visual issue on idwick.nvclab.com
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -7,15 +7,15 @@ body:
     id: description
     attributes:
       label: What happened?
-      description: A clear and concise description of the bug.
+      description: Describe the bug.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to Reproduce
+      label: Steps to reproduce
       placeholder: |
-        1. Go to https://nvclab.com
+        1. Go to https://idwick.nvclab.com
         2. Click on ...
         3. Observe ...
     validations:

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "idwick — Self-hosted OIDC Identity Provider на Rust",
-    "description": "Headless-first OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Потребляет ~18 МБ RSS, без самописной криптографии и с опциональным встроенным SPA."
+    "description": "Self-hosted OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Работает в ~18 МБ RAM без Node.js, без самописной криптографии и с опциональным встроенным UI."
   },
   "common": {
     "copy": "Копировать",
@@ -12,16 +12,16 @@
     "primaryLabel": "Основная навигация",
     "features": "Возможности",
     "architecture": "Архитектура",
-    "quickstart": "Быстрый старт",
+    "quickstart": "Запуск",
     "roadmap": "Дорожная карта",
     "languageLabel": "Переключить язык"
   },
   "hero": {
     "statusPill": "Вышел v0.5.0 · Далее v0.6 · MPL-2.0",
-    "title": "Self-hosted OIDC в ~18\u00A0МБ RAM",
-    "subtitle": "— это headless-first OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Запускайте чистый OpenAPI 3.1 бэкенд или раздавайте встроенный React SPA из одного distroless-бинарника без Node.js.",
-    "wipNotice": "Вышел релиз v0.5.0 (SMTP EmailSender, Magic Links, Email OTP, опциональные пароли Argon2id + HIBP, антибот-защита и 2FA: TOTP, Email OTP, WebAuthn и резервные коды); далее в работе v0.6 (M2M, RBAC и Webhooks). API и схема БД могут меняться до v1.0.",
-    "ctaGithub": "Открыть на GitHub",
+    "title": "Self-hosted OIDC в ~18\u00A0МБ RAM.",
+    "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Запускайте только API или раздавайте встроенный React UI из одного бинарника без Node.js.",
+    "wipNotice": "Вышел v0.5.0: SMTP-почта, Magic Links, Email OTP, опциональные пароли Argon2id + HIBP, защита от ботов и 2FA (TOTP, Email OTP, WebAuthn, резервные коды). Далее v0.6 (M2M, RBAC, Webhooks). API и схема БД могут меняться до v1.0.",
+    "ctaGithub": "GitHub",
     "ctaArchitecture": "Архитектура",
     "ctaRoadmap": "Дорожная карта",
     "preview": {
@@ -39,132 +39,132 @@
     "metrics": {
       "ram": "Фактический RAM (RSS)",
       "runtime": "Node.js в продакшене",
-      "crates": "Модульное ядро",
-      "license": "Open Source лицензия"
+      "crates": "Rust workspace",
+      "license": "Лицензия"
     }
   },
   "features": {
-    "eyebrow": "Ключевые принципы",
-    "title": "Безопасность, минимум ресурсов и предсказуемый Self-Hosting",
-    "subtitle": "Полная поддержка OpenID Connect 1.0 и OAuth 2.1 без тяжёлого рантайма и скрытой магии.",
+    "eyebrow": "Как устроено",
+    "title": "Мало памяти, понятные настройки",
+    "subtitle": "Один Rust-бинарник для OIDC-входа, сессий и авторизации за обратным прокси на VPS или в homelab.",
     "items": {
       "headless": {
-        "title": "Headless-first API + опциональный UI",
-        "description": "Все сценарии входа, согласия, сессий и админки описаны в OpenAPI 3.1. Выставите SERVE_UI=false под свой фронтенд или включите встроенный React SPA прямо из Rust."
+        "title": "Сначала API, UI по желанию",
+        "description": "Каждый шаг входа, согласия, сессий и админки вынесен в OpenAPI 3.1. Задайте SERVE_UI=false для своего фронтенда или SERVE_UI=true, чтобы раздавать встроенный React UI из того же бинарника."
       },
       "crypto": {
         "title": "Без самописной криптографии",
-        "description": "Подпись Ed25519 (EdDSA) по умолчанию, шифрование ключей AES-256-GCM, Argon2id для паролей и constant-time HMAC только на проверенных Rust-крейтах."
+        "description": "Токены подписываются Ed25519 (EdDSA) по умолчанию. Приватные ключи шифруются в БД через AES-256-GCM, пароли хешируются Argon2id, все примитивы берутся из проверенных Rust-крейтов."
       },
       "oidc": {
-        "title": "Строгое ядро OIDC 1.0 и OAuth 2.1",
-        "description": "Discovery, JWKS, Authorization Code с обязательным PKCE (S256), короткоживущие JWT access-токены, ротация refresh-токенов с детектом повтора и стандартный Logout."
+        "title": "OIDC 1.0 и OAuth 2.1",
+        "description": "Discovery, JWKS, Authorization Code с обязательным PKCE (S256), короткоживущие JWT access-токены, ротация refresh-токенов с детектом повтора и RP-Initiated Logout."
       },
       "providers": {
-        "title": "Модульный вход и строгая привязка аккаунтов",
-        "description": "Подключайте Google, Telegram (Mini App и Widget), Passkeys, Email и 2FA через чистые Rust-трейты. Привязка строго по (provider, provider_user_id) — без тихого слияния по email."
+        "title": "Явная привязка аккаунтов",
+        "description": "Включайте Google, GitHub, Discord, Apple, Telegram, Passkeys, Email или 2FA через конфиг. Аккаунты сопоставляются только по (provider, provider_user_id) и не объединяются по email."
       },
       "selfhost": {
-        "title": "Изолированный дефолт и 0 телеметрии",
-        "description": "Запускайте изолированный Docker Compose (PostgreSQL 18 + Valkey 9) или подключайте свою базу и кеш. Сервер никогда не отправляет данные наружу."
+        "title": "Готово для homelab",
+        "description": "Команда docker compose up -d поднимает изолированные PostgreSQL 18 и Valkey 9 без проброса портов БД наружу. Можно подключить и свои серверы через DATABASE_URL и VALKEY_URL. Телеметрии нет."
       },
       "dx": {
-        "title": "Предсказуемая эксплуатация с первого дня",
-        "description": "Декларативная YAML-конфигурация клиентов, ForwardAuth для Caddy, Nginx и Traefik, встроенный OIDC-тестер, Prometheus /metrics без PII и транзакционные audit-логи."
+        "title": "Удобно за обратным прокси",
+        "description": "Закрывайте внутренние сервисы через ForwardAuth в Caddy, Nginx и Traefik, описывайте OIDC-клиентов в YAML, проверяйте вход во встроенном OIDC-тестере и снимайте Prometheus /metrics без PII."
       }
     }
   },
   "architecture": {
-    "eyebrow": "Под капотом",
-    "title": "Гексагональный Rust workspace из 6 крейтов",
-    "subtitle": "Чёткие границы изолируют доменную логику от I/O: новые провайдеры, Passkeys и RBAC добавляются без переписывания ядра.",
+    "eyebrow": "Архитектура",
+    "title": "Шесть крейтов, чёткие границы",
+    "subtitle": "Доменная логика OIDC отделена от базы и HTTP. Новые провайдеры и политики подключаются через трейты.",
     "tabs": {
       "workspace": "6 крейтов",
       "modes": "Режимы запуска",
-      "security": "Гарантии безопасности"
+      "security": "Правила безопасности"
     },
     "layerLabels": {
-      "domain": "Чистый домен",
+      "domain": "Домен",
       "adapter": "Адаптеры",
-      "edge": "HTTP и CLI слой"
+      "edge": "HTTP и CLI"
     },
     "crates": {
-      "core": "Доменные типы, Newtype ID и порты (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider) без I/O.",
-      "crypto": "Подпись JWT (EdDSA, ES256, RS256), ротация JWKS без простоя, шифрование KEK AES-256-GCM, Argon2id и constant-time HMAC.",
-      "storage": "Репозитории PostgreSQL 16+ на sqlx, транзакционный UnitOfWork, advisory locks, Valkey 9 GETDEL и in-memory адаптеры для тестов.",
-      "oidc": "OIDC Discovery, кеш JWKS с ETag, эндпоинты authorize, token, userinfo, revoke и logout с обязательным PKCE S256.",
-      "providers": "Адаптеры внешнего входа (Google OIDC, Telegram Mini App и Widget, GitHub, Discord, кастомный OIDC) за трейтом IdentityProvider.",
-      "server": "HTTP-сервер Axum, OpenAPI 3.1 (utoipa), ошибки RFC 9457, rate limiting с TRUSTED_PROXIES, опциональная раздача SPA и CLI на clap."
+      "core": "Доменные типы, Newtype ID и трейты (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider). Без I/O.",
+      "crypto": "Подпись JWT (EdDSA, ES256, RS256), ротация JWKS, шифрование KEK через AES-256-GCM, Argon2id и constant-time HMAC.",
+      "storage": "Репозитории PostgreSQL 16+ на sqlx, транзакционный UnitOfWork, advisory locks, Valkey 9 GETDEL и in-memory хранилище для тестов.",
+      "oidc": "OIDC Discovery, кеш JWKS с ETag, authorize, token, userinfo, revoke и logout с обязательным PKCE S256.",
+      "providers": "Провайдеры входа (Google, GitHub, Discord, Apple, Telegram, свой OIDC, Passkeys, Email, пароли, 2FA) за трейтами.",
+      "server": "HTTP-сервер Axum, OpenAPI 3.1 (utoipa), ошибки RFC 9457, rate limiting с TRUSTED_PROXIES, опциональный SPA и CLI на clap."
     },
     "modes": {
       "headless": {
         "badge": "SERVE_UI=false",
-        "title": "Headless-режим (только API)",
-        "description": "Чистые эндпоинты OIDC и OpenAPI 3.1 для вашего собственного фронтенда на React, Vue, Next.js или мобильного приложения.",
+        "title": "Headless API",
+        "description": "Только эндпоинты OIDC и OpenAPI 3.1 для вашего фронтенда на React, Vue, Next.js или мобильного приложения.",
         "points": [
-          "Типизированный клиент напрямую из схемы OpenAPI 3.1",
-          "Единый контракт ошибок RFC 9457 Problem Details",
-          "Минимальный расход памяти (~18\u00A0МБ RSS, ~3–6\u00A0МБ в docker stats)"
+          "Генерация типизированного клиента из /openapi.json",
+          "Ошибки RFC 9457 Problem Details со стабильными кодами",
+          "~18\u00A0МБ RSS (~3–6\u00A0МБ в docker stats)"
         ]
       },
       "bundled": {
         "badge": "SERVE_UI=true",
-        "title": "Единый контейнер со встроенным SPA",
-        "description": "Раздача готового интерфейса входа, согласия, профиля и админки прямо из Rust-бинарника без Node.js.",
+        "title": "Один контейнер со встроенным UI",
+        "description": "Собранный интерфейс входа, согласия, профиля и админки отдаётся прямо из Rust-бинарника без процесса Node.js.",
         "points": [
-          "Non-root distroless-образ с read-only rootfs",
-          "Настройка логотипа, палитры, тёмной темы и языков",
-          "Изолированный стек PostgreSQL 18 + Valkey 9 из коробки"
+          "Non-root distroless-образ с read-only корневой ФС",
+          "Свой логотип, акцентный цвет, тёмная/светлая тема и языки EN/RU",
+          "Изолированный Docker Compose с PostgreSQL 18 и Valkey 9"
         ]
       }
     },
     "security": {
       "singleUse": {
-        "title": "Атомарные одноразовые Auth-коды",
-        "description": "Коды расходуются атомарно через Valkey GETDEL или защищённый SQL UPDATE, исключая гонки повторного использования."
+        "title": "Одноразовые auth-коды",
+        "description": "Коды авторизации расходуются атомарно через Valkey GETDEL или защищённый SQL UPDATE — повторно применить код нельзя."
       },
       "reuseDetection": {
-        "title": "Детект повтора Refresh-токенов",
-        "description": "Каждое обновление ротирует токен в семействе. Повторная отправка старого токена мгновенно отзывает всё семейство."
+        "title": "Детект повтора refresh-токенов",
+        "description": "Каждое обновление выдаёт новый токен в семействе. Повторная отправка старого токена отзывает всё семейство."
       },
       "keyRotation": {
         "title": "Ротация ключей без простоя",
-        "description": "Приватные ключи шифруются версионированными KEK (AES-256-GCM) и переходят через active → verify_only → retired."
+        "description": "Приватные ключи подписи хранятся в PostgreSQL зашифрованными версионированным KEK (AES-256-GCM) и проходят путь active -> verify_only -> retired."
       },
       "identityBinding": {
-        "title": "Строгая привязка идентичности",
-        "description": "Внешний вход сопоставляется строго по (provider, provider_user_id). Аккаунты никогда не склеиваются молча по email."
+        "title": "Без автослияния аккаунтов",
+        "description": "Внешний вход сопоставляется только по (provider, provider_user_id). Совпадение email не объединяет аккаунты разных провайдеров."
       },
       "rateLimit": {
-        "title": "Rate Limiting с учётом прокси",
-        "description": "IP клиента берётся только из TRUSTED_PROXIES; лимиты работают через Valkey с локальным fallback."
+        "title": "Rate limiting с учётом прокси",
+        "description": "IP клиента берётся только из CIDR-списка TRUSTED_PROXIES. Лимиты хранятся в Valkey и переключаются на локальную память при его недоступности."
       },
       "noTelemetry": {
-        "title": "Ноль скрытой телеметрии",
-        "description": "Вся наблюдаемость остаётся на вашей инфраструктуре: внутренний Prometheus /metrics и транзакционные audit-логи."
+        "title": "Без телеметрии",
+        "description": "idwick не отправляет исходящих запросов с телеметрией. Метрики отдаются на локальный порт Prometheus, события пишутся в audit_logs."
       }
     }
   },
   "quickstart": {
-    "eyebrow": "Self-Hosting и CLI",
-    "title": "Стек деплоя и встроенный CLI",
-    "subtitle": "Подписанный multi-arch стек Docker Compose (GHCR), документ OIDC Discovery и встроенный CLI из v0.5.0.",
-    "previewBadge": "v0.5.0 готов",
+    "eyebrow": "Запуск",
+    "title": "Docker Compose, Discovery и CLI",
+    "subtitle": "Подписанные multi-arch образы в GHCR (amd64/arm64), пример OIDC Discovery и команды CLI из v0.5.0.",
+    "previewBadge": "v0.5.0",
     "tabs": {
       "compose": "docker-compose.yml",
       "discovery": "OIDC Discovery",
-      "cli": "Команды CLI"
+      "cli": "CLI"
     }
   },
   "roadmap": {
     "eyebrow": "Дорожная карта",
-    "title": "Пошаговый путь к v1.0",
-    "subtitle": "Каждый релиз выходит с тестами безопасности, чистыми миграциями и без лишнего легаси.",
+    "title": "Этапы до v1.0",
+    "subtitle": "Каждый релиз включает автотесты безопасности и проверенные SQL-миграции.",
     "viewMilestones": "Этапы на GitHub",
     "status": {
-      "done": "Выпущен · {{version}}",
-      "active": "В работе",
-      "planned": "Запланировано",
+      "done": "Вышел · {{version}}",
+      "active": "Далее",
+      "planned": "В планах",
       "future": "После 1.0"
     },
     "items": {
@@ -174,56 +174,56 @@
       },
       "v02": {
         "title": "Google Auth, Headless API, админка и SPA",
-        "description": "Вход через Google OIDC, OpenAPI 3.1 + RFC 9457, Admin API и UI, опциональный React SPA, ForwardAuth, --dev песочница, Prometheus /metrics и GHCR."
+        "description": "Вход через Google OIDC, OpenAPI 3.1 + RFC 9457, Admin API и UI, опциональный React SPA, ForwardAuth, режим --dev, Prometheus /metrics и образы в GHCR."
       },
       "v03": {
-        "title": "Telegram Auth, связывание и тонкие SDK",
-        "description": "Мульти-бот Telegram Mini App initData и Login Widget, явная привязка провайдеров, GitHub/Discord/Apple OIDC и тонкие SDK для Python и TypeScript."
+        "title": "Telegram Auth, связывание и SDK",
+        "description": "Мульти-бот Telegram Mini App initData и Login Widget, явная привязка провайдеров, GitHub/Discord/Apple OIDC и SDK для Python и TypeScript."
       },
       "v04": {
         "title": "Passkeys (WebAuthn / FIDO2)",
-        "description": "Регистрация биометрии и аппаратных ключей в /profile через webauthn-rs, беспарольный вход Conditional UI и набор тестов WebAuthn."
+        "description": "Регистрация Passkey и аппаратных ключей в /profile через webauthn-rs, беспарольный вход Conditional UI и тесты WebAuthn."
       },
       "v05": {
         "title": "Email, пароли, Magic Links и 2FA",
-        "description": "Опциональные пароли Argon2id с проверкой утечек HIBP, отправка писем SMTP/API, Magic Links, Email OTP, антибот-защита и TOTP с резервными кодами."
+        "description": "Опциональные пароли Argon2id с проверкой HIBP, отправка писем по SMTP, Magic Links, Email OTP, защита от ботов и 2FA (TOTP/WebAuthn/резервные коды)."
       },
       "v06": {
-        "title": "Продвинутый OIDC, RBAC и Webhooks",
-        "description": "Client Credentials (M2M), Device Flow, Introspection, ES256/RS256, Custom Claims, RBAC для клиентов, аудит Impersonation, Back-Channel Logout и HMAC Webhooks."
+        "title": "M2M, Device Flow, RBAC и Webhooks",
+        "description": "Client Credentials (M2M), Device Flow, Introspection, ES256/RS256, Custom Claims, RBAC по клиентам, аудит Impersonation, Back-Channel Logout и HMAC Webhooks."
       },
       "v07": {
-        "title": "Контроль доступа, алерты и приватность",
-        "description": "Регистрация по инвайтам и белым спискам доменов, блокировка пользователей с мгновенным отзывом сессий, OIDC step-up auth, уведомления о новых входах (Email/Telegram), лента активности в /profile и GDPR-экспорт."
+        "title": "Политики регистрации, алерты и GDPR",
+        "description": "Инвайты и белые списки доменов, блокировка пользователей с мгновенным отзывом сессий, OIDC step-up auth, уведомления о новых входах, лента активности в /profile и GDPR-экспорт."
       },
       "v08": {
-        "title": "Удобство self-hosting, пресеты и SQLite-режим",
-        "description": "Пресеты OIDC-клиентов в /admin (Grafana, Forgejo, Nextcloud/OpenCloud, Immich, Outline, Portainer), однофайловый режим SQLite WAL без внешних БД, ротация KEK через CLI и офлайн MaxMind GeoIP."
+        "title": "Пресеты для homelab и режим SQLite",
+        "description": "Готовые OIDC-пресеты для Grafana, Forgejo, Nextcloud, Immich, Outline и Portainer; однофайловый режим SQLite WAL без внешних БД; ротация KEK через CLI; офлайн MaxMind GeoIP."
       },
       "v09": {
-        "title": "Современный OAuth 2.1, PAT и MCP Auth",
-        "description": "Pushed Authorization Requests (PAR, RFC 9126), личные API-ключи (PAT) с областями доступа в /profile и MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591) для AI-серверов."
+        "title": "OAuth 2.1, PAT и MCP Auth",
+        "description": "Pushed Authorization Requests (PAR, RFC 9126), личные API-ключи (PAT) в /profile и MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591)."
       },
       "v10": {
-        "title": "Стабильный публичный релиз",
-        "description": "Продакшен-догфудинг, зелёный CodeQL и регрессионный security-набор, опубликованные бенчмарки RAM/RPS и полные гайды по обновлению."
+        "title": "Стабильный релиз",
+        "description": "Проверка в бою, зелёный CodeQL и регрессионный security-набор, опубликованные бенчмарки RAM/RPS и инструкции по обновлению."
       },
       "v20": {
-        "title": "Развитие с сообществом",
-        "description": "Организации, DPoP (RFC 9449), Token Exchange, адаптивная MFA, ABAC / Actions (CEL/Lua/Wasm), Hot Reload конфигурации и CLI-мигратор из Keycloak/Auth0/Authentik."
+        "title": "Планы после 1.0",
+        "description": "Организации, DPoP (RFC 9449), Token Exchange, адаптивная MFA, ABAC / Actions (CEL/Lua/Wasm), Hot Reload конфига и мигратор из Keycloak/Auth0/Authentik."
       }
     }
   },
   "cta": {
     "eyebrow": "Open Source · MPL-2.0",
-    "title": "Следите за разработкой или участвуйте",
-    "description": "idwick развивается открыто под лицензией Mozilla Public License 2.0. Изучайте архитектуру, смотрите задачи v0.6 или поставьте звезду репозиторию.",
-    "star": "Звезда на GitHub",
-    "issues": "Открытые Issues",
-    "security": "Политика безопасности"
+    "title": "idwick открыт под MPL-2.0",
+    "description": "Читайте исходники, изучайте архитектуру или заводите баги на GitHub. Лицензия MPL-2.0 позволяет свободно хостить у себя, форкать и интегрировать.",
+    "star": "GitHub",
+    "issues": "Issues",
+    "security": "Безопасность"
   },
   "footer": {
-    "tagline": "Лёгкий headless-first OIDC Identity Provider на Rust от NvcLab.",
+    "tagline": "Self-hosted OIDC Identity Provider на Rust от NvcLab.",
     "status": "Статус"
   }
 }
