@@ -47,7 +47,13 @@ export function App() {
 
   return (
     <div className="relative min-h-dvh bg-background text-foreground">
-      <TopoBackground />
+      <TopoBackground
+        className="pointer-events-none fixed inset-0 z-0 bg-transparent opacity-35"
+        labels={false}
+        interactive={false}
+      >
+        {null}
+      </TopoBackground>
       <Navbar />
 
       <main id="main-content" className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
