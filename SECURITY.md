@@ -1,17 +1,17 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-Only the latest release deployed from the `main` branch is actively supported and receives security updates.
+Only the latest release deployed from `main` receives security updates.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-**Please do not report security vulnerabilities through public GitHub issues.**
+Do not report security vulnerabilities in public GitHub issues.
 
-Instead, please use GitHub's **Private Vulnerability Reporting** feature on this repository:
+Use GitHub's **Private Vulnerability Reporting** on this repository instead:
 
-1. Go to the **Security** tab of `NvcLab/idwick-web`.
-2. Click **Report a vulnerability** to open a private security advisory.
-3. Include a clear description of the issue, steps to reproduce, and potential impact.
+1. Open the **Security** tab of `NvcLab/idwick-web`.
+2. Select **Report a vulnerability** to open a private security advisory.
+3. Include a description of the issue, reproduction steps, and impact.
 
-You can expect an initial acknowledgement within **72 hours**, and we will work with you to validate and resolve confirmed issues promptly.
+Initial acknowledgment is within 72 hours.
