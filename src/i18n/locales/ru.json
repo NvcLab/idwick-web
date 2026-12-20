@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "idwick — Self-hosted OIDC Identity Provider на Rust",
-    "description": "Self-hosted OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Работает в ~18 МБ RAM без Node.js, без самописной криптографии и с опциональным встроенным UI."
+    "description": "Self-hosted OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Работает в ~18 МБ RAM без самописной криптографии, с ForwardAuth и опциональным встроенным UI."
   },
   "common": {
     "copy": "Копировать",
@@ -11,19 +11,19 @@
     "skipToContent": "Перейти к основному содержимому",
     "primaryLabel": "Основная навигация",
     "features": "Возможности",
+    "config": "Конфиг",
+    "modules": "Модули",
     "architecture": "Архитектура",
-    "quickstart": "Запуск",
     "roadmap": "Дорожная карта",
     "languageLabel": "Переключить язык"
   },
   "hero": {
-    "statusPill": "Вышел v0.5.0 · Далее v0.6 · MPL-2.0",
+    "statusPill": "v0.5.0 · MPL-2.0 · До v1.0",
     "title": "Self-hosted OIDC в ~18\u00A0МБ RAM.",
-    "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 Identity Provider на Rust. Запускайте только API или раздавайте встроенный React UI из одного бинарника без Node.js.",
-    "wipNotice": "Вышел v0.5.0: SMTP-почта, Magic Links, Email OTP, опциональные пароли Argon2id + HIBP, защита от ботов и 2FA (TOTP, Email OTP, WebAuthn, резервные коды). Далее v0.6 (M2M, RBAC, Webhooks). API и схема БД могут меняться до v1.0.",
+    "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 провайдер на Rust. Запускайте только OpenAPI-бэкенд, раздавайте встроенный React UI из того же бинарника или закрывайте сервисы в homelab через ForwardAuth.",
+    "wipNotice": "В v0.5.0 вышли SMTP-почта, Magic Links, Email OTP, пароли Argon2id + HIBP, антибот-защита и 2FA. Далее v0.6 (M2M, RBAC, Webhooks). API и схема БД могут меняться до v1.0.",
+    "ctaStart": "Быстрый старт",
     "ctaGithub": "GitHub",
-    "ctaArchitecture": "Архитектура",
-    "ctaRoadmap": "Дорожная карта",
     "preview": {
       "header": "idwick-server · distroless",
       "status": "OIDC 1.0",
@@ -33,54 +33,94 @@
       "signingValue": "Ed25519 (EdDSA)",
       "flowLabel": "Auth Code Flow",
       "flowValue": "PKCE S256 + GETDEL",
+      "storageLabel": "Хранилище",
+      "storageValue": "PostgreSQL 16+ · Valkey 9",
       "uiLabel": "Встроенный UI",
-      "uiValue": "SERVE_UI=true|false"
-    },
-    "metrics": {
-      "ram": "Фактический RAM (RSS)",
-      "runtime": "Node.js в продакшене",
-      "crates": "Rust workspace",
-      "license": "Лицензия"
+      "uiValue": "SERVE_UI=true|false (статика)"
     }
   },
   "features": {
-    "eyebrow": "Как устроено",
-    "title": "Мало памяти, понятные настройки",
-    "subtitle": "Один Rust-бинарник для OIDC-входа, сессий и авторизации за обратным прокси на VPS или в homelab.",
+    "eyebrow": "Возможности",
+    "title": "Для self-hosting и homelab",
+    "subtitle": "Один Rust-бинарник для OIDC-входа, сессий, 2FA и авторизации за обратным прокси.",
     "items": {
-      "headless": {
-        "title": "Сначала API, UI по желанию",
-        "description": "Каждый шаг входа, согласия, сессий и админки вынесен в OpenAPI 3.1. Задайте SERVE_UI=false для своего фронтенда или SERVE_UI=true, чтобы раздавать встроенный React UI из того же бинарника."
+      "stack": {
+        "title": "Работает с вашим прокси и софтом.",
+        "description": "Подключайте Grafana, Forgejo, Immich или свои бэкенды через OIDC 1.0 и ForwardAuth в Caddy, Nginx и Traefik."
       },
-      "crypto": {
-        "title": "Без самописной криптографии",
-        "description": "Токены подписываются Ed25519 (EdDSA) по умолчанию. Приватные ключи шифруются в БД через AES-256-GCM, пароли хешируются Argon2id, все примитивы берутся из проверенных Rust-крейтов."
-      },
-      "oidc": {
-        "title": "OIDC 1.0 и OAuth 2.1",
-        "description": "Discovery, JWKS, Authorization Code с обязательным PKCE (S256), короткоживущие JWT access-токены, ротация refresh-токенов с детектом повтора и RP-Initiated Logout."
+      "api": {
+        "title": "Сначала API, UI по желанию.",
+        "description": "Все сценарии входа, согласия, сессий и админки описаны в OpenAPI 3.1. Встроенный React UI включается флагом SERVE_UI."
       },
       "providers": {
-        "title": "Явная привязка аккаунтов",
-        "description": "Включайте Google, GitHub, Discord, Apple, Telegram, Passkeys, Email или 2FA через конфиг. Аккаунты сопоставляются только по (provider, provider_user_id) и не объединяются по email."
+        "title": "OAuth, Telegram и Passkeys.",
+        "description": "Google, GitHub, Discord, Apple, свой OIDC, Telegram Mini App/OTP и WebAuthn Passkeys. Без автослияния по email."
       },
-      "selfhost": {
-        "title": "Готово для homelab",
-        "description": "Команда docker compose up -d поднимает изолированные PostgreSQL 18 и Valkey 9 без проброса портов БД наружу. Можно подключить и свои серверы через DATABASE_URL и VALKEY_URL. Телеметрии нет."
+      "credentials": {
+        "title": "Почта, пароли и 2FA из коробки.",
+        "description": "Magic Links, Email OTP, опциональные пароли Argon2id с проверкой HIBP, TOTP, WebAuthn 2FA и резервные коды."
       },
-      "dx": {
-        "title": "Удобно за обратным прокси",
-        "description": "Закрывайте внутренние сервисы через ForwardAuth в Caddy, Nginx и Traefik, описывайте OIDC-клиентов в YAML, проверяйте вход во встроенном OIDC-тестере и снимайте Prometheus /metrics без PII."
+      "security": {
+        "title": "Защита от ботов и строгий OIDC.",
+        "description": "Turnstile, hCaptcha, встроенный SHA-256 PoW, фильтр временных почт, одноразовые GETDEL-коды и детект повтора refresh-токенов."
+      },
+      "audit": {
+        "title": "Журнал аудита и сессии.",
+        "description": "Все входы, отзывы токенов и действия админов пишутся в PostgreSQL audit_logs и отдаются в Prometheus /metrics без PII."
+      }
+    },
+    "widgets": {
+      "passkeyBtn": "Войти через Passkey",
+      "allowed": "allowed",
+      "challenged": "challenged",
+      "blocked": "blocked",
+      "audit1": "вход по Passkey",
+      "audit2": "подтвердил TOTP 2FA",
+      "audit3": "ротация ключа Ed25519",
+      "audit4": "отозван повтор токена"
+    }
+  },
+  "config": {
+    "eyebrow": "Декларативный конфиг",
+    "title": "Настройка в коде, без лишней магии",
+    "subtitle": "Провайдеры, OIDC-клиенты и правила прокси описываются в YAML или через переменные окружения.",
+    "tabs": {
+      "config": "config.yml",
+      "compose": "docker-compose.yml",
+      "caddy": "Caddyfile",
+      "discovery": "Discovery",
+      "cli": "CLI"
+    },
+    "pillars": {
+      "db": {
+        "title": "Своя БД или изолированный стек",
+        "description": "docker compose up -d поднимает отдельные PostgreSQL 18 и Valkey 9 во внутренней сети; можно подключить и свои базы через DATABASE_URL и VALKEY_URL."
+      },
+      "proxy": {
+        "title": "ForwardAuth за обратным прокси",
+        "description": "Добавьте GET /api/v1/auth/forward в Caddy, Nginx или Traefik, чтобы закрыть внутренние панели в homelab единой сессией."
+      },
+      "keys": {
+        "title": "Ротация ключей без простоя",
+        "description": "Приватные ключи JWKS шифруются AES-256-GCM (MASTER_ENCRYPTION_KEY) и обновляются командой idwick keys rotate."
+      },
+      "sandbox": {
+        "title": "Локальная песочница за секунду",
+        "description": "Запустите idwick serve --dev, чтобы проверить OIDC и документацию /docs в памяти без поднятия PostgreSQL."
       }
     }
+  },
+  "modules": {
+    "eyebrow": "Модули",
+    "title": "Всё в одном бинарнике",
+    "subtitle": "Включайте только нужные функции в конфиге. Без отдельного сервера плагинов и без Node.js в контейнере."
   },
   "architecture": {
     "eyebrow": "Архитектура",
     "title": "Шесть крейтов, чёткие границы",
-    "subtitle": "Доменная логика OIDC отделена от базы и HTTP. Новые провайдеры и политики подключаются через трейты.",
+    "subtitle": "Доменная логика OIDC отделена от базы и HTTP. Вся криптография работает на проверенных Rust-крейтах.",
     "tabs": {
       "workspace": "6 крейтов",
-      "modes": "Режимы запуска",
       "security": "Правила безопасности"
     },
     "layerLabels": {
@@ -95,28 +135,6 @@
       "oidc": "OIDC Discovery, кеш JWKS с ETag, authorize, token, userinfo, revoke и logout с обязательным PKCE S256.",
       "providers": "Провайдеры входа (Google, GitHub, Discord, Apple, Telegram, свой OIDC, Passkeys, Email, пароли, 2FA) за трейтами.",
       "server": "HTTP-сервер Axum, OpenAPI 3.1 (utoipa), ошибки RFC 9457, rate limiting с TRUSTED_PROXIES, опциональный SPA и CLI на clap."
-    },
-    "modes": {
-      "headless": {
-        "badge": "SERVE_UI=false",
-        "title": "Headless API",
-        "description": "Только эндпоинты OIDC и OpenAPI 3.1 для вашего фронтенда на React, Vue, Next.js или мобильного приложения.",
-        "points": [
-          "Генерация типизированного клиента из /openapi.json",
-          "Ошибки RFC 9457 Problem Details со стабильными кодами",
-          "~18\u00A0МБ RSS (~3–6\u00A0МБ в docker stats)"
-        ]
-      },
-      "bundled": {
-        "badge": "SERVE_UI=true",
-        "title": "Один контейнер со встроенным UI",
-        "description": "Собранный интерфейс входа, согласия, профиля и админки отдаётся прямо из Rust-бинарника без процесса Node.js.",
-        "points": [
-          "Non-root distroless-образ с read-only корневой ФС",
-          "Свой логотип, акцентный цвет, тёмная/светлая тема и языки EN/RU",
-          "Изолированный Docker Compose с PostgreSQL 18 и Valkey 9"
-        ]
-      }
     },
     "security": {
       "singleUse": {
@@ -143,17 +161,6 @@
         "title": "Без телеметрии",
         "description": "idwick не отправляет исходящих запросов с телеметрией. Метрики отдаются на локальный порт Prometheus, события пишутся в audit_logs."
       }
-    }
-  },
-  "quickstart": {
-    "eyebrow": "Запуск",
-    "title": "Docker Compose, Discovery и CLI",
-    "subtitle": "Подписанные multi-arch образы в GHCR (amd64/arm64), пример OIDC Discovery и команды CLI из v0.5.0.",
-    "previewBadge": "v0.5.0",
-    "tabs": {
-      "compose": "docker-compose.yml",
-      "discovery": "OIDC Discovery",
-      "cli": "CLI"
     }
   },
   "roadmap": {

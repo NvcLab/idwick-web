@@ -17,28 +17,53 @@ export const LINKS = {
   status: 'https://status.nvclab.com',
 } as const;
 
-export const HERO_METRICS = [
-  { key: 'ram', value: '~18 MB' },
-  { key: 'runtime', value: '0 Node.js' },
-  { key: 'crates', value: '6 Crates' },
-  { key: 'license', value: 'MPL-2.0' },
-] as const;
+export type HeroCommandKey = 'docker' | 'cli' | 'sandbox';
+
+export const HERO_COMMANDS: { key: HeroCommandKey; label: string; command: string }[] = [
+  { key: 'docker', label: 'Docker', command: 'docker compose pull && docker compose up -d' },
+  { key: 'cli', label: 'CLI', command: 'idwick keys generate-kek && idwick doctor' },
+  { key: 'sandbox', label: 'Sandbox', command: 'idwick serve --dev' },
+];
 
 export type FeatureKey =
-  | 'headless'
-  | 'oidc'
-  | 'crypto'
+  | 'stack'
+  | 'api'
   | 'providers'
-  | 'selfhost'
-  | 'dx';
+  | 'credentials'
+  | 'security'
+  | 'audit';
 
-export const FEATURES: { key: FeatureKey; tags: string[] }[] = [
-  { key: 'headless', tags: ['OpenAPI 3.1', 'SERVE_UI', 'RFC 9457'] },
-  { key: 'oidc', tags: ['OIDC 1.0', 'PKCE S256', 'Reuse Detection'] },
-  { key: 'crypto', tags: ['EdDSA', 'AES-256-GCM', 'Argon2id'] },
-  { key: 'providers', tags: ['Google', 'Telegram', 'Passkeys'] },
-  { key: 'selfhost', tags: ['PostgreSQL 16+', 'Valkey 9', 'Zero Telemetry'] },
-  { key: 'dx', tags: ['ForwardAuth', 'Prometheus', 'SDKs'] },
+export const FEATURE_ORDER: FeatureKey[] = [
+  'stack',
+  'api',
+  'providers',
+  'credentials',
+  'security',
+  'audit',
+];
+
+export interface ModuleItem {
+  name: string;
+  category: 'Core' | 'Auth' | 'Provider' | 'Security' | 'Proxy' | 'Ops';
+}
+
+export const MODULES: ModuleItem[] = [
+  { name: 'OIDC 1.0 + PKCE S256', category: 'Core' },
+  { name: 'Passkeys (WebAuthn)', category: 'Auth' },
+  { name: 'Two-Factor (TOTP)', category: 'Auth' },
+  { name: 'Magic Links', category: 'Auth' },
+  { name: 'Email OTP', category: 'Auth' },
+  { name: 'Backup Codes', category: 'Auth' },
+  { name: 'Google / GitHub / Apple', category: 'Provider' },
+  { name: 'Discord & Custom OIDC', category: 'Provider' },
+  { name: 'Telegram Mini App / OTP', category: 'Provider' },
+  { name: 'Argon2id + HIBP Check', category: 'Security' },
+  { name: 'Turnstile / hCaptcha / PoW', category: 'Security' },
+  { name: 'Disposable Email Filter', category: 'Security' },
+  { name: 'Caddy / Nginx ForwardAuth', category: 'Proxy' },
+  { name: 'OpenAPI 3.1 + TS/Py SDKs', category: 'Core' },
+  { name: 'Ed25519 JWKS + KEK Rotation', category: 'Security' },
+  { name: 'Prometheus & Audit Logs', category: 'Ops' },
 ];
 
 export type CrateKey =
@@ -57,7 +82,7 @@ export const WORKSPACE_CRATES: {
 }[] = [
   { key: 'core', name: 'idwick-core', layer: 'domain', deps: ['zero I/O'] },
   { key: 'crypto', name: 'idwick-crypto', layer: 'adapter', deps: ['idwick-core'] },
-  { key: 'storage', name: 'idwick-storage', layer: 'adapter', deps: ['idwick-core', 'sqlx', 'fred'] },
+  { key: 'storage', name: 'idwick-storage', layer: 'adapter', deps: ['sqlx', 'fred'] },
   { key: 'oidc', name: 'idwick-oidc', layer: 'adapter', deps: ['idwick-core'] },
   { key: 'providers', name: 'idwick-providers', layer: 'adapter', deps: ['idwick-core'] },
   { key: 'server', name: 'idwick-server', layer: 'edge', deps: ['axum', 'utoipa', 'clap'] },
@@ -99,88 +124,53 @@ export const ROADMAP_MILESTONES: {
   status: 'done' | 'active' | 'planned' | 'future';
   releaseTag?: string;
   releaseUrl?: string;
-  tags: string[];
 }[] = [
-  {
-    key: 'v01',
-    version: 'v0.1',
-    status: 'done',
-    releaseTag: 'v0.1.0',
-    releaseUrl: LINKS.releaseV01,
-    tags: ['6 Crates', 'PostgreSQL 16+', 'Valkey 9', 'EdDSA JWKS', 'PKCE S256', 'CLI'],
-  },
-  {
-    key: 'v02',
-    version: 'v0.2',
-    status: 'done',
-    releaseTag: 'v0.2.0',
-    releaseUrl: LINKS.releaseV02,
-    tags: ['Google OIDC', 'OpenAPI 3.1', 'Admin UI', 'React SPA', 'ForwardAuth', 'GHCR'],
-  },
-  {
-    key: 'v03',
-    version: 'v0.3',
-    status: 'done',
-    releaseTag: 'v0.3.0',
-    releaseUrl: LINKS.releaseV03,
-    tags: ['Telegram Auth', 'Account Linking', 'GitHub / Discord / Apple', 'Python & TS SDKs'],
-  },
-  {
-    key: 'v04',
-    version: 'v0.4',
-    status: 'done',
-    releaseTag: 'v0.4.0',
-    releaseUrl: LINKS.releaseV04,
-    tags: ['Passkeys', 'WebAuthn / FIDO2', 'webauthn-rs', 'Conditional UI'],
-  },
-  {
-    key: 'v05',
-    version: 'v0.5',
-    status: 'done',
-    releaseTag: 'v0.5.0',
-    releaseUrl: LINKS.releaseV05,
-    tags: ['Argon2id', 'HIBP', 'Magic Links', 'Email OTP', 'TOTP / WebAuthn 2FA'],
-  },
-  {
-    key: 'v06',
-    version: 'v0.6',
-    status: 'active',
-    tags: ['M2M / Device Flow', 'RBAC', 'Back-Channel Logout', 'HMAC Webhooks'],
-  },
-  {
-    key: 'v07',
-    version: 'v0.7',
-    status: 'planned',
-    tags: ['Invite-Only', 'Suspend / Ban', 'Step-Up Auth', 'Login Alerts', 'GDPR Export'],
-  },
-  {
-    key: 'v08',
-    version: 'v0.8',
-    status: 'planned',
-    tags: ['App Presets', 'SQLite WAL Mode', 'KEK Rotation CLI', 'Offline GeoIP'],
-  },
-  {
-    key: 'v09',
-    version: 'v0.9',
-    status: 'planned',
-    tags: ['PAR (RFC 9126)', 'Personal Access Tokens', 'MCP OAuth 2.1', 'DCR (RFC 7591)'],
-  },
-  {
-    key: 'v10',
-    version: 'v1.0',
-    status: 'planned',
-    tags: ['Production Ready', 'CodeQL', 'RAM / RPS Benchmarks', 'Upgrade Guides'],
-  },
-  {
-    key: 'v20',
-    version: 'v2.0+',
-    status: 'future',
-    tags: ['Organizations', 'DPoP', 'Token Exchange', 'ABAC / Wasm', 'Hot Reload'],
-  },
+  { key: 'v01', version: 'v0.1', status: 'done', releaseTag: 'v0.1.0', releaseUrl: LINKS.releaseV01 },
+  { key: 'v02', version: 'v0.2', status: 'done', releaseTag: 'v0.2.0', releaseUrl: LINKS.releaseV02 },
+  { key: 'v03', version: 'v0.3', status: 'done', releaseTag: 'v0.3.0', releaseUrl: LINKS.releaseV03 },
+  { key: 'v04', version: 'v0.4', status: 'done', releaseTag: 'v0.4.0', releaseUrl: LINKS.releaseV04 },
+  { key: 'v05', version: 'v0.5', status: 'done', releaseTag: 'v0.5.0', releaseUrl: LINKS.releaseV05 },
+  { key: 'v06', version: 'v0.6', status: 'active' },
+  { key: 'v07', version: 'v0.7', status: 'planned' },
+  { key: 'v08', version: 'v0.8', status: 'planned' },
+  { key: 'v09', version: 'v0.9', status: 'planned' },
+  { key: 'v10', version: 'v1.0', status: 'planned' },
+  { key: 'v20', version: 'v2.0+', status: 'future' },
 ];
 
-export const CODE_SNIPPETS = {
-  compose: `# Isolated self-host stack (v0.5.0 · signed multi-arch GHCR image)
+export type ConfigTabKey = 'config' | 'compose' | 'caddy' | 'discovery' | 'cli';
+
+export const CODE_SNIPPETS: Record<ConfigTabKey, { file: string; code: string }> = {
+  config: {
+    file: 'config.yml',
+    code: `# Declarative config (overridden by env vars)
+server:
+  serve_ui: true # false = headless OpenAPI 3.1 API only
+  enable_docs: true
+
+oidc:
+  issuer: "https://auth.example.com"
+  access_token_ttl_secs: 900
+  refresh_token_ttl_secs: 2592000
+
+proxy:
+  trusted_proxies: ["127.0.0.1/32", "10.0.0.0/8"]
+  forward_auth_allowed_origins: ["https://app.example.com"]
+
+providers:
+  google:
+    enabled: true
+  github:
+    enabled: true
+
+webauthn:
+  enabled: true
+  rp_id: "auth.example.com"
+  rp_origin: "https://auth.example.com"`,
+  },
+  compose: {
+    file: 'docker-compose.yml',
+    code: `# Isolated self-host stack (signed multi-arch GHCR image)
 services:
   idwick:
     image: ghcr.io/nvclab/idwick:v0.5.0
@@ -188,7 +178,7 @@ services:
     read_only: true
     environment:
       OIDC_ISSUER: https://auth.example.com
-      SERVE_UI: "false" # headless API-only (or "true" for bundled React SPA)
+      SERVE_UI: "true"
       DATABASE_URL: postgres://idwick:\${POSTGRES_PASSWORD}@postgres:5432/idwick
       VALKEY_URL: redis://valkey:6379
       MASTER_ENCRYPTION_KEY: \${MASTER_ENCRYPTION_KEY}
@@ -210,7 +200,22 @@ networks:
   internal:
     internal: true
   ingress: {}`,
-  discovery: `GET /.well-known/openid-configuration HTTP/1.1
+  },
+  caddy: {
+    file: 'Caddyfile',
+    code: `# Protect any internal or homelab app with idwick ForwardAuth
+app.example.com {
+  forward_auth idwick:8080 {
+    uri /api/v1/auth/forward?mode=redirect
+    copy_headers X-Idwick-User-Id X-Idwick-Username X-Idwick-Email X-Idwick-Role
+  }
+
+  reverse_proxy internal-app:3000
+}`,
+  },
+  discovery: {
+    file: '/.well-known/openid-configuration',
+    code: `GET /.well-known/openid-configuration HTTP/1.1
 Host: auth.example.com
 
 {
@@ -221,25 +226,25 @@ Host: auth.example.com
   "revocation_endpoint": "https://auth.example.com/oauth/revoke",
   "end_session_endpoint": "https://auth.example.com/oauth/logout",
   "jwks_uri": "https://auth.example.com/.well-known/jwks.json",
-  "response_types_supported": ["code"],
-  "grant_types_supported": ["authorization_code", "refresh_token"],
-  "scopes_supported": ["openid", "profile", "email", "offline_access"],
   "code_challenge_methods_supported": ["S256"],
-  "id_token_signing_alg_values_supported": ["EdDSA"],
-  "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post", "none"]
+  "id_token_signing_alg_values_supported": ["EdDSA"]
 }`,
-  cli: `# Generate a 256-bit Key Encryption Key (AES-256-GCM)
+  },
+  cli: {
+    file: 'idwick CLI',
+    code: `# Generate a 256-bit Key Encryption Key (AES-256-GCM)
 idwick keys generate-kek
 
-# Run pre-flight diagnostics (DB, Valkey, KEK, issuer config)
+# Verify PostgreSQL, Valkey, KEK, and issuer settings
 idwick doctor
 
-# Zero-downtime JWKS signing key rotation (active -> verify_only -> retired)
+# Rotate JWKS signing keys without downtime
 idwick keys rotate
 
-# Start local sandbox with mock login & OpenAPI 3.1 docs (/docs)
+# Local in-memory sandbox with /docs OpenAPI UI
 idwick serve --dev
 
-# Promote an administrator directly against PostgreSQL
+# Grant admin role directly via PostgreSQL
 idwick admin promote alice@example.com`,
-} as const;
+  },
+};
