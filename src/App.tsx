@@ -178,7 +178,7 @@ export function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
             <div className="min-w-0 space-y-3">
               <div
                 role="tablist"
@@ -207,7 +207,11 @@ export function App() {
                 })}
               </div>
 
-              <CodeBlock title={activeSnippet.file} code={activeSnippet.code} />
+              <CodeBlock
+                title={activeSnippet.file}
+                code={activeSnippet.code}
+                preClassName="lg:min-h-[460px]"
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08]">
