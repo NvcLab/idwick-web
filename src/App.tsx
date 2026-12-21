@@ -62,7 +62,7 @@ export function App() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
             <div>
               <a
-                href={LINKS.releaseV05}
+                href={LINKS.releaseV06}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1 font-mono text-xs text-amber-300 transition-colors hover:border-amber-400/50 hover:bg-amber-500/[0.12]"
@@ -90,6 +90,16 @@ export function App() {
                 >
                   <span>{t('hero.ctaStart')}</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={LINKS.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 text-sm font-medium text-emerald-300 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span>{t('hero.ctaDemo')}</span>
+                  <ArrowUpRight className="size-3.5 text-emerald-300/80" aria-hidden="true" />
                 </a>
                 <a
                   href={LINKS.repo}

@@ -14,6 +14,7 @@ export const LINKS = {
   roadmap: 'https://github.com/NvcLab/idwick/blob/main/docs/roadmap.md',
   security: 'https://github.com/NvcLab/idwick/blob/main/SECURITY.md',
   license: 'https://github.com/NvcLab/idwick/blob/main/LICENSE',
+  demo: 'https://id.nvclab.com',
   nvclab: 'https://nvclab.com',
   status: 'https://status.nvclab.com',
 } as const;
