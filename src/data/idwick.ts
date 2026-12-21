@@ -6,6 +6,7 @@ export const LINKS = {
   releaseV03: 'https://github.com/NvcLab/idwick/releases/tag/v0.3.0',
   releaseV04: 'https://github.com/NvcLab/idwick/releases/tag/v0.4.0',
   releaseV05: 'https://github.com/NvcLab/idwick/releases/tag/v0.5.0',
+  releaseV06: 'https://github.com/NvcLab/idwick/releases/tag/v0.6.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -130,8 +131,8 @@ export const ROADMAP_MILESTONES: {
   { key: 'v03', version: 'v0.3', status: 'done', releaseTag: 'v0.3.0', releaseUrl: LINKS.releaseV03 },
   { key: 'v04', version: 'v0.4', status: 'done', releaseTag: 'v0.4.0', releaseUrl: LINKS.releaseV04 },
   { key: 'v05', version: 'v0.5', status: 'done', releaseTag: 'v0.5.0', releaseUrl: LINKS.releaseV05 },
-  { key: 'v06', version: 'v0.6', status: 'active' },
-  { key: 'v07', version: 'v0.7', status: 'planned' },
+  { key: 'v06', version: 'v0.6', status: 'done', releaseTag: 'v0.6.0', releaseUrl: LINKS.releaseV06 },
+  { key: 'v07', version: 'v0.7', status: 'active' },
   { key: 'v08', version: 'v0.8', status: 'planned' },
   { key: 'v09', version: 'v0.9', status: 'planned' },
   { key: 'v10', version: 'v1.0', status: 'planned' },
@@ -173,7 +174,7 @@ webauthn:
     code: `# Isolated self-host stack (signed multi-arch GHCR image)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.5.0
+    image: ghcr.io/nvclab/idwick:v0.6.0
     restart: unless-stopped
     read_only: true
     environment:

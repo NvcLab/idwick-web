@@ -18,10 +18,10 @@
     "languageLabel": "Switch language"
   },
   "hero": {
-    "statusPill": "v0.5.0 · MPL-2.0 · Pre-1.0 WIP",
+    "statusPill": "v0.6.0 · MPL-2.0 · Pre-1.0 WIP",
     "title": "Self-hosted OIDC in ~18\u00A0MB of RAM.",
     "subtitle": "is an OpenID Connect 1.0 and OAuth 2.1 provider written in Rust. Run a headless OpenAPI backend, serve the built-in React UI from the same binary, or protect homelab apps via ForwardAuth.",
-    "wipNotice": "v0.5.0 ships SMTP email, Magic Links, Email OTP, Argon2id + HIBP passwords, anti-abuse, and 2FA. v0.6 (M2M, RBAC, Webhooks) is next. APIs and schema may change before v1.0.",
+    "wipNotice": "v0.6.0 ships M2M Client Credentials, /oauth/introspect, Device Flow, per-client RBAC & Custom Claims, audited Impersonation, Back-Channel Logout, HMAC Webhooks, OTLP tracing, and the Rust SDK. v0.7 (governance & alerts) is next.",
     "ctaStart": "Quick start",
     "ctaGithub": "GitHub",
     "preview": {

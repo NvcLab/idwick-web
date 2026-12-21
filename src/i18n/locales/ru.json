@@ -18,10 +18,10 @@
     "languageLabel": "Переключить язык"
   },
   "hero": {
-    "statusPill": "v0.5.0 · MPL-2.0 · До v1.0",
+    "statusPill": "v0.6.0 · MPL-2.0 · До v1.0",
     "title": "Self-hosted OIDC в ~18\u00A0МБ RAM.",
     "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 провайдер на Rust. Запускайте только OpenAPI-бэкенд, раздавайте встроенный React UI из того же бинарника или закрывайте сервисы в homelab через ForwardAuth.",
-    "wipNotice": "В v0.5.0 вышли SMTP-почта, Magic Links, Email OTP, пароли Argon2id + HIBP, антибот-защита и 2FA. Далее v0.6 (M2M, RBAC, Webhooks). API и схема БД могут меняться до v1.0.",
+    "wipNotice": "В v0.6.0 вышли M2M Client Credentials, /oauth/introspect, Device Flow, RBAC и Custom Claims, Impersonation, Back-Channel Logout, HMAC Webhooks, OTLP и Rust SDK. Далее v0.7 (модерация и алерты). API может меняться до v1.0.",
     "ctaStart": "Быстрый старт",
     "ctaGithub": "GitHub",
     "preview": {

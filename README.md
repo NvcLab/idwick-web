@@ -21,7 +21,7 @@ Public website for **[idwick](https://github.com/NvcLab/idwick)**, a self-hosted
 
 - **Core design:** overview of idwick's OIDC 1.0 / OAuth 2.1 core, cryptography crates, authentication providers, and self-hosting defaults.
 - **Architecture:** breakdown of the 6-crate hexagonal Rust workspace, headless vs. bundled deployment modes, and security invariants.
-- **Self-hosting and CLI:** `docker-compose.yml` (GHCR), OIDC Discovery example, and `idwick` CLI reference (`v0.5.0`).
+- **Self-hosting and CLI:** `docker-compose.yml` (GHCR), OIDC Discovery example, and `idwick` CLI reference (`v0.6.0`).
 - **Roadmap:** milestone timeline from `v0.1` to `v1.0` and beyond.
 
 ## Stack
