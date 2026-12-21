@@ -1,0 +1,54 @@
+name: GHCR Cleanup
+
+on:
+  schedule:
+    - cron: '15 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      min_age_hours:
+        description: 'Minimum age in hours before pruning untagged manifests'
+        required: false
+        default: '24'
+
+permissions:
+  packages: write
+
+jobs:
+  prune:
+    name: Prune legacy sha-* tags & orphaned manifests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete sha-* and orphaned untagged GHCR versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MIN_AGE_HOURS: ${{ inputs.min_age_hours || '24' }}
+          PKG: idwick-web
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, datetime
+
+          pkg = os.environ["PKG"]
+          min_age = int(os.environ.get("MIN_AGE_HOURS", "24"))
+          cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=min_age)
+
+          raw = subprocess.check_output(
+              ["gh", "api", "--paginate", f"/orgs/NvcLab/packages/container/{pkg}/versions?per_page=100"],
+              text=True,
+          )
+          versions = json.loads(raw) if raw.strip().startswith("[") else []
+          deleted = 0
+          for v in versions:
+              tags = v.get("metadata", {}).get("container", {}).get("tags", [])
+              created = datetime.datetime.fromisoformat(v["created_at"].replace("Z", "+00:00"))
+              has_keep = any(t == "latest" or t.startswith("v") for t in tags)
+              is_legacy = bool(tags) and all(t.startswith(("sha-", "sha256-")) for t in tags)
+              is_untagged_old = (not tags) and (created <= cutoff)
+              if not has_keep and (is_legacy or is_untagged_old):
+                  subprocess.check_call([
+                      "gh", "api", "-X", "DELETE",
+                      f"/orgs/NvcLab/packages/container/{pkg}/versions/{v['id']}"
+                  ])
+                  deleted += 1
+          print(f"Deleted {deleted} GHCR versions for {pkg}")
+          PY
