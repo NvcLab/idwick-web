@@ -37,13 +37,15 @@ export function HomePage() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link
-              to="/quickstart"
+            <a
+              href={LINKS.docsQuickstart}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>{t('hero.ctaStart')}</span>
-              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
-            </Link>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
             <a
               href={LINKS.docs}
               target="_blank"

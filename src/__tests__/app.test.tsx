@@ -14,17 +14,30 @@ function renderRoute(initialEntry = '/') {
   );
 }
 
-describe('idwick-web application', () => {
+describe('idwick-web product site', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('en');
     document.documentElement.dir = 'ltr';
   });
 
-  it('renders overview with interactive OIDC sandbox and zero axe violations', async () => {
+  it('renders overview with interactive OIDC sandbox, quick command copy, and zero axe violations', async () => {
     const user = userEvent.setup();
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
     const { container } = renderRoute('/');
+
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/~18/i);
     expect(screen.getByText('Ed25519 (EdDSA)')).toBeInTheDocument();
+
+    // Quickstart CTA points to external docs.nvclab.com
+    expect(screen.getByRole('link', { name: /Quick start/i })).toHaveAttribute(
+      'href',
+      'https://docs.nvclab.com/idwick/0.8.0/quickstart',
+    );
+
+    // Copy hero CLI command
+    await user.click(screen.getByRole('button', { name: /Copy/i }));
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('status')).toHaveTextContent(/Copied/i);
 
     // Switch interactive OIDC flow tabs
     await user.click(screen.getByRole('tab', { name: /OIDC JWT & PKCE/i }));
@@ -38,12 +51,12 @@ describe('idwick-web application', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('renders /integrations with SDK switcher, preset filter, and empty state', async () => {
+  it('renders /integrations with SDK links to docs, preset filter, and empty state', async () => {
     const user = userEvent.setup();
     renderRoute('/integrations');
 
-    await user.click(screen.getByRole('tab', { name: /Python \(FastAPI\)/i }));
-    expect(screen.getByRole('region', { name: /app\.py/i })).toHaveTextContent(/IdwickAuth/);
+    expect(screen.getByText('@idwick/sdk')).toBeInTheDocument();
+    expect(screen.getByText('idwick[fastapi]')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Native RFC 8252' }));
     expect(screen.getByText('Immich')).toBeInTheDocument();
@@ -79,29 +92,10 @@ describe('idwick-web application', () => {
     );
   });
 
-  it('switches config tabs and copies snippet on /quickstart', async () => {
-    const user = userEvent.setup();
-    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
-    renderRoute('/quickstart');
-
-    await user.click(screen.getByRole('tab', { name: 'Caddyfile' }));
-    expect(screen.getByRole('region', { name: 'Caddyfile' })).toHaveTextContent(
-      /forward_auth idwick:8080/i,
-    );
-
-    await user.click(screen.getByRole('button', { name: /Copy/i }));
-    expect(writeText).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('status')).toHaveTextContent(/Copied/i);
-  });
-
-  it('renders /architecture, /roadmap, and 404 for unknown routes', () => {
-    const { unmount } = renderRoute('/architecture');
-    expect(screen.getByText('idwick-server')).toBeInTheDocument();
-    unmount();
-
-    const { unmount: unmountRoadmap } = renderRoute('/roadmap');
+  it('renders /roadmap and 404 for unknown routes', () => {
+    const { unmount } = renderRoute('/roadmap');
     expect(screen.getByText('v0.8')).toBeInTheDocument();
-    unmountRoadmap();
+    unmount();
 
     renderRoute('/unknown-path');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Page not found/i);

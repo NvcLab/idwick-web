@@ -30,17 +30,14 @@ export function Footer() {
           <Link to="/security" className="hover:text-foreground">
             {t('nav.security')}
           </Link>
-          <Link to="/quickstart" className="hover:text-foreground">
-            {t('nav.quickstart')}
-          </Link>
-          <Link to="/architecture" className="hover:text-foreground">
-            {t('nav.architecture')}
-          </Link>
           <Link to="/roadmap" className="hover:text-foreground">
             {t('nav.roadmap')}
           </Link>
           <a href={LINKS.docs} target="_blank" rel="noreferrer" className="hover:text-foreground">
             {t('footer.docs')}
+          </a>
+          <a href={LINKS.docsArchitecture} target="_blank" rel="noreferrer" className="hover:text-foreground">
+            {t('nav.architecture')}
           </a>
           <a href={LINKS.repo} target="_blank" rel="noreferrer" translate="no" className="hover:text-foreground">
             GitHub

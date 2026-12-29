@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { to: '/integrations', key: 'integrations', end: false },
   { to: '/compare', key: 'compare', end: false },
   { to: '/security', key: 'security', end: false },
-  { to: '/quickstart', key: 'quickstart', end: false },
+  { to: '/roadmap', key: 'roadmap', end: false },
 ] as const;
 
 export function Navbar() {

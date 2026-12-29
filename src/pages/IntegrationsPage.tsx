@@ -1,8 +1,7 @@
-import { Search } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CodeBlock } from '@/components/CodeBlock';
-import { APP_PRESETS, MODULES, type PresetApp, SDK_SNIPPETS, type SdkKey } from '@/data/idwick';
+import { APP_PRESETS, LINKS, MODULES, type PresetApp, SDK_SNIPPETS, type SdkKey } from '@/data/idwick';
 import { cn } from '@/lib/utils';
 
 type PresetModeFilter = 'all' | PresetApp['mode'];
@@ -11,7 +10,6 @@ const PRESET_MODES: PresetApp['mode'][] = ['OIDC', 'ForwardAuth', 'Native RFC 82
 
 export function IntegrationsPage() {
   const { t } = useTranslation();
-  const [sdk, setSdk] = useState<SdkKey>('typescript');
   const [modeFilter, setModeFilter] = useState<PresetModeFilter>('all');
   const [query, setQuery] = useState('');
 
@@ -24,66 +22,94 @@ export function IntegrationsPage() {
     });
   }, [modeFilter, query]);
 
-  const activeSdk = SDK_SNIPPETS[sdk];
-
   return (
     <div className="space-y-12">
-      <header className="max-w-3xl space-y-2">
-        <p className="font-mono text-xs text-amber-400">{t('integrations.eyebrow')}</p>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          {t('integrations.title')}
-        </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {t('integrations.subtitle')}
-        </p>
+      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="max-w-3xl space-y-2">
+          <p className="font-mono text-xs text-amber-400">{t('integrations.eyebrow')}</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            {t('integrations.title')}
+          </h1>
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {t('integrations.subtitle')}
+          </p>
+        </div>
+
+        <a
+          href={LINKS.docsSdks}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-md border border-border bg-card px-3.5 font-mono text-xs font-medium text-foreground transition-colors hover:bg-secondary sm:self-auto"
+        >
+          <BookOpen className="size-3.5 text-amber-400" aria-hidden="true" />
+          <span>{t('common.docs')}</span>
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        </a>
       </header>
 
-      {/* Official SDKs */}
+      {/* Official SDKs Cards (deep-linking to docs.nvclab.com) */}
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          {t('integrations.sdkTitle')}
-        </h2>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
+            {t('integrations.sdkTitle')}
+          </h2>
+          <a
+            href={LINKS.docsSdks}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-xs text-amber-300 hover:underline"
+          >
+            <span>docs.nvclab.com/idwick/0.8.0/sdks</span>
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </a>
+        </div>
 
-        <div
-          role="tablist"
-          aria-label={t('integrations.sdkTitle')}
-          className="flex flex-wrap gap-1 rounded-lg border border-border bg-card p-1"
-        >
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {SDK_KEYS.map((key) => {
-            const selected = sdk === key;
             const item = SDK_SNIPPETS[key];
             return (
-              <button
+              <a
                 key={key}
-                type="button"
-                role="tab"
+                href={LINKS.docsSdks}
+                target="_blank"
+                rel="noreferrer"
                 translate="no"
-                aria-selected={selected}
-                onClick={() => setSdk(key)}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  selected
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
-                )}
+                className="group flex flex-col justify-between bg-card p-5 transition-colors hover:bg-secondary/40"
               >
-                <span>{item.label}</span>
-                <span className="opacity-75">({item.pkg})</span>
-              </button>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-semibold text-foreground">{item.label}</span>
+                  <ArrowUpRight
+                    className="size-4 text-muted-foreground transition-colors group-hover:text-amber-300"
+                    aria-hidden="true"
+                  />
+                </div>
+                <code className="mt-3 block rounded border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-amber-300">
+                  {item.pkg}
+                </code>
+              </a>
             );
           })}
         </div>
-
-        <CodeBlock title={`${activeSdk.file} · ${activeSdk.pkg}`} code={activeSdk.code} />
       </section>
 
       {/* One-Click Homelab Presets */}
       <section className="space-y-4 border-t border-border pt-10">
-        <div className="max-w-2xl space-y-1">
-          <h2 className="text-xl font-semibold tracking-tight text-foreground">
-            {t('integrations.presetsTitle')}
-          </h2>
-          <p className="text-sm text-muted-foreground">{t('integrations.presetsSubtitle')}</p>
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="max-w-2xl space-y-1">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
+              {t('integrations.presetsTitle')}
+            </h2>
+            <p className="text-sm text-muted-foreground">{t('integrations.presetsSubtitle')}</p>
+          </div>
+          <a
+            href={LINKS.docsPresets}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 self-start font-mono text-xs text-amber-300 hover:underline sm:self-auto"
+          >
+            <span>docs.nvclab.com/idwick/0.8.0/presets</span>
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="flex flex-col gap-3 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between">
