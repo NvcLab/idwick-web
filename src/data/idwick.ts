@@ -8,6 +8,7 @@ export const LINKS = {
   releaseV05: 'https://github.com/NvcLab/idwick/releases/tag/v0.5.0',
   releaseV06: 'https://github.com/NvcLab/idwick/releases/tag/v0.6.0',
   releaseV07: 'https://github.com/NvcLab/idwick/releases/tag/v0.7.0',
+  releaseV08: 'https://github.com/NvcLab/idwick/releases/tag/v0.8.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -135,8 +136,8 @@ export const ROADMAP_MILESTONES: {
   { key: 'v05', version: 'v0.5', status: 'done', releaseTag: 'v0.5.0', releaseUrl: LINKS.releaseV05 },
   { key: 'v06', version: 'v0.6', status: 'done', releaseTag: 'v0.6.0', releaseUrl: LINKS.releaseV06 },
   { key: 'v07', version: 'v0.7', status: 'done', releaseTag: 'v0.7.0', releaseUrl: LINKS.releaseV07 },
-  { key: 'v08', version: 'v0.8', status: 'active' },
-  { key: 'v09', version: 'v0.9', status: 'planned' },
+  { key: 'v08', version: 'v0.8', status: 'done', releaseTag: 'v0.8.0', releaseUrl: LINKS.releaseV08 },
+  { key: 'v09', version: 'v0.9', status: 'active' },
   { key: 'v10', version: 'v1.0', status: 'planned' },
   { key: 'v20', version: 'v2.0+', status: 'future' },
 ];
@@ -176,7 +177,7 @@ webauthn:
     code: `# Isolated self-host stack (signed multi-arch GHCR image)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.7.0
+    image: ghcr.io/nvclab/idwick:v0.8.0
     restart: unless-stopped
     read_only: true
     environment:
@@ -238,11 +239,15 @@ Host: auth.example.com
     code: `# Generate a 256-bit Key Encryption Key (AES-256-GCM)
 idwick keys generate-kek
 
-# Verify PostgreSQL, Valkey, KEK, and issuer settings
+# Verify PostgreSQL/SQLite, Valkey, KEK, and GeoIP settings
 idwick doctor
 
-# Rotate JWKS signing keys without downtime
+# Rotate JWKS signing keys or KEK encryption without downtime
 idwick keys rotate
+idwick keys rotate-kek --dry-run
+
+# Declarative non-secret config export/import (GitOps)
+idwick config export --output idwick-config.yml
 
 # Local in-memory sandbox with /docs OpenAPI UI
 idwick serve --dev

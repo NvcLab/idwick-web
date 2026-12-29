@@ -62,7 +62,7 @@ export function App() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
             <div>
               <a
-                href={LINKS.releaseV07}
+                href={LINKS.releaseV08}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1 font-mono text-xs text-amber-300 transition-colors hover:border-amber-400/50 hover:bg-amber-500/[0.12]"

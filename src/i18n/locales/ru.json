@@ -18,10 +18,10 @@
     "languageLabel": "Переключить язык"
   },
   "hero": {
-    "statusPill": "v0.7.0 · MPL-2.0 · До v1.0",
+    "statusPill": "v0.8.0 · MPL-2.0 · До v1.0",
     "title": "Self-hosted OIDC в ~18\u00A0МБ RAM.",
     "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 провайдер на Rust. Запускайте только OpenAPI-бэкенд, раздавайте встроенный React UI из того же бинарника или закрывайте сервисы в homelab через ForwardAuth.",
-    "wipNotice": "В v0.7.0 вышли блокировка/бан с проверкой в /oauth/introspect, мгновенный SSE-выход с устройств, инвайты и allowlist доменов, OIDC step-up auth (acr_values/max_age), Email/Telegram алерты о новых входах с отзывом в один клик, /profile/activity и GDPR-экспорт/удаление. Далее v0.8 (пресеты и SQLite). API может меняться до v1.0.",
+    "wipNotice": "В v0.8.0 вышли однофайловый режим SQLite WAL в одном контейнере, 8 пресетов OIDC и ForwardAuth в админке (Grafana, Forgejo, Nextcloud, OpenCloud, Immich, Outline, Portainer) с RFC 8252 native redirect URI, zero-downtime keys rotate-kek, декларативный config export/import и опциональный офлайн MaxMind .mmdb GeoIP. Далее v0.9 (PAR, PAT и MCP Auth). API может меняться до v1.0.",
     "ctaStart": "Быстрый старт",
     "ctaDemo": "Живое демо",
     "ctaGithub": "GitHub",

@@ -18,10 +18,10 @@
     "languageLabel": "Switch language"
   },
   "hero": {
-    "statusPill": "v0.7.0 · MPL-2.0 · Pre-1.0 WIP",
+    "statusPill": "v0.8.0 · MPL-2.0 · Pre-1.0 WIP",
     "title": "Self-hosted OIDC in ~18\u00A0MB of RAM.",
     "subtitle": "is an OpenID Connect 1.0 and OAuth 2.1 provider written in Rust. Run a headless OpenAPI backend, serve the built-in React UI from the same binary, or protect homelab apps via ForwardAuth.",
-    "wipNotice": "v0.7.0 ships user suspend/ban with real-time /oauth/introspect enforcement, instant SSE session kickout, invite-only & domain allowlist policies, OIDC step-up auth (acr_values/max_age), Email & Telegram login alerts with one-click revoke, /profile/activity, and GDPR data export/deletion. v0.8 (homelab presets & SQLite mode) is next.",
+    "wipNotice": "v0.8.0 ships single-file SQLite WAL & zero-dependency single-container mode, one-click Admin OIDC & ForwardAuth presets (Grafana, Forgejo, Nextcloud, OpenCloud, Immich, Outline, Portainer) with RFC 8252 native redirect URIs, zero-downtime keys rotate-kek, declarative config export/import, and optional offline MaxMind .mmdb GeoIP. v0.9 (PAR, PATs & MCP Auth) is next.",
     "ctaStart": "Quick start",
     "ctaDemo": "Live demo",
     "ctaGithub": "GitHub",
