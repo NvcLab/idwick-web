@@ -7,24 +7,28 @@ import { cn } from '@/lib/utils';
 export function HeroCommandBar() {
   const { t } = useTranslation();
   const [activeKey, setActiveKey] = useState<HeroCommandKey>('docker');
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const active = HERO_COMMANDS.find((c) => c.key === activeKey) ?? HERO_COMMANDS[0];
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(active.command);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setCopyStatus('copied');
+      window.setTimeout(() => setCopyStatus('idle'), 1800);
     } catch {
-      // Clipboard API unavailable
+      setCopyStatus('error');
     }
   };
 
   return (
-    <div className="mt-7 max-w-xl overflow-hidden rounded-xl border border-white/[0.1] bg-[#0b0c11]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-      <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-2.5 py-1.5">
-        <div role="tablist" aria-label="Quick start commands" className="flex items-center gap-1">
+    <div className="mt-6 max-w-xl overflow-hidden rounded-lg border border-border bg-card">
+      <div className="flex items-center justify-between border-b border-border bg-secondary/40 px-2.5 py-1.5">
+        <div
+          role="tablist"
+          aria-label={t('nav.quickCommandsLabel')}
+          className="flex items-center gap-1"
+        >
           {HERO_COMMANDS.map((item) => {
             const isSelected = item.key === activeKey;
             return (
@@ -35,13 +39,13 @@ export function HeroCommandBar() {
                 aria-selected={isSelected}
                 onClick={() => {
                   setActiveKey(item.key);
-                  setCopied(false);
+                  setCopyStatus('idle');
                 }}
                 translate="no"
                 className={cn(
-                  'rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'rounded px-2.5 py-1 font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isSelected
-                    ? 'bg-white/[0.1] text-foreground'
+                    ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -54,14 +58,15 @@ export function HeroCommandBar() {
         <button
           type="button"
           onClick={handleCopy}
-          aria-live="polite"
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-2 py-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {copied ? (
+          {copyStatus === 'copied' ? (
             <>
               <Check className="size-3 text-amber-400" aria-hidden="true" />
               <span className="text-amber-300">{t('common.copied')}</span>
             </>
+          ) : copyStatus === 'error' ? (
+            <span className="text-destructive">{t('common.copyFailed')}</span>
           ) : (
             <>
               <Copy className="size-3" aria-hidden="true" />
@@ -71,10 +76,18 @@ export function HeroCommandBar() {
         </button>
       </div>
 
-      <div className="flex items-center gap-2.5 overflow-x-auto px-3.5 py-3 font-mono text-xs sm:text-[13px]">
+      <div role="status" aria-live="polite" className="sr-only">
+        {copyStatus === 'copied'
+          ? t('common.copied')
+          : copyStatus === 'error'
+            ? t('common.copyFailed')
+            : ''}
+      </div>
+
+      <div dir="ltr" className="flex items-center gap-2.5 overflow-x-auto px-3.5 py-3 font-mono text-xs sm:text-[13px]">
         <Terminal className="size-3.5 shrink-0 text-amber-400" aria-hidden="true" />
-        <code translate="no" className="whitespace-nowrap text-zinc-200">
-          <span className="select-none text-amber-400/90">$ </span>
+        <code translate="no" className="whitespace-nowrap text-foreground">
+          <span className="select-none text-amber-400">$ </span>
           {active.command}
         </code>
       </div>

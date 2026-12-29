@@ -95,6 +95,14 @@ func main() {
 			return
 		}
 
+		// Serve prerendered route index.html when available (e.g. /quickstart -> quickstart/index.html)
+		nestedIndex := path.Join(cleanPath, "index.html")
+		if info, err := fs.Stat(staticFS, nestedIndex); err == nil && !info.IsDir() {
+			w.Header().Set("Cache-Control", "no-cache")
+			http.ServeFile(w, r, filepath.Join(absRoot, filepath.FromSlash(nestedIndex)))
+			return
+		}
+
 		if strings.Contains(path.Base(cleanPath), ".") {
 			http.NotFound(w, r)
 			return

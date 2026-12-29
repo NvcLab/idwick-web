@@ -1,6 +1,7 @@
-import { ArrowUpRight, Globe, Terminal } from 'lucide-react';
+import { ArrowUpRight, Globe, Menu, X } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/badge';
+import { Link, NavLink } from 'react-router-dom';
 import { LINKS } from '@/data/idwick';
 import {
   normalizeLanguage,
@@ -9,90 +10,103 @@ import {
 } from '@/i18n';
 import { cn } from '@/lib/utils';
 
+const NAV_ITEMS = [
+  { to: '/', key: 'home', end: true },
+  { to: '/quickstart', key: 'quickstart', end: false },
+  { to: '/modules', key: 'modules', end: false },
+  { to: '/architecture', key: 'architecture', end: false },
+  { to: '/roadmap', key: 'roadmap', end: false },
+] as const;
+
 export function Navbar() {
   const { t, i18n } = useTranslation();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const currentLang = normalizeLanguage(i18n.resolvedLanguage);
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-amber-400 focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-950 focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:outline-none"
       >
         {t('nav.skipToContent')}
       </a>
 
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border border-white/[0.08] bg-background/75 px-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:px-4">
-        <a
-          href="#"
-          className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          translate="no"
-        >
-          <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-amber-500/30 bg-[#0F172A] p-1 shadow-sm transition-colors group-hover:border-amber-400/70">
-            <img
-              src="/brand/idwick.svg"
-              alt=""
-              aria-hidden="true"
-              width={26}
-              height={26}
-              className="size-full object-contain"
-            />
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight text-foreground">
-            idwick
-          </span>
-          <Badge
-            variant="outline"
-            className="hidden border-amber-500/35 bg-amber-500/10 font-mono text-[10px] font-medium text-amber-300 sm:inline-flex"
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-5">
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            translate="no"
           >
-            v0.8.0 · WIP
-          </Badge>
-        </a>
+            <span className="flex size-7 items-center justify-center overflow-hidden rounded-md border border-amber-500/35 bg-card p-1">
+              <img
+                src="/brand/idwick.svg"
+                alt=""
+                aria-hidden="true"
+                width={22}
+                height={22}
+                className="size-full object-contain"
+              />
+            </span>
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              idwick
+            </span>
+            <span className="hidden rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-amber-300 tabular-nums sm:inline-flex">
+              v0.8.0
+            </span>
+          </Link>
 
-        <nav
-          aria-label={t('nav.primaryLabel')}
-          className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 md:flex"
-        >
-          <a
-            href="#features"
-            className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {t('nav.features')}
-          </a>
-          <a
-            href="#config"
-            className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {t('nav.config')}
-          </a>
-          <a
-            href="#modules"
-            className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {t('nav.modules')}
-          </a>
-          <a
-            href="#architecture"
-            className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {t('nav.architecture')}
-          </a>
-          <a
-            href="#roadmap"
-            className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {t('nav.roadmap')}
-          </a>
-        </nav>
+          <nav aria-label={t('nav.primaryLabel')} className="hidden items-center gap-1 lg:flex">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  cn(
+                    'rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    isActive
+                      ? 'bg-secondary text-foreground'
+                      : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+                  )
+                }
+              >
+                {t(`nav.${item.key}`)}
+              </NavLink>
+            ))}
+            <a
+              href={LINKS.docs}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span>{t('nav.docs')}</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </nav>
+        </div>
 
         <div className="flex items-center gap-2">
+          <a
+            href={LINKS.demo}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-xs text-emerald-300 transition-colors hover:border-emerald-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+          >
+            <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span>{t('common.demo')}</span>
+            <ArrowUpRight className="size-3" aria-hidden="true" />
+          </a>
+
           <div
             role="group"
             aria-label={t('nav.languageLabel')}
-            className="relative inline-flex items-center gap-0.5 rounded-xl border border-white/[0.08] bg-white/[0.03] p-0.5"
+            className="inline-flex items-center gap-0.5 rounded-md border border-border bg-card p-0.5"
             translate="no"
           >
-            <Globe className="ml-1.5 mr-1 size-3.5 text-muted-foreground" aria-hidden="true" />
+            <Globe className="ms-1.5 me-1 size-3.5 text-muted-foreground" aria-hidden="true" />
             {SUPPORTED_LANGUAGES.map((lng) => {
               const active = currentLang === lng;
               return (
@@ -102,9 +116,9 @@ export function Navbar() {
                   onClick={() => setAppLanguage(lng)}
                   aria-pressed={active}
                   className={cn(
-                    'relative inline-flex min-h-8 min-w-8 items-center justify-center rounded-lg px-2.5 py-1 font-mono text-xs font-medium uppercase transition-[color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'rounded px-2 py-1 font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     active
-                      ? 'bg-amber-400 text-zinc-950 shadow-[0_0_16px_rgba(251,191,36,0.35)]'
+                      ? 'bg-primary text-primary-foreground'
                       : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
@@ -114,20 +128,69 @@ export function Navbar() {
             })}
           </div>
 
-          <a
-            href={LINKS.repo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3 text-xs font-medium text-foreground transition-colors hover:border-amber-400/40 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
+            className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
           >
-            <Terminal className="size-3.5 text-amber-400" aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only" translate="no">
-              GitHub
-            </span>
-            <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          </a>
+            {mobileOpen ? (
+              <X className="size-4" aria-hidden="true" />
+            ) : (
+              <Menu className="size-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label={t('nav.primaryLabel')}
+          className="border-t border-border bg-background px-4 py-3 lg:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  cn(
+                    'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-secondary text-foreground'
+                      : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+                  )
+                }
+              >
+                {t(`nav.${item.key}`)}
+              </NavLink>
+            ))}
+            <a
+              href={LINKS.docs}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+            >
+              <span>{t('nav.docs')}</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={LINKS.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-emerald-300 hover:bg-secondary/60"
+            >
+              <span>{t('common.demo')}</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

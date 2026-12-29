@@ -16,6 +16,10 @@ export const LINKS = {
   roadmap: 'https://github.com/NvcLab/idwick/blob/main/docs/roadmap.md',
   security: 'https://github.com/NvcLab/idwick/blob/main/SECURITY.md',
   license: 'https://github.com/NvcLab/idwick/blob/main/LICENSE',
+  docs: 'https://docs.nvclab.com/idwick/0.8.0/overview',
+  docsQuickstart: 'https://docs.nvclab.com/idwick/0.8.0/quickstart',
+  docsArchitecture: 'https://docs.nvclab.com/idwick/0.8.0/architecture',
+  docsOperations: 'https://docs.nvclab.com/idwick/0.8.0/operations',
   demo: 'https://id.nvclab.com',
   nvclab: 'https://nvclab.com',
   status: 'https://status.nvclab.com',
@@ -142,9 +146,31 @@ export const ROADMAP_MILESTONES: {
   { key: 'v20', version: 'v2.0+', status: 'future' },
 ];
 
-export type ConfigTabKey = 'config' | 'compose' | 'caddy' | 'discovery' | 'cli';
+export type ConfigTabKey = 'sqlite' | 'compose' | 'config' | 'caddy' | 'discovery' | 'cli';
 
 export const CODE_SNIPPETS: Record<ConfigTabKey, { file: string; code: string }> = {
+  sqlite: {
+    file: 'docker-compose.sqlite.yml',
+    code: `# Single-container zero-dependency mode (~15 MB RAM)
+services:
+  idwick:
+    image: ghcr.io/nvclab/idwick:v0.8.0
+    restart: unless-stopped
+    read_only: true
+    environment:
+      OIDC_ISSUER: https://auth.example.com
+      SERVE_UI: "true"
+      DATABASE_URL: sqlite:///data/idwick.db
+      MASTER_ENCRYPTION_KEY: \${MASTER_ENCRYPTION_KEY}
+      TRUSTED_PROXIES: "127.0.0.1/32,10.0.0.0/8"
+    volumes:
+      - idwick_data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  idwick_data:`,
+  },
   config: {
     file: 'config.yml',
     code: `# Declarative config (overridden by env vars)

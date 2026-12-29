@@ -1,7 +1,12 @@
 import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
 import './i18n';
 import { App } from './App';
 
-export function render(): string {
-  return renderToString(<App />);
+export function render(url = '/'): string {
+  return renderToString(
+    <StaticRouter location={url}>
+      <App />
+    </StaticRouter>,
+  );
 }

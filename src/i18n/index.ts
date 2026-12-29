@@ -6,6 +6,7 @@ import ru from './locales/ru.json';
 
 export const SUPPORTED_LANGUAGES = ['en', 'ru'] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
+export type TextDirection = 'ltr' | 'rtl';
 
 export function normalizeLanguage(lng?: string): SupportedLanguage {
   if (lng?.toLowerCase().startsWith('ru')) {
@@ -14,9 +15,24 @@ export function normalizeLanguage(lng?: string): SupportedLanguage {
   return 'en';
 }
 
-function syncDocumentMetadata(lng: SupportedLanguage) {
+export function resolveDirection(search?: string): TextDirection {
+  const query =
+    search !== undefined
+      ? search
+      : typeof window !== 'undefined'
+        ? window.location.search
+        : '';
+  const params = new URLSearchParams(query);
+  if (params.get('dir')?.toLowerCase() === 'rtl') {
+    return 'rtl';
+  }
+  return 'ltr';
+}
+
+export function syncDocumentMetadata(lng: SupportedLanguage, dir?: TextDirection) {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = lng;
+  document.documentElement.dir = dir ?? resolveDirection();
   document.title = i18n.t('meta.title', { lng });
   const desc = document.querySelector('meta[name="description"]');
   if (desc) {

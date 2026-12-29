@@ -5,17 +5,26 @@
   },
   "common": {
     "copy": "Копировать",
-    "copied": "Скопировано"
+    "copied": "Скопировано",
+    "copyFailed": "Буфер недоступен",
+    "resetFilters": "Сбросить фильтры",
+    "all": "Все",
+    "docs": "Документация",
+    "demo": "Живое демо"
   },
   "nav": {
     "skipToContent": "Перейти к основному содержимому",
     "primaryLabel": "Основная навигация",
-    "features": "Возможности",
-    "config": "Конфиг",
+    "home": "Обзор",
+    "quickstart": "Быстрый старт",
     "modules": "Модули",
     "architecture": "Архитектура",
     "roadmap": "Дорожная карта",
-    "languageLabel": "Переключить язык"
+    "docs": "Документация",
+    "languageLabel": "Переключить язык",
+    "menuOpen": "Открыть меню навигации",
+    "menuClose": "Закрыть меню навигации",
+    "quickCommandsLabel": "Команды быстрого старта"
   },
   "hero": {
     "statusPill": "v0.8.0 · MPL-2.0 · До v1.0",
@@ -86,12 +95,15 @@
     "title": "Настройка в коде, без лишней магии",
     "subtitle": "Провайдеры, OIDC-клиенты и правила прокси описываются в YAML или через переменные окружения.",
     "tabs": {
+      "sqlite": "SQLite (1 контейнер)",
+      "compose": "PostgreSQL + Valkey",
       "config": "config.yml",
-      "compose": "docker-compose.yml",
       "caddy": "Caddyfile",
       "discovery": "Discovery",
       "cli": "CLI"
     },
+    "secretsNotice": "Не храните реальные секреты в Git. Передавайте MASTER_ENCRYPTION_KEY и POSTGRES_PASSWORD через переменные окружения или менеджер секретов и не запускайте --dev в production.",
+    "fullDocsCta": "Полное руководство на docs.nvclab.com",
     "pillars": {
       "db": {
         "title": "Своя БД или изолированный стек",
@@ -114,7 +126,13 @@
   "modules": {
     "eyebrow": "Модули",
     "title": "Всё в одном бинарнике",
-    "subtitle": "Включайте только нужные функции в конфиге. Без отдельного сервера плагинов и без Node.js в контейнере."
+    "subtitle": "Включайте только нужные функции в конфиге. Без отдельного сервера плагинов и без Node.js в контейнере.",
+    "filterLabel": "Фильтр модулей по категории",
+    "searchLabel": "Поиск по модулям",
+    "searchPlaceholder": "Поиск по протоколу, провайдеру или модулю...",
+    "emptyTitle": "Модули не найдены",
+    "emptyDescription": "По текущему фильтру или поисковому запросу модули не найдены.",
+    "countLabel": "{{count}} модулей"
   },
   "architecture": {
     "eyebrow": "Архитектура",
@@ -230,8 +248,20 @@
     "issues": "Issues",
     "security": "Безопасность"
   },
+  "notFound": {
+    "code": "404",
+    "title": "Страница не найдена",
+    "description": "Запрошенный путь не существует на idwick.nvclab.com.",
+    "backHome": "Вернуться на главную"
+  },
+  "roadmapFilters": {
+    "label": "Фильтр этапов по статусу",
+    "emptyTitle": "Нет этапов с таким статусом",
+    "emptyDescription": "Сбросьте фильтр, чтобы увидеть всю дорожную карту."
+  },
   "footer": {
     "tagline": "Self-hosted OIDC Identity Provider на Rust от NvcLab.",
-    "status": "Статус"
+    "status": "Статус",
+    "docs": "Документация"
   }
 }

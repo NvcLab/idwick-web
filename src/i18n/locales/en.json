@@ -5,17 +5,26 @@
   },
   "common": {
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "copyFailed": "Copy unavailable",
+    "resetFilters": "Reset filters",
+    "all": "All",
+    "docs": "Docs",
+    "demo": "Live demo"
   },
   "nav": {
     "skipToContent": "Skip to main content",
     "primaryLabel": "Primary navigation",
-    "features": "Features",
-    "config": "Config",
+    "home": "Overview",
+    "quickstart": "Quickstart",
     "modules": "Modules",
     "architecture": "Architecture",
     "roadmap": "Roadmap",
-    "languageLabel": "Switch language"
+    "docs": "Docs",
+    "languageLabel": "Switch language",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu",
+    "quickCommandsLabel": "Quick start commands"
   },
   "hero": {
     "statusPill": "v0.8.0 · MPL-2.0 · Pre-1.0 WIP",
@@ -86,12 +95,15 @@
     "title": "Version-controlled setup, zero guesswork",
     "subtitle": "Configure providers, OIDC clients, and reverse-proxy rules in YAML or environment variables.",
     "tabs": {
+      "sqlite": "SQLite (1 container)",
+      "compose": "PostgreSQL + Valkey",
       "config": "config.yml",
-      "compose": "docker-compose.yml",
       "caddy": "Caddyfile",
       "discovery": "Discovery",
       "cli": "CLI"
     },
+    "secretsNotice": "Never commit real secrets. Keep MASTER_ENCRYPTION_KEY and POSTGRES_PASSWORD in environment variables or a secret manager, and never run --dev in production.",
+    "fullDocsCta": "Full deployment guide on docs.nvclab.com",
     "pillars": {
       "db": {
         "title": "Bring your own database or run isolated",
@@ -114,7 +126,13 @@
   "modules": {
     "eyebrow": "Modules",
     "title": "Included in one binary",
-    "subtitle": "Enable only what you need via config. No separate plugin server or Node.js runtime."
+    "subtitle": "Enable only what you need via config. No separate plugin server or Node.js runtime.",
+    "filterLabel": "Filter modules by category",
+    "searchLabel": "Search modules",
+    "searchPlaceholder": "Filter by protocol, provider, or module...",
+    "emptyTitle": "No matching modules",
+    "emptyDescription": "No built-in modules match your filter or query.",
+    "countLabel": "{{count}} modules"
   },
   "architecture": {
     "eyebrow": "Architecture",
@@ -230,8 +248,20 @@
     "issues": "Issues",
     "security": "Security"
   },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The requested path does not exist on idwick.nvclab.com.",
+    "backHome": "Return to overview"
+  },
+  "roadmapFilters": {
+    "label": "Filter roadmap milestones by status",
+    "emptyTitle": "No milestones in this status",
+    "emptyDescription": "Reset the filter to view the full release timeline."
+  },
   "footer": {
     "tagline": "Self-hosted OIDC Identity Provider in Rust by NvcLab.",
-    "status": "Status"
+    "status": "Status",
+    "docs": "Docs"
   }
 }
