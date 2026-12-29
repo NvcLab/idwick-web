@@ -7,6 +7,7 @@ export const LINKS = {
   releaseV04: 'https://github.com/NvcLab/idwick/releases/tag/v0.4.0',
   releaseV05: 'https://github.com/NvcLab/idwick/releases/tag/v0.5.0',
   releaseV06: 'https://github.com/NvcLab/idwick/releases/tag/v0.6.0',
+  releaseV07: 'https://github.com/NvcLab/idwick/releases/tag/v0.7.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -84,7 +85,7 @@ export const WORKSPACE_CRATES: {
 }[] = [
   { key: 'core', name: 'idwick-core', layer: 'domain', deps: ['zero I/O'] },
   { key: 'crypto', name: 'idwick-crypto', layer: 'adapter', deps: ['idwick-core'] },
-  { key: 'storage', name: 'idwick-storage', layer: 'adapter', deps: ['sqlx', 'fred'] },
+  { key: 'storage', name: 'idwick-storage', layer: 'adapter', deps: ['sqlx', 'redis-rs'] },
   { key: 'oidc', name: 'idwick-oidc', layer: 'adapter', deps: ['idwick-core'] },
   { key: 'providers', name: 'idwick-providers', layer: 'adapter', deps: ['idwick-core'] },
   { key: 'server', name: 'idwick-server', layer: 'edge', deps: ['axum', 'utoipa', 'clap'] },
@@ -133,8 +134,8 @@ export const ROADMAP_MILESTONES: {
   { key: 'v04', version: 'v0.4', status: 'done', releaseTag: 'v0.4.0', releaseUrl: LINKS.releaseV04 },
   { key: 'v05', version: 'v0.5', status: 'done', releaseTag: 'v0.5.0', releaseUrl: LINKS.releaseV05 },
   { key: 'v06', version: 'v0.6', status: 'done', releaseTag: 'v0.6.0', releaseUrl: LINKS.releaseV06 },
-  { key: 'v07', version: 'v0.7', status: 'active' },
-  { key: 'v08', version: 'v0.8', status: 'planned' },
+  { key: 'v07', version: 'v0.7', status: 'done', releaseTag: 'v0.7.0', releaseUrl: LINKS.releaseV07 },
+  { key: 'v08', version: 'v0.8', status: 'active' },
   { key: 'v09', version: 'v0.9', status: 'planned' },
   { key: 'v10', version: 'v1.0', status: 'planned' },
   { key: 'v20', version: 'v2.0+', status: 'future' },
@@ -175,7 +176,7 @@ webauthn:
     code: `# Isolated self-host stack (signed multi-arch GHCR image)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.6.0
+    image: ghcr.io/nvclab/idwick:v0.7.0
     restart: unless-stopped
     read_only: true
     environment:
