@@ -12,10 +12,10 @@ import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { to: '/', key: 'home', end: true },
+  { to: '/integrations', key: 'integrations', end: false },
+  { to: '/compare', key: 'compare', end: false },
+  { to: '/security', key: 'security', end: false },
   { to: '/quickstart', key: 'quickstart', end: false },
-  { to: '/modules', key: 'modules', end: false },
-  { to: '/architecture', key: 'architecture', end: false },
-  { to: '/roadmap', key: 'roadmap', end: false },
 ] as const;
 
 export function Navbar() {

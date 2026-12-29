@@ -16,6 +16,9 @@
     "skipToContent": "Skip to main content",
     "primaryLabel": "Primary navigation",
     "home": "Overview",
+    "integrations": "Integrations",
+    "compare": "Compare",
+    "security": "Security",
     "quickstart": "Quickstart",
     "modules": "Modules",
     "architecture": "Architecture",
@@ -247,6 +250,114 @@
     "star": "GitHub",
     "issues": "Issues",
     "security": "Security"
+  },
+  "sandbox": {
+    "eyebrow": "Interactive protocol preview",
+    "title": "Inspect real OIDC flows before deploying",
+    "subtitle": "Preview how idwick handles passkey sign-in, Ed25519 JWT issuance, reverse-proxy ForwardAuth, and instant session kickout.",
+    "sampleNote": "Sample payload — no real tokens or secrets.",
+    "tabs": {
+      "signin": "Sign-in & Passkeys",
+      "token": "OIDC JWT & PKCE",
+      "forward": "ForwardAuth Proxy",
+      "sessions": "Sessions & AAL2"
+    },
+    "signin": {
+      "heading": "Sign in to auth.example.com",
+      "passkey": "Continue with Passkey (WebAuthn)",
+      "emailLabel": "Email address",
+      "emailBtn": "Send Magic Link / OTP",
+      "providersLabel": "Or continue with provider",
+      "traceTitle": "HTTP trace"
+    },
+    "token": {
+      "leftTitle": "Token exchange (POST /oauth/token)",
+      "rightTitle": "Decoded Ed25519 JWT claims"
+    },
+    "forward": {
+      "leftTitle": "Proxy subrequest (Caddy / Nginx / Traefik)",
+      "rightTitle": "Injected upstream headers"
+    },
+    "sessions": {
+      "leftTitle": "Active sessions (/profile)",
+      "rightTitle": "Instant kickout SSE (/api/v1/auth/session/events)",
+      "revokeBtn": "Revoke session",
+      "revokedBadge": "Revoked via SSE",
+      "activeBadge": "Active · AAL2"
+    }
+  },
+  "modes": {
+    "eyebrow": "Two operating modes",
+    "title": "Headless API or bundled UI — your choice",
+    "subtitle": "Switch between a pure OpenAPI 3.1 backend and the embedded React SPA with one environment flag.",
+    "headlessTitle": "Headless API (SERVE_UI=false)",
+    "headlessDesc": "Build your own login screens in React, Vue, mobile, or Telegram Mini Apps against typed OpenAPI 3.1 endpoints and RFC 9457 errors.",
+    "uiTitle": "Bundled Auth Portal (SERVE_UI=true)",
+    "uiDesc": "Serve /login, /consent, /profile, and /admin directly from the single Rust binary with custom branding and EN/RU localization."
+  },
+  "ecosystem": {
+    "eyebrow": "Works with your stack",
+    "title": "Built-in presets for self-hosted apps & SDKs",
+    "subtitle": "One-click OIDC and ForwardAuth templates in /admin/clients plus thin SDKs for TypeScript, Python, and Rust.",
+    "viewAll": "All SDKs, presets & modules"
+  },
+  "integrations": {
+    "eyebrow": "Integrations & SDKs",
+    "title": "Plug idwick into apps, APIs, and proxies",
+    "subtitle": "Use official thin SDKs, any standard OIDC 1.0 client library, or built-in homelab presets.",
+    "sdkTitle": "Official SDKs & OIDC Discovery",
+    "presetsTitle": "One-click app presets (v0.8.0)",
+    "presetsSubtitle": "Generated from /admin/clients with exact redirect URIs, including RFC 8252 native schemes.",
+    "filterLabel": "Filter presets by integration mode",
+    "searchLabel": "Search presets",
+    "searchPlaceholder": "Search Grafana, Immich, Caddy...",
+    "emptyTitle": "No matching presets",
+    "emptyDescription": "Reset the filter or search query to see all built-in presets."
+  },
+  "compare": {
+    "eyebrow": "Comparison",
+    "title": "How idwick compares to other open-source IdPs",
+    "subtitle": "Factual comparison against Keycloak, Authentik, Ory, and Logto. No marketing spin — including where other tools are a better fit.",
+    "colMetric": "Criterion",
+    "rows": {
+      "runtime": "Runtime & stack",
+      "ram": "Typical idle RAM",
+      "zeroDb": "Zero-DB / SQLite mode",
+      "uiMode": "UI architecture",
+      "forwardAuth": "Reverse-proxy ForwardAuth",
+      "protocols": "Protocols",
+      "license": "License"
+    },
+    "chooseTitle": "When to choose idwick",
+    "chooseItems": [
+      "You want an OIDC 1.0 / OAuth 2.1 provider that fits in ~15–18 MB RAM on a small VPS or homelab.",
+      "You need both headless OpenAPI 3.1 APIs and an optional built-in UI from one binary.",
+      "You need first-class Passkeys, Telegram Mini App/OTP auth, and Caddy/Nginx ForwardAuth without heavy JVM or Python stacks."
+    ],
+    "otherTitle": "When another IdP fits better",
+    "otherItems": [
+      "You require legacy SAML 2.0, LDAP, Kerberos, or RADIUS today — choose Keycloak or Authentik.",
+      "You need a battle-tested multi-org enterprise compliance suite right now (idwick is Pre-1.0 until v1.0)."
+    ]
+  },
+  "securityPage": {
+    "eyebrow": "Security & Privacy",
+    "title": "Zero custom cryptography, verifiable invariants",
+    "subtitle": "Every token, session, and secret in idwick is governed by strict cryptographic defaults and automated security regression tests.",
+    "cryptoTitle": "Cryptographic primitives",
+    "colArea": "Area",
+    "colPrimitive": "Primitive",
+    "colNotes": "Operational guarantee",
+    "invariantsTitle": "Protocol & session invariants",
+    "privacyTitle": "Privacy, GDPR & license transparency",
+    "privacyItems": [
+      "Zero outbound telemetry — Prometheus /metrics exports no PII labels.",
+      "Built-in GDPR self-service data export (JSON) and configurable account deletion.",
+      "Offline MaxMind .mmdb GeoIP enrichment with zero external API calls.",
+      "100% open-source under MPL-2.0 with private disclosure via SECURITY.md."
+    ],
+    "readPolicy": "Read SECURITY.md",
+    "readDocs": "Security model docs"
   },
   "notFound": {
     "code": "404",

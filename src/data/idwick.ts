@@ -20,15 +20,17 @@ export const LINKS = {
   docsQuickstart: 'https://docs.nvclab.com/idwick/0.8.0/quickstart',
   docsArchitecture: 'https://docs.nvclab.com/idwick/0.8.0/architecture',
   docsOperations: 'https://docs.nvclab.com/idwick/0.8.0/operations',
+  docsSecurity: 'https://docs.nvclab.com/idwick/0.8.0/security',
   demo: 'https://id.nvclab.com',
   nvclab: 'https://nvclab.com',
   status: 'https://status.nvclab.com',
 } as const;
 
-export type HeroCommandKey = 'docker' | 'cli' | 'sandbox';
+export type HeroCommandKey = 'sqlite' | 'docker' | 'cli' | 'sandbox';
 
 export const HERO_COMMANDS: { key: HeroCommandKey; label: string; command: string }[] = [
-  { key: 'docker', label: 'Docker', command: 'docker compose pull && docker compose up -d' },
+  { key: 'sqlite', label: 'SQLite', command: 'docker compose -f docker-compose.sqlite.yml up -d' },
+  { key: 'docker', label: 'Postgres', command: 'docker compose pull && docker compose up -d' },
   { key: 'cli', label: 'CLI', command: 'idwick keys generate-kek && idwick doctor' },
   { key: 'sandbox', label: 'Sandbox', command: 'idwick serve --dev' },
 ];
@@ -50,6 +52,131 @@ export const FEATURE_ORDER: FeatureKey[] = [
   'audit',
 ];
 
+export interface PresetApp {
+  id: string;
+  name: string;
+  mode: 'OIDC' | 'ForwardAuth' | 'Native RFC 8252';
+  redirectExample: string;
+}
+
+export const APP_PRESETS: PresetApp[] = [
+  {
+    id: 'grafana',
+    name: 'Grafana',
+    mode: 'OIDC',
+    redirectExample: 'https://grafana.example.com/login/generic_oauth',
+  },
+  {
+    id: 'forgejo',
+    name: 'Forgejo',
+    mode: 'OIDC',
+    redirectExample: 'https://git.example.com/user/oauth2/idwick/callback',
+  },
+  {
+    id: 'nextcloud',
+    name: 'Nextcloud',
+    mode: 'OIDC',
+    redirectExample: 'https://cloud.example.com/apps/user_oidc/code',
+  },
+  {
+    id: 'opencloud',
+    name: 'OpenCloud',
+    mode: 'OIDC',
+    redirectExample: 'https://files.example.com/oidc-callback.html',
+  },
+  {
+    id: 'immich',
+    name: 'Immich',
+    mode: 'Native RFC 8252',
+    redirectExample: 'app.immich:///oauth-callback',
+  },
+  {
+    id: 'outline',
+    name: 'Outline',
+    mode: 'OIDC',
+    redirectExample: 'https://wiki.example.com/auth/oidc.callback',
+  },
+  {
+    id: 'portainer',
+    name: 'Portainer',
+    mode: 'OIDC',
+    redirectExample: 'https://portainer.example.com',
+  },
+  {
+    id: 'caddy-forward',
+    name: 'Caddy / Nginx / Traefik',
+    mode: 'ForwardAuth',
+    redirectExample: 'GET /api/v1/auth/forward?mode=redirect',
+  },
+];
+
+export type SdkKey = 'typescript' | 'python' | 'rust' | 'oidc';
+
+export const SDK_SNIPPETS: Record<SdkKey, { label: string; pkg: string; file: string; code: string }> = {
+  typescript: {
+    label: 'TypeScript',
+    pkg: '@idwick/sdk',
+    file: 'auth.ts',
+    code: `import { IdwickClient } from '@idwick/sdk';
+
+const idwick = new IdwickClient({
+  issuer: 'https://auth.example.com',
+  clientId: process.env.IDWICK_CLIENT_ID!,
+});
+
+// Verify Ed25519 JWT access token + check live session revocation
+const claims = await idwick.verifyAccessToken(bearerToken);
+const introspection = await idwick.introspect(bearerToken);
+
+if (!introspection.active) {
+  throw new Error('Session revoked');
+}`,
+  },
+  python: {
+    label: 'Python (FastAPI)',
+    pkg: 'idwick[fastapi]',
+    file: 'app.py',
+    code: `from fastapi import Depends, FastAPI
+from idwick.fastapi import IdwickAuth, TokenClaims
+
+app = FastAPI()
+auth = IdwickAuth(
+    issuer="https://auth.example.com",
+    audience="my-api",
+)
+
+@app.get("/api/me")
+async def read_profile(user: TokenClaims = Depends(auth.require_user)):
+    return {"sub": user.sub, "sid": user.sid, "amr": user.amr}`,
+  },
+  rust: {
+    label: 'Rust (Axum)',
+    pkg: 'idwick-sdk',
+    file: 'main.rs',
+    code: `use idwick_sdk::{IdwickValidator, ValidatorConfig};
+
+let validator = IdwickValidator::new(ValidatorConfig {
+    issuer: "https://auth.example.com".into(),
+    audience: Some("my-api".into()),
+    ..Default::default()
+}).await?;
+
+// Validates EdDSA/ES256/RS256 signature via cached JWKS
+let claims = validator.verify_access_token(&token).await?;`,
+  },
+  oidc: {
+    label: 'Standard OIDC',
+    pkg: 'PKCE S256',
+    file: 'discovery.http',
+    code: `GET /.well-known/openid-configuration HTTP/1.1
+Host: auth.example.com
+
+# Works with any standard OIDC 1.0 / OAuth 2.1 client:
+# NextAuth / Auth.js, Passport, Spring Security, Go oidc, Grafana, Forgejo
+# Mandatory PKCE S256 · EdDSA JWKS · RFC 7662 Introspection`,
+  },
+};
+
 export interface ModuleItem {
   name: string;
   category: 'Core' | 'Auth' | 'Provider' | 'Security' | 'Proxy' | 'Ops';
@@ -69,9 +196,11 @@ export const MODULES: ModuleItem[] = [
   { name: 'Turnstile / hCaptcha / PoW', category: 'Security' },
   { name: 'Disposable Email Filter', category: 'Security' },
   { name: 'Caddy / Nginx ForwardAuth', category: 'Proxy' },
-  { name: 'OpenAPI 3.1 + TS/Py SDKs', category: 'Core' },
+  { name: 'OpenAPI 3.1 + TS/Py/Rust SDKs', category: 'Core' },
   { name: 'Ed25519 JWKS + KEK Rotation', category: 'Security' },
+  { name: 'Offline MaxMind .mmdb GeoIP', category: 'Ops' },
   { name: 'Prometheus & Audit Logs', category: 'Ops' },
+  { name: 'SQLite WAL Single-Container', category: 'Core' },
 ];
 
 export type CrateKey =
@@ -90,7 +219,7 @@ export const WORKSPACE_CRATES: {
 }[] = [
   { key: 'core', name: 'idwick-core', layer: 'domain', deps: ['zero I/O'] },
   { key: 'crypto', name: 'idwick-crypto', layer: 'adapter', deps: ['idwick-core'] },
-  { key: 'storage', name: 'idwick-storage', layer: 'adapter', deps: ['sqlx', 'redis-rs'] },
+  { key: 'storage', name: 'idwick-storage', layer: 'adapter', deps: ['sqlx', 'sqlite', 'redis-rs'] },
   { key: 'oidc', name: 'idwick-oidc', layer: 'adapter', deps: ['idwick-core'] },
   { key: 'providers', name: 'idwick-providers', layer: 'adapter', deps: ['idwick-core'] },
   { key: 'server', name: 'idwick-server', layer: 'edge', deps: ['axum', 'utoipa', 'clap'] },
@@ -111,6 +240,83 @@ export const SECURITY_INVARIANTS: SecurityInvariantKey[] = [
   'identityBinding',
   'rateLimit',
   'noTelemetry',
+];
+
+export const CRYPTO_PRIMITIVES = [
+  { area: 'JWT Signing', primitive: 'Ed25519 (EdDSA), ES256, RS256', notes: 'Zero-downtime JWKS rotation with ETag cache' },
+  { area: 'At-Rest Encryption', primitive: 'AES-256-GCM (versioned KEK)', notes: '6 encrypted stores, online idwick keys rotate-kek' },
+  { area: 'Password Hashing', primitive: 'Argon2id + HIBP k-Anonymity', notes: 'Optional passwords (disabled by default)' },
+  { area: 'OAuth PKCE', primitive: 'S256 (SHA-256) mandatory', notes: 'Plain PKCE and unverified code exchanges rejected' },
+  { area: 'Webhooks & Telegram', primitive: 'Constant-time HMAC-SHA256', notes: 'Timing-safe verification + Outbox retries' },
+  { area: 'Secret Memory', primitive: 'secrecy::SecretString / zeroize', notes: 'Redacted Debug/Display + zeroized on drop' },
+] as const;
+
+export interface CompareRow {
+  key: string;
+  idwick: string;
+  keycloak: string;
+  authentik: string;
+  ory: string;
+  logto: string;
+}
+
+export const COMPARE_ROWS: CompareRow[] = [
+  {
+    key: 'runtime',
+    idwick: 'Rust single binary',
+    keycloak: 'Java (JVM / Quarkus)',
+    authentik: 'Python / Django + Go',
+    ory: 'Go microservices',
+    logto: 'Node.js / TypeScript',
+  },
+  {
+    key: 'ram',
+    idwick: '~15–18 MB RSS',
+    keycloak: '400–800+ MB',
+    authentik: '350–650 MB',
+    ory: '100–250 MB',
+    logto: '150–300 MB',
+  },
+  {
+    key: 'zeroDb',
+    idwick: 'Yes (SQLite WAL)',
+    keycloak: 'External DB required',
+    authentik: 'PostgreSQL + Redis',
+    ory: 'External SQL DB',
+    logto: 'PostgreSQL required',
+  },
+  {
+    key: 'uiMode',
+    idwick: 'Optional (SERVE_UI=true|false)',
+    keycloak: 'Bundled themes',
+    authentik: 'Bundled flow UI',
+    ory: 'Headless (Ory Elements)',
+    logto: 'Bundled CIAM UI',
+  },
+  {
+    key: 'forwardAuth',
+    idwick: 'Built-in (/api/v1/auth/forward)',
+    keycloak: 'Via oauth2-proxy',
+    authentik: 'Built-in Outposts',
+    ory: 'Via Oathkeeper',
+    logto: 'External proxy',
+  },
+  {
+    key: 'protocols',
+    idwick: 'OIDC 1.0, OAuth 2.1, Passkeys',
+    keycloak: 'OIDC, SAML, LDAP, Kerberos',
+    authentik: 'OIDC, SAML, LDAP, SCIM, Proxy',
+    ory: 'OIDC, OAuth 2.0',
+    logto: 'OIDC, OAuth 2.0, SAML',
+  },
+  {
+    key: 'license',
+    idwick: 'MPL-2.0 (100% open)',
+    keycloak: 'Apache-2.0',
+    authentik: 'MIT + Enterprise license',
+    ory: 'Apache-2.0 + Cloud',
+    logto: 'MPL-2.0 + Cloud',
+  },
 ];
 
 export type MilestoneKey =

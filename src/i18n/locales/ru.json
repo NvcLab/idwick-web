@@ -16,6 +16,9 @@
     "skipToContent": "Перейти к основному содержимому",
     "primaryLabel": "Основная навигация",
     "home": "Обзор",
+    "integrations": "Интеграции",
+    "compare": "Сравнение",
+    "security": "Безопасность",
     "quickstart": "Быстрый старт",
     "modules": "Модули",
     "architecture": "Архитектура",
@@ -247,6 +250,114 @@
     "star": "GitHub",
     "issues": "Issues",
     "security": "Безопасность"
+  },
+  "sandbox": {
+    "eyebrow": "Интерактивный разбор протоколов",
+    "title": "Проверьте реальные OIDC-сценарии до деплоя",
+    "subtitle": "Посмотрите, как idwick обрабатывает вход по Passkey, выдачу Ed25519 JWT, ForwardAuth за прокси и мгновенный отзыв сессий.",
+    "sampleNote": "Демонстрационные данные — без реальных токенов и секретов.",
+    "tabs": {
+      "signin": "Вход и Passkeys",
+      "token": "OIDC JWT и PKCE",
+      "forward": "ForwardAuth прокси",
+      "sessions": "Сессии и AAL2"
+    },
+    "signin": {
+      "heading": "Вход в auth.example.com",
+      "passkey": "Войти через Passkey (WebAuthn)",
+      "emailLabel": "Электронная почта",
+      "emailBtn": "Отправить Magic Link / OTP",
+      "providersLabel": "Или через внешнего провайдера",
+      "traceTitle": "HTTP-трейс"
+    },
+    "token": {
+      "leftTitle": "Обмен кода (POST /oauth/token)",
+      "rightTitle": "Полезная нагрузка Ed25519 JWT"
+    },
+    "forward": {
+      "leftTitle": "Подзапрос прокси (Caddy / Nginx / Traefik)",
+      "rightTitle": "Передаваемые заголовки upstream"
+    },
+    "sessions": {
+      "leftTitle": "Активные сессии (/profile)",
+      "rightTitle": "Мгновенный отзыв по SSE (/api/v1/auth/session/events)",
+      "revokeBtn": "Отозвать сессию",
+      "revokedBadge": "Отозвана через SSE",
+      "activeBadge": "Активна · AAL2"
+    }
+  },
+  "modes": {
+    "eyebrow": "Два режима работы",
+    "title": "Headless API или встроенный UI — на выбор",
+    "subtitle": "Переключайтесь между чистым OpenAPI 3.1 бэкендом и встроенным React SPA одним флагом окружения.",
+    "headlessTitle": "Headless API (SERVE_UI=false)",
+    "headlessDesc": "Собирайте собственные экраны входа на React, Vue, мобильных клиентах или Telegram Mini Apps поверх OpenAPI 3.1 и ошибок RFC 9457.",
+    "uiTitle": "Встроенный портал (SERVE_UI=true)",
+    "uiDesc": "Раздавайте /login, /consent, /profile и /admin прямо из одного Rust-бинарника с настройкой брендинга и локализацией EN/RU."
+  },
+  "ecosystem": {
+    "eyebrow": "Работает с вашим стеком",
+    "title": "Готовые пресеты для self-hosted сервисов и SDK",
+    "subtitle": "Пресеты OIDC и ForwardAuth в один клик в /admin/clients и тонкие SDK для TypeScript, Python и Rust.",
+    "viewAll": "Все SDK, пресеты и модули"
+  },
+  "integrations": {
+    "eyebrow": "Интеграции и SDK",
+    "title": "Подключайте idwick к приложениям, API и прокси",
+    "subtitle": "Используйте официальные тонкие SDK, любую стандартную OIDC 1.0 библиотеку или встроенные пресеты для homelab.",
+    "sdkTitle": "Официальные SDK и OIDC Discovery",
+    "presetsTitle": "Пресеты приложений в один клик (v0.8.0)",
+    "presetsSubtitle": "Генерируются из /admin/clients с точными redirect URI, включая нативные схемы RFC 8252.",
+    "filterLabel": "Фильтр пресетов по режиму интеграции",
+    "searchLabel": "Поиск по пресетам",
+    "searchPlaceholder": "Поиск Grafana, Immich, Caddy...",
+    "emptyTitle": "Пресеты не найдены",
+    "emptyDescription": "Сбросьте фильтр или поисковый запрос, чтобы увидеть все пресеты."
+  },
+  "compare": {
+    "eyebrow": "Сравнение",
+    "title": "Сравнение idwick с другими open-source IdP",
+    "subtitle": "Фактическое сравнение с Keycloak, Authentik, Ory и Logto — честно показывая, где лучше подходят альтернативы.",
+    "colMetric": "Критерий",
+    "rows": {
+      "runtime": "Стек и рантайм",
+      "ram": "Потребление RAM в простое",
+      "zeroDb": "Режим без внешней БД (SQLite)",
+      "uiMode": "Подход к UI",
+      "forwardAuth": "ForwardAuth для прокси",
+      "protocols": "Протоколы",
+      "license": "Лицензия"
+    },
+    "chooseTitle": "Когда выбирать idwick",
+    "chooseItems": [
+      "Нужен OIDC 1.0 / OAuth 2.1 провайдер в ~15–18 МБ RAM для компактного VPS или homelab.",
+      "Нужен и headless OpenAPI 3.1 API, и опциональный встроенный UI в одном бинарнике.",
+      "Важны Passkeys, Telegram Mini App/OTP и встроенный ForwardAuth для Caddy/Nginx без тяжёлой JVM или Python."
+    ],
+    "otherTitle": "Когда лучше выбрать другой IdP",
+    "otherItems": [
+      "Уже сейчас критичны SAML 2.0, LDAP, Kerberos или RADIUS — лучше подойдут Keycloak или Authentik.",
+      "Нужен зрелый multi-org enterprise-комбайн без статуса Pre-1.0 (до выхода idwick v1.0)."
+    ]
+  },
+  "securityPage": {
+    "eyebrow": "Безопасность и приватность",
+    "title": "Без самописной криптографии, с проверяемыми инвариантами",
+    "subtitle": "Каждый токен, сессия и секрет в idwick защищены строгими криптографическими правилами и автотестами безопасности.",
+    "cryptoTitle": "Криптографические примитивы",
+    "colArea": "Область",
+    "colPrimitive": "Примитив",
+    "colNotes": "Эксплуатационная гарантия",
+    "invariantsTitle": "Инварианты протоколов и сессий",
+    "privacyTitle": "Приватность, GDPR и прозрачность лицензии",
+    "privacyItems": [
+      "Ноль исходящей телеметрии — Prometheus /metrics не содержит PII-меток.",
+      "Встроенный GDPR-экспорт данных (JSON) и настраиваемое удаление аккаунта.",
+      "Офлайн-обогащение MaxMind .mmdb GeoIP без внешних сетевых запросов.",
+      "100% открытый код под MPL-2.0 с приватным каналом отчётов через SECURITY.md."
+    ],
+    "readPolicy": "Открыть SECURITY.md",
+    "readDocs": "Документация по безопасности"
   },
   "notFound": {
     "code": "404",

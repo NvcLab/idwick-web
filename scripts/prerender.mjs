@@ -8,7 +8,7 @@ const ssrEntry = path.join(rootDir, 'dist-ssr', 'entry-server.js');
 const distDir = path.join(rootDir, 'dist');
 const indexPath = path.join(distDir, 'index.html');
 
-const ROUTES = ['/', '/quickstart', '/modules', '/architecture', '/roadmap'];
+const ROUTES = ['/', '/quickstart', '/integrations', '/compare', '/security', '/architecture', '/roadmap', '/modules'];
 
 const { render } = await import(pathToFileURL(ssrEntry).href);
 const template = readFileSync(indexPath, 'utf8');

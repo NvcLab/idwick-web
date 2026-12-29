@@ -21,11 +21,17 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono">
+          <Link to="/integrations" className="hover:text-foreground">
+            {t('nav.integrations')}
+          </Link>
+          <Link to="/compare" className="hover:text-foreground">
+            {t('nav.compare')}
+          </Link>
+          <Link to="/security" className="hover:text-foreground">
+            {t('nav.security')}
+          </Link>
           <Link to="/quickstart" className="hover:text-foreground">
             {t('nav.quickstart')}
-          </Link>
-          <Link to="/modules" className="hover:text-foreground">
-            {t('nav.modules')}
           </Link>
           <Link to="/architecture" className="hover:text-foreground">
             {t('nav.architecture')}

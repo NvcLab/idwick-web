@@ -1,8 +1,9 @@
-import { AlertTriangle, ArrowRight, ArrowUpRight, BookOpen, Terminal } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ArrowUpRight, BookOpen, Code2, LayoutTemplate, Terminal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { AuthFlowSandbox } from '@/components/AuthFlowSandbox';
 import { HeroCommandBar } from '@/components/HeroCommandBar';
-import { FEATURE_ORDER, LINKS } from '@/data/idwick';
+import { APP_PRESETS, FEATURE_ORDER, LINKS } from '@/data/idwick';
 import { cn } from '@/lib/utils';
 
 export function HomePage() {
@@ -10,7 +11,7 @@ export function HomePage() {
 
   return (
     <div className="space-y-16">
-      {/* Hero + Spec Table */}
+      {/* Hero + Runtime Spec */}
       <section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
           <a
@@ -112,6 +113,77 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Interactive OIDC Protocol & UI Sandbox */}
+      <AuthFlowSandbox />
+
+      {/* Works with your stack (Presets + SDKs) */}
+      <section className="space-y-5 border-t border-border pt-12">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="max-w-2xl space-y-1.5">
+            <p className="font-mono text-xs text-amber-400">{t('ecosystem.eyebrow')}</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+              {t('ecosystem.title')}
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {t('ecosystem.subtitle')}
+            </p>
+          </div>
+          <Link
+            to="/integrations"
+            className="inline-flex items-center gap-1 self-start font-mono text-xs text-amber-300 hover:underline sm:self-auto"
+          >
+            <span>{t('ecosystem.viewAll')}</span>
+            <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div
+          translate="no"
+          className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4"
+        >
+          {APP_PRESETS.map((preset) => (
+            <div key={preset.id} className="flex items-center justify-between gap-2 bg-card px-4 py-3.5">
+              <span className="truncate text-sm font-medium text-foreground">{preset.name}</span>
+              <span className="shrink-0 rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                {preset.mode}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Headless API vs Bundled UI Split */}
+      <section className="space-y-5 border-t border-border pt-12">
+        <div className="max-w-2xl space-y-1.5">
+          <p className="font-mono text-xs text-amber-400">{t('modes.eyebrow')}</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+            {t('modes.title')}
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t('modes.subtitle')}</p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
+          <article className="bg-card p-6">
+            <div className="flex items-center gap-2">
+              <Code2 className="size-4 text-amber-400" aria-hidden="true" />
+              <h3 className="text-base font-semibold text-foreground">{t('modes.headlessTitle')}</h3>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {t('modes.headlessDesc')}
+            </p>
+          </article>
+          <article className="bg-card p-6">
+            <div className="flex items-center gap-2">
+              <LayoutTemplate className="size-4 text-emerald-400" aria-hidden="true" />
+              <h3 className="text-base font-semibold text-foreground">{t('modes.uiTitle')}</h3>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {t('modes.uiDesc')}
+            </p>
+          </article>
+        </div>
+      </section>
+
       {/* Core Capabilities */}
       <section className="space-y-6 border-t border-border pt-12">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -125,10 +197,10 @@ export function HomePage() {
             </p>
           </div>
           <Link
-            to="/modules"
+            to="/compare"
             className="inline-flex items-center gap-1 self-start font-mono text-xs text-amber-300 hover:underline sm:self-auto"
           >
-            <span>{t('nav.modules')}</span>
+            <span>{t('nav.compare')}</span>
             <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
@@ -170,22 +242,18 @@ export function HomePage() {
               <span translate="no">{t('cta.star')}</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
-            <a
-              href={LINKS.issues}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/security"
               className="inline-flex h-9 items-center rounded-md border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
             >
-              {t('cta.issues')}
-            </a>
-            <a
-              href={LINKS.security}
-              target="_blank"
-              rel="noreferrer"
+              {t('nav.security')}
+            </Link>
+            <Link
+              to="/roadmap"
               className="inline-flex h-9 items-center rounded-md border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
             >
-              {t('cta.security')}
-            </a>
+              {t('nav.roadmap')}
+            </Link>
           </div>
         </div>
       </section>
