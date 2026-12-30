@@ -59,7 +59,7 @@ export function IntegrationsPage() {
             rel="noreferrer"
             className="inline-flex items-center gap-1 font-mono text-xs text-amber-300 hover:underline"
           >
-            <span>docs.nvclab.com/idwick/0.8.0/sdks</span>
+            <span>docs.nvclab.com/idwick/sdks</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -107,7 +107,7 @@ export function IntegrationsPage() {
             rel="noreferrer"
             className="inline-flex items-center gap-1 self-start font-mono text-xs text-amber-300 hover:underline sm:self-auto"
           >
-            <span>docs.nvclab.com/idwick/0.8.0/presets</span>
+            <span>docs.nvclab.com/idwick/presets</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
         </div>

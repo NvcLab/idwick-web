@@ -28,10 +28,10 @@ describe('idwick-web product site', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/~18/i);
     expect(screen.getByText('Ed25519 (EdDSA)')).toBeInTheDocument();
 
-    // Quickstart CTA points to external docs.nvclab.com
+    // Quickstart CTA points to external docs.nvclab.com (versionless latest)
     expect(screen.getByRole('link', { name: /Quick start/i })).toHaveAttribute(
       'href',
-      'https://docs.nvclab.com/idwick/0.8.0/quickstart',
+      'https://docs.nvclab.com/idwick/quickstart',
     );
 
     // Copy hero CLI command
