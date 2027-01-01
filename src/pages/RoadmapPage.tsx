@@ -47,7 +47,7 @@ export function RoadmapPage() {
         {(
           [
             { id: 'all', label: t('common.all') },
-            { id: 'done', label: t('roadmap.status.done', { version: 'v0.1–v0.9' }) },
+            { id: 'done', label: t('roadmap.status.done', { version: 'v0.1–v1.0' }) },
             { id: 'active', label: t('roadmap.status.active') },
             { id: 'planned', label: t('roadmap.status.planned') },
             { id: 'future', label: t('roadmap.status.future') },

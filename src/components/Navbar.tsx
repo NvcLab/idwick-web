@@ -53,8 +53,8 @@ export function Navbar() {
             <span className="text-base font-semibold tracking-tight text-foreground">
               idwick
             </span>
-            <span className="hidden rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-amber-300 tabular-nums sm:inline-flex">
-              v0.9.0
+            <span className="hidden rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300 tabular-nums sm:inline-flex">
+              v1.0.0
             </span>
           </Link>
 

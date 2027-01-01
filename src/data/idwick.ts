@@ -10,6 +10,7 @@ export const LINKS = {
   releaseV07: 'https://github.com/NvcLab/idwick/releases/tag/v0.7.0',
   releaseV08: 'https://github.com/NvcLab/idwick/releases/tag/v0.8.0',
   releaseV09: 'https://github.com/NvcLab/idwick/releases/tag/v0.9.0',
+  releaseV10: 'https://github.com/NvcLab/idwick/releases/tag/v1.0.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -219,6 +220,7 @@ export const MODULES: ModuleItem[] = [
 export type CrateKey =
   | 'core'
   | 'crypto'
+  | 'mcpGateway'
   | 'storage'
   | 'oidc'
   | 'providers'
@@ -232,6 +234,7 @@ export const WORKSPACE_CRATES: {
 }[] = [
   { key: 'core', name: 'idwick-core', layer: 'domain', deps: ['zero I/O'] },
   { key: 'crypto', name: 'idwick-crypto', layer: 'adapter', deps: ['idwick-core'] },
+  { key: 'mcpGateway', name: 'idwick-mcp-gateway', layer: 'adapter', deps: ['idwick-core', 'reqwest'] },
   { key: 'storage', name: 'idwick-storage', layer: 'adapter', deps: ['sqlx', 'sqlite', 'redis-rs'] },
   { key: 'oidc', name: 'idwick-oidc', layer: 'adapter', deps: ['idwick-core'] },
   { key: 'providers', name: 'idwick-providers', layer: 'adapter', deps: ['idwick-core'] },
@@ -257,7 +260,7 @@ export const SECURITY_INVARIANTS: SecurityInvariantKey[] = [
 
 export const CRYPTO_PRIMITIVES = [
   { area: 'JWT Signing', primitive: 'Ed25519 (EdDSA), ES256, RS256', notes: 'Zero-downtime JWKS rotation with ETag cache' },
-  { area: 'At-Rest Encryption', primitive: 'AES-256-GCM (versioned KEK)', notes: '6 encrypted stores, online idwick keys rotate-kek' },
+  { area: 'At-Rest Encryption', primitive: 'AES-256-GCM (versioned KEK)', notes: '8 KEK-encrypted stores, online idwick keys rotate-kek' },
   { area: 'Password Hashing', primitive: 'Argon2id + HIBP k-Anonymity', notes: 'Optional passwords (disabled by default)' },
   { area: 'OAuth PKCE', primitive: 'S256 (SHA-256) mandatory', notes: 'Plain PKCE and unverified code exchanges rejected' },
   { area: 'Webhooks & Telegram', primitive: 'Constant-time HMAC-SHA256', notes: 'Timing-safe verification + Outbox retries' },
@@ -343,6 +346,7 @@ export type MilestoneKey =
   | 'v08'
   | 'v09'
   | 'v10'
+  | 'v101'
   | 'v20';
 
 export const ROADMAP_MILESTONES: {
@@ -361,7 +365,8 @@ export const ROADMAP_MILESTONES: {
   { key: 'v07', version: 'v0.7', status: 'done', releaseTag: 'v0.7.0', releaseUrl: LINKS.releaseV07 },
   { key: 'v08', version: 'v0.8', status: 'done', releaseTag: 'v0.8.0', releaseUrl: LINKS.releaseV08 },
   { key: 'v09', version: 'v0.9', status: 'done', releaseTag: 'v0.9.0', releaseUrl: LINKS.releaseV09 },
-  { key: 'v10', version: 'v1.0', status: 'active' },
+  { key: 'v10', version: 'v1.0', status: 'done', releaseTag: 'v1.0.0', releaseUrl: LINKS.releaseV10 },
+  { key: 'v101', version: 'v1.0.1', status: 'active' },
   { key: 'v20', version: 'v2.0+', status: 'future' },
 ];
 
@@ -373,7 +378,7 @@ export const CODE_SNIPPETS: Record<ConfigTabKey, { file: string; code: string }>
     code: `# Single-container zero-dependency mode (~15 MB RAM)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.9.0
+    image: ghcr.io/nvclab/idwick:v1.0.0
     restart: unless-stopped
     read_only: true
     environment:
@@ -422,7 +427,7 @@ webauthn:
     code: `# Isolated self-host stack (signed multi-arch GHCR image)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.9.0
+    image: ghcr.io/nvclab/idwick:v1.0.0
     restart: unless-stopped
     read_only: true
     environment:

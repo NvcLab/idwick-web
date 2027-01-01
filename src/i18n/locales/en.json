@@ -30,24 +30,25 @@
     "quickCommandsLabel": "Quick start commands"
   },
   "hero": {
-    "statusPill": "v0.9.0 · MPL-2.0 · Pre-1.0 WIP",
+    "statusPill": "v1.0.0 · Stable GA · MPL-2.0",
     "title": "Self-hosted OIDC in ~18\u00A0MB of RAM.",
     "subtitle": "is an OpenID Connect 1.0 and OAuth 2.1 provider written in Rust. Run a headless OpenAPI backend, serve the built-in React UI from the same binary, or protect homelab apps via ForwardAuth.",
-    "wipNotice": "v0.9.0 ships OAuth 2.1 PAR (RFC 9126) & RFC 8414 discovery, scoped Personal Access Tokens (idw_pat_...), MCP OAuth 2.1 (RFC 8707/9728) + guarded DCR, optional Unified MCP Gateway with AES-256-GCM credential vault & tool-level RBAC, 9 Admin presets (including mcp-server), idwick init/client/token CLI, and v0.9 SDKs. v1.0 is next.",
     "ctaStart": "Quick start",
     "ctaDemo": "Live demo",
     "ctaGithub": "GitHub",
     "preview": {
       "header": "idwick-server · distroless",
-      "status": "OIDC 1.0",
+      "status": "v1.0.0 GA",
       "memoryLabel": "Measured RSS",
       "memoryValue": "~18\u00A0MB",
+      "throughputLabel": "SQLite WAL stress",
+      "throughputValue": "38k+ req/s",
       "signingLabel": "Default signing",
       "signingValue": "Ed25519 (EdDSA)",
       "flowLabel": "Auth code flow",
       "flowValue": "PKCE S256 · PAR · GETDEL",
       "storageLabel": "Storage",
-      "storageValue": "PostgreSQL 16+ · Valkey 9",
+      "storageValue": "PostgreSQL 16+ · SQLite · Valkey 9",
       "uiLabel": "Built-in UI",
       "uiValue": "SERVE_UI=true|false (static)"
     }
@@ -139,10 +140,10 @@
   },
   "architecture": {
     "eyebrow": "Architecture",
-    "title": "Six crates, clear boundaries",
+    "title": "Seven crates, clear boundaries",
     "subtitle": "Domain and OIDC logic stay free of database and HTTP code. All cryptographic operations use vetted Rust crates.",
     "tabs": {
-      "workspace": "6 crates",
+      "workspace": "7 crates",
       "security": "Security rules"
     },
     "layerLabels": {
@@ -153,7 +154,8 @@
     "crates": {
       "core": "Domain types, Newtype IDs, and traits (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider). No I/O.",
       "crypto": "EdDSA, ES256, and RS256 JWT signing, JWKS key rotation, AES-256-GCM KEK encryption, Argon2id, and constant-time HMAC.",
-      "storage": "PostgreSQL 16+ repositories via sqlx, transactional UnitOfWork, advisory locks, Valkey 9 GETDEL, and in-memory test stores.",
+      "mcpGateway": "Optional Unified MCP Gateway with AES-256-GCM credential vault, per-tool RBAC, and upstream request forwarding.",
+      "storage": "PostgreSQL 16+ and SQLite WAL repositories via sqlx, transactional UnitOfWork, advisory locks, Valkey 9 GETDEL, and in-memory test stores.",
       "oidc": "OIDC Discovery, ETag-cached JWKS, authorize, token, userinfo, revoke, and logout with required PKCE S256.",
       "providers": "Sign-in providers (Google, GitHub, Discord, Apple, Telegram, custom OIDC, Passkeys, Email, passwords, 2FA) behind traits.",
       "server": "Axum HTTP server, OpenAPI 3.1 (utoipa), RFC 9457 errors, proxy-aware rate limiting, optional SPA serving, and clap CLI."
@@ -187,8 +189,8 @@
   },
   "roadmap": {
     "eyebrow": "Roadmap",
-    "title": "Milestones to v1.0",
-    "subtitle": "Each release ships with automated security tests and tested SQL migrations.",
+    "title": "Release timeline",
+    "subtitle": "Stable v1.0.0 GA is live. Every release ships with automated security tests and tested SQL migrations.",
     "viewMilestones": "Milestones on GitHub",
     "status": {
       "done": "Released · {{version}}",
@@ -234,8 +236,12 @@
         "description": "Pushed Authorization Requests (RFC 9126), scoped Personal Access Tokens (idw_pat_...) in /profile, MCP OAuth 2.1 (RFC 8707/9728) + guarded DCR, optional Unified MCP Gateway with AES-256-GCM vault & tool-level RBAC, idwick init/client CLI, and v0.9 SDKs."
       },
       "v10": {
-        "title": "Stable release",
-        "description": "Production dogfooding, green CodeQL and security regression suite, published RAM/RPS benchmarks, and upgrade guides."
+        "title": "Stable v1.0.0 General Availability",
+        "description": "Production-hardened 7-crate Rust workspace, 8 KEK-encrypted stores, 38k+ req/s SQLite WAL stress benchmarks, green CodeQL and security regression suite, Helm chart 1.0.0, and v1.0.0 SDKs."
+      },
+      "v101": {
+        "title": "Authorized Apps & Live Branding",
+        "description": "Self-service Authorized Apps revocation in /profile, live Admin branding customization (logo, accent color, login copy), and incremental UX polish."
       },
       "v20": {
         "title": "Post-1.0 exploration",
@@ -298,15 +304,15 @@
   "ecosystem": {
     "eyebrow": "Works with your stack",
     "title": "Built-in presets for self-hosted apps, MCP & SDKs",
-    "subtitle": "9 one-click OIDC, ForwardAuth, and MCP Server templates in /admin/clients plus v0.9 SDKs for TypeScript, Python, and Rust.",
+    "subtitle": "9 one-click OIDC, ForwardAuth, and MCP Server templates in /admin/clients plus v1.0.0 SDKs for TypeScript, Python, and Rust.",
     "viewAll": "All SDKs, presets & modules"
   },
   "integrations": {
     "eyebrow": "Integrations & SDKs",
     "title": "Plug idwick into apps, APIs, MCP servers, and proxies",
-    "subtitle": "Use official v0.9 SDKs (with PAR, PAT, and MCP helpers), any standard OIDC/OAuth 2.1 client library, or built-in homelab presets.",
-    "sdkTitle": "Official SDKs (v0.9.0) & OIDC Discovery",
-    "presetsTitle": "One-click app presets (v0.9.0)",
+    "subtitle": "Use official v1.0.0 SDKs (with PAR, PAT, and MCP helpers), any standard OIDC/OAuth 2.1 client library, or built-in homelab presets.",
+    "sdkTitle": "Official SDKs (v1.0.0) & OIDC Discovery",
+    "presetsTitle": "One-click app presets (v1.0.0)",
     "presetsSubtitle": "9 templates in /admin/clients with exact redirect URIs, including MCP Server and RFC 8252 native schemes.",
     "filterLabel": "Filter presets by integration mode",
     "searchLabel": "Search presets",
@@ -337,7 +343,7 @@
     "otherTitle": "When another IdP fits better",
     "otherItems": [
       "You require legacy SAML 2.0, LDAP, Kerberos, or RADIUS today — choose Keycloak or Authentik.",
-      "You need a battle-tested multi-org enterprise compliance suite right now (idwick is Pre-1.0 until v1.0)."
+      "You need multi-org enterprise compliance, SCIM provisioning, or commercial SLA support today (Organizations are planned for v2.0+)."
     ]
   },
   "securityPage": {

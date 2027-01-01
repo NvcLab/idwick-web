@@ -27,6 +27,9 @@ describe('idwick-web product site', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/~18/i);
     expect(screen.getByText('Ed25519 (EdDSA)')).toBeInTheDocument();
+    expect(screen.getByText('38k+ req/s')).toBeInTheDocument();
+    expect(screen.getByText('v1.0.0')).toBeInTheDocument();
+    expect(screen.queryByText(/Pre-1\.0|WIP/i)).not.toBeInTheDocument();
 
     // Quickstart CTA points to external docs.nvclab.com (versionless latest)
     expect(screen.getByRole('link', { name: /Quick start/i })).toHaveAttribute(
@@ -97,7 +100,12 @@ describe('idwick-web product site', () => {
 
   it('renders /roadmap and 404 for unknown routes', () => {
     const { unmount } = renderRoute('/roadmap');
-    expect(screen.getByText('v0.9')).toBeInTheDocument();
+    expect(screen.getByText('v1.0')).toBeInTheDocument();
+    expect(screen.getByText('v1.0.1')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Released · v1\.0\.0/i })).toHaveAttribute(
+      'href',
+      'https://github.com/NvcLab/idwick/releases/tag/v1.0.0',
+    );
     unmount();
 
     renderRoute('/unknown-path');

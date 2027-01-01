@@ -30,24 +30,25 @@
     "quickCommandsLabel": "Команды быстрого старта"
   },
   "hero": {
-    "statusPill": "v0.9.0 · MPL-2.0 · До v1.0",
+    "statusPill": "v1.0.0 · Stable GA · MPL-2.0",
     "title": "Self-hosted OIDC в ~18\u00A0МБ RAM.",
     "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 провайдер на Rust. Запускайте только OpenAPI-бэкенд, раздавайте встроенный React UI из того же бинарника или закрывайте сервисы в homelab через ForwardAuth.",
-    "wipNotice": "В v0.9.0 вышли OAuth 2.1 PAR (RFC 9126) и RFC 8414 discovery, личные токены доступа (PAT, idw_pat_...), MCP OAuth 2.1 (RFC 8707/9728) с защищённым DCR, опциональный Unified MCP Gateway с AES-256-GCM хранилищем и tool-level RBAC, 9 пресетов в админке (включая mcp-server), CLI idwick init/client/token и SDK v0.9. Далее v1.0.",
     "ctaStart": "Быстрый старт",
     "ctaDemo": "Живое демо",
     "ctaGithub": "GitHub",
     "preview": {
       "header": "idwick-server · distroless",
-      "status": "OIDC 1.0",
+      "status": "v1.0.0 GA",
       "memoryLabel": "Фактический RSS",
       "memoryValue": "~18\u00A0МБ",
+      "throughputLabel": "Нагрузка SQLite WAL",
+      "throughputValue": "38k+ req/s",
       "signingLabel": "Подпись токенов",
       "signingValue": "Ed25519 (EdDSA)",
       "flowLabel": "Auth Code Flow",
       "flowValue": "PKCE S256 · PAR · GETDEL",
       "storageLabel": "Хранилище",
-      "storageValue": "PostgreSQL 16+ · Valkey 9",
+      "storageValue": "PostgreSQL 16+ · SQLite · Valkey 9",
       "uiLabel": "Встроенный UI",
       "uiValue": "SERVE_UI=true|false (статика)"
     }
@@ -139,10 +140,10 @@
   },
   "architecture": {
     "eyebrow": "Архитектура",
-    "title": "Шесть крейтов, чёткие границы",
+    "title": "Семь крейтов, чёткие границы",
     "subtitle": "Доменная логика OIDC отделена от базы и HTTP. Вся криптография работает на проверенных Rust-крейтах.",
     "tabs": {
-      "workspace": "6 крейтов",
+      "workspace": "7 крейтов",
       "security": "Правила безопасности"
     },
     "layerLabels": {
@@ -153,7 +154,8 @@
     "crates": {
       "core": "Доменные типы, Newtype ID и трейты (Storage, UnitOfWork, CacheStore, KeyCipher, IdentityProvider). Без I/O.",
       "crypto": "Подпись JWT (EdDSA, ES256, RS256), ротация JWKS, шифрование KEK через AES-256-GCM, Argon2id и constant-time HMAC.",
-      "storage": "Репозитории PostgreSQL 16+ на sqlx, транзакционный UnitOfWork, advisory locks, Valkey 9 GETDEL и in-memory хранилище для тестов.",
+      "mcpGateway": "Опциональный Unified MCP Gateway с AES-256-GCM хранилищем учётных данных, RBAC на уровне инструментов и проксированием upstream.",
+      "storage": "Репозитории PostgreSQL 16+ и SQLite WAL на sqlx, транзакционный UnitOfWork, advisory locks, Valkey 9 GETDEL и in-memory хранилище для тестов.",
       "oidc": "OIDC Discovery, кеш JWKS с ETag, authorize, token, userinfo, revoke и logout с обязательным PKCE S256.",
       "providers": "Провайдеры входа (Google, GitHub, Discord, Apple, Telegram, свой OIDC, Passkeys, Email, пароли, 2FA) за трейтами.",
       "server": "HTTP-сервер Axum, OpenAPI 3.1 (utoipa), ошибки RFC 9457, rate limiting с TRUSTED_PROXIES, опциональный SPA и CLI на clap."
@@ -187,8 +189,8 @@
   },
   "roadmap": {
     "eyebrow": "Дорожная карта",
-    "title": "Этапы до v1.0",
-    "subtitle": "Каждый релиз включает автотесты безопасности и проверенные SQL-миграции.",
+    "title": "История релизов и планы",
+    "subtitle": "Вышел стабильный релиз v1.0.0 GA. Каждый релиз включает автотесты безопасности и проверенные SQL-миграции.",
     "viewMilestones": "Этапы на GitHub",
     "status": {
       "done": "Вышел · {{version}}",
@@ -234,8 +236,12 @@
         "description": "Pushed Authorization Requests (RFC 9126), личные API-ключи (PAT, idw_pat_...) в /profile, MCP OAuth 2.1 (RFC 8707/9728) с защищённым DCR, опциональный Unified MCP Gateway с AES-256-GCM vault и tool-level RBAC, CLI idwick init/client и SDK v0.9."
       },
       "v10": {
-        "title": "Стабильный релиз",
-        "description": "Проверка в бою, зелёный CodeQL и регрессионный security-набор, опубликованные бенчмарки RAM/RPS и инструкции по обновлению."
+        "title": "Стабильный релиз v1.0.0 (GA)",
+        "description": "Промышленный 7-крейтовый Rust workspace, 8 хранилищ с KEK-шифрованием, 38k+ req/s в стресс-тесте SQLite WAL, зелёный CodeQL и регрессионный security-набор, Helm chart 1.0.0 и SDK v1.0.0."
+      },
+      "v101": {
+        "title": "Авторизованные приложения и живой брендинг",
+        "description": "Отзыв доступа подключённых приложений в /profile, настройка брендинга в реальном времени из админки (логотип, акцентный цвет, тексты входа) и улучшения UX."
       },
       "v20": {
         "title": "Планы после 1.0",
@@ -298,15 +304,15 @@
   "ecosystem": {
     "eyebrow": "Работает с вашим стеком",
     "title": "Готовые пресеты для self-hosted сервисов, MCP и SDK",
-    "subtitle": "9 пресетов OIDC, ForwardAuth и MCP Server в один клик в /admin/clients и SDK v0.9 для TypeScript, Python и Rust.",
+    "subtitle": "9 пресетов OIDC, ForwardAuth и MCP Server в один клик в /admin/clients и SDK v1.0.0 для TypeScript, Python и Rust.",
     "viewAll": "Все SDK, пресеты и модули"
   },
   "integrations": {
     "eyebrow": "Интеграции и SDK",
     "title": "Подключайте idwick к приложениям, API, MCP и прокси",
-    "subtitle": "Используйте официальные SDK v0.9 (с поддержкой PAR, PAT и MCP), любую стандартную OIDC/OAuth 2.1 библиотеку или встроенные пресеты для homelab.",
-    "sdkTitle": "Официальные SDK (v0.9.0) и OIDC Discovery",
-    "presetsTitle": "Пресеты приложений в один клик (v0.9.0)",
+    "subtitle": "Используйте официальные SDK v1.0.0 (с поддержкой PAR, PAT и MCP), любую стандартную OIDC/OAuth 2.1 библиотеку или встроенные пресеты для homelab.",
+    "sdkTitle": "Официальные SDK (v1.0.0) и OIDC Discovery",
+    "presetsTitle": "Пресеты приложений в один клик (v1.0.0)",
     "presetsSubtitle": "9 шаблонов в /admin/clients с точными redirect URI, включая MCP Server и нативные схемы RFC 8252.",
     "filterLabel": "Фильтр пресетов по режиму интеграции",
     "searchLabel": "Поиск по пресетам",
@@ -337,7 +343,7 @@
     "otherTitle": "Когда лучше выбрать другой IdP",
     "otherItems": [
       "Уже сейчас критичны SAML 2.0, LDAP, Kerberos или RADIUS — лучше подойдут Keycloak или Authentik.",
-      "Нужен зрелый multi-org enterprise-комбайн без статуса Pre-1.0 (до выхода idwick v1.0)."
+      "Уже сейчас нужны multi-org организации, SCIM-провижининг или коммерческий SLA (организации запланированы на v2.0+)."
     ]
   },
   "securityPage": {

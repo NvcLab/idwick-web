@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, ArrowUpRight, BookOpen, Code2, LayoutTemplate, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Code2, LayoutTemplate, Terminal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { AuthFlowSandbox } from '@/components/AuthFlowSandbox';
@@ -15,12 +15,12 @@ export function HomePage() {
       <section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
           <a
-            href={LINKS.releaseV09}
+            href={LINKS.releaseV10}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-300 transition-colors hover:border-amber-400/60"
+            className="inline-flex items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-300 transition-colors hover:border-emerald-400/60"
           >
-            <span className="size-1.5 rounded-full bg-amber-400" aria-hidden="true" />
+            <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
             <span>{t('hero.statusPill')}</span>
             <ArrowUpRight className="size-3" aria-hidden="true" />
           </a>
@@ -87,6 +87,7 @@ export function HomePage() {
             <dl className="divide-y divide-border font-mono text-xs">
               {[
                 { label: t('hero.preview.memoryLabel'), value: t('hero.preview.memoryValue'), accent: true },
+                { label: t('hero.preview.throughputLabel'), value: t('hero.preview.throughputValue'), accent: true },
                 { label: t('hero.preview.signingLabel'), value: t('hero.preview.signingValue') },
                 { label: t('hero.preview.flowLabel'), value: t('hero.preview.flowValue') },
                 { label: t('hero.preview.storageLabel'), value: t('hero.preview.storageValue') },
@@ -106,11 +107,6 @@ export function HomePage() {
                 </div>
               ))}
             </dl>
-          </div>
-
-          <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-xs leading-relaxed text-amber-200">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-amber-400" aria-hidden="true" />
-            <p>{t('hero.wipNotice')}</p>
           </div>
         </div>
       </section>
