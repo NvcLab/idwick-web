@@ -30,7 +30,7 @@
     "quickCommandsLabel": "Quick start commands"
   },
   "hero": {
-    "statusPill": "v1.0.0 · Stable GA · MPL-2.0",
+    "statusPill": "v1.1.0 · Stable · MPL-2.0",
     "title": "Self-hosted OIDC in ~18\u00A0MB of RAM.",
     "subtitle": "is an OpenID Connect 1.0 and OAuth 2.1 provider written in Rust. Run a headless OpenAPI backend, serve the built-in React UI from the same binary, or protect homelab apps via ForwardAuth.",
     "ctaStart": "Quick start",
@@ -38,7 +38,7 @@
     "ctaGithub": "GitHub",
     "preview": {
       "header": "idwick-server · distroless",
-      "status": "v1.0.0 GA",
+      "status": "v1.1.0 Stable",
       "memoryLabel": "Measured RSS",
       "memoryValue": "~18\u00A0MB",
       "throughputLabel": "SQLite WAL stress",
@@ -190,7 +190,7 @@
   "roadmap": {
     "eyebrow": "Roadmap",
     "title": "Release timeline",
-    "subtitle": "Stable v1.0.0 GA is live. Every release ships with automated security tests and tested SQL migrations.",
+    "subtitle": "Stable v1.1.0 is live. Every release ships with automated security tests, tested SQL migrations, and 3-minor security backport channels.",
     "viewMilestones": "Milestones on GitHub",
     "status": {
       "done": "Released · {{version}}",
@@ -239,9 +239,9 @@
         "title": "Stable v1.0.0 General Availability",
         "description": "Production-hardened 7-crate Rust workspace, 8 KEK-encrypted stores, 38k+ req/s SQLite WAL stress benchmarks, green CodeQL and security regression suite, Helm chart 1.0.0, and v1.0.0 SDKs."
       },
-      "v101": {
-        "title": "Authorized Apps & Live Branding",
-        "description": "Self-service Authorized Apps revocation in /profile, live Admin branding customization (logo, accent color, login copy), and incremental UX polish."
+      "v11": {
+        "title": "v1.1.0 — Windows Binary, 5.9x Hot-Path Perf & Focused IdP",
+        "description": "Native SLSA-attested Windows/Linux/macOS binaries with auto-port --dev mode, 5.9x throughput gain via SQLite WAL reader pool + discovery ETag cache, automated 3-minor security backports, and embedded MCP gateway spun out cleanly."
       },
       "v20": {
         "title": "Post-1.0 exploration",
@@ -304,15 +304,15 @@
   "ecosystem": {
     "eyebrow": "Works with your stack",
     "title": "Built-in presets for self-hosted apps, MCP & SDKs",
-    "subtitle": "9 one-click OIDC, ForwardAuth, and MCP Server templates in /admin/clients plus v1.0.0 SDKs for TypeScript, Python, and Rust.",
+    "subtitle": "9 one-click OIDC, ForwardAuth, and MCP Server templates in /admin/clients plus v1.1.0 SDKs for TypeScript, Python, and Rust.",
     "viewAll": "All SDKs, presets & modules"
   },
   "integrations": {
     "eyebrow": "Integrations & SDKs",
     "title": "Plug idwick into apps, APIs, MCP servers, and proxies",
-    "subtitle": "Use official v1.0.0 SDKs (with PAR, PAT, and MCP helpers), any standard OIDC/OAuth 2.1 client library, or built-in homelab presets.",
-    "sdkTitle": "Official SDKs (v1.0.0) & OIDC Discovery",
-    "presetsTitle": "One-click app presets (v1.0.0)",
+    "subtitle": "Use official v1.1.0 SDKs (with PAR, PAT, and MCP helpers), any standard OIDC/OAuth 2.1 client library, or built-in homelab presets.",
+    "sdkTitle": "Official SDKs (v1.1.0) & OIDC Discovery",
+    "presetsTitle": "One-click app presets (v1.1.0)",
     "presetsSubtitle": "9 templates in /admin/clients with exact redirect URIs, including MCP Server and RFC 8252 native schemes.",
     "filterLabel": "Filter presets by integration mode",
     "searchLabel": "Search presets",

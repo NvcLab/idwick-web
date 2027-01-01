@@ -11,6 +11,7 @@ export const LINKS = {
   releaseV08: 'https://github.com/NvcLab/idwick/releases/tag/v0.8.0',
   releaseV09: 'https://github.com/NvcLab/idwick/releases/tag/v0.9.0',
   releaseV10: 'https://github.com/NvcLab/idwick/releases/tag/v1.0.0',
+  releaseV11: 'https://github.com/NvcLab/idwick/releases/tag/v1.1.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -346,7 +347,7 @@ export type MilestoneKey =
   | 'v08'
   | 'v09'
   | 'v10'
-  | 'v101'
+  | 'v11'
   | 'v20';
 
 export const ROADMAP_MILESTONES: {
@@ -366,7 +367,7 @@ export const ROADMAP_MILESTONES: {
   { key: 'v08', version: 'v0.8', status: 'done', releaseTag: 'v0.8.0', releaseUrl: LINKS.releaseV08 },
   { key: 'v09', version: 'v0.9', status: 'done', releaseTag: 'v0.9.0', releaseUrl: LINKS.releaseV09 },
   { key: 'v10', version: 'v1.0', status: 'done', releaseTag: 'v1.0.0', releaseUrl: LINKS.releaseV10 },
-  { key: 'v101', version: 'v1.0.1', status: 'active' },
+  { key: 'v11', version: 'v1.1', status: 'done', releaseTag: 'v1.1.0', releaseUrl: LINKS.releaseV11 },
   { key: 'v20', version: 'v2.0+', status: 'future' },
 ];
 
@@ -378,7 +379,7 @@ export const CODE_SNIPPETS: Record<ConfigTabKey, { file: string; code: string }>
     code: `# Single-container zero-dependency mode (~15 MB RAM)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v1.0.0
+    image: ghcr.io/nvclab/idwick:v1.1.0
     restart: unless-stopped
     read_only: true
     environment:
@@ -427,7 +428,7 @@ webauthn:
     code: `# Isolated self-host stack (signed multi-arch GHCR image)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v1.0.0
+    image: ghcr.io/nvclab/idwick:v1.1.0
     restart: unless-stopped
     read_only: true
     environment:

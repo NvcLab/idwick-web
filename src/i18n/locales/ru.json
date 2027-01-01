@@ -30,7 +30,7 @@
     "quickCommandsLabel": "Команды быстрого старта"
   },
   "hero": {
-    "statusPill": "v1.0.0 · Stable GA · MPL-2.0",
+    "statusPill": "v1.1.0 · Stable · MPL-2.0",
     "title": "Self-hosted OIDC в ~18\u00A0МБ RAM.",
     "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 провайдер на Rust. Запускайте только OpenAPI-бэкенд, раздавайте встроенный React UI из того же бинарника или закрывайте сервисы в homelab через ForwardAuth.",
     "ctaStart": "Быстрый старт",
@@ -38,7 +38,7 @@
     "ctaGithub": "GitHub",
     "preview": {
       "header": "idwick-server · distroless",
-      "status": "v1.0.0 GA",
+      "status": "v1.1.0 Stable",
       "memoryLabel": "Фактический RSS",
       "memoryValue": "~18\u00A0МБ",
       "throughputLabel": "Нагрузка SQLite WAL",
@@ -190,7 +190,7 @@
   "roadmap": {
     "eyebrow": "Дорожная карта",
     "title": "История релизов и планы",
-    "subtitle": "Вышел стабильный релиз v1.0.0 GA. Каждый релиз включает автотесты безопасности и проверенные SQL-миграции.",
+    "subtitle": "Вышел стабильный релиз v1.1.0. Каждый релиз включает автотесты безопасности, проверенные SQL-миграции и авто-бэкпорт фиксов для 3 последних веток.",
     "viewMilestones": "Этапы на GitHub",
     "status": {
       "done": "Вышел · {{version}}",
@@ -239,9 +239,9 @@
         "title": "Стабильный релиз v1.0.0 (GA)",
         "description": "Промышленный 7-крейтовый Rust workspace, 8 хранилищ с KEK-шифрованием, 38k+ req/s в стресс-тесте SQLite WAL, зелёный CodeQL и регрессионный security-набор, Helm chart 1.0.0 и SDK v1.0.0."
       },
-      "v101": {
-        "title": "Авторизованные приложения и живой брендинг",
-        "description": "Отзыв доступа подключённых приложений в /profile, настройка брендинга в реальном времени из админки (логотип, акцентный цвет, тексты входа) и улучшения UX."
+      "v11": {
+        "title": "v1.1.0 — Windows-бинарник, ускорение 5.9x и сфокусированный IdP",
+        "description": "Нативные SLSA-бинарники под Windows/Linux/macOS с авто-портом в --dev, ускорение hot-path в 5.9x (SQLite WAL reader pool + кэш Discovery ETag), авто-бэкпорт security-фиксов и вынос встроенного MCP-шлюза."
       },
       "v20": {
         "title": "Планы после 1.0",
@@ -304,15 +304,15 @@
   "ecosystem": {
     "eyebrow": "Работает с вашим стеком",
     "title": "Готовые пресеты для self-hosted сервисов, MCP и SDK",
-    "subtitle": "9 пресетов OIDC, ForwardAuth и MCP Server в один клик в /admin/clients и SDK v1.0.0 для TypeScript, Python и Rust.",
+    "subtitle": "9 пресетов OIDC, ForwardAuth и MCP Server в один клик в /admin/clients и SDK v1.1.0 для TypeScript, Python и Rust.",
     "viewAll": "Все SDK, пресеты и модули"
   },
   "integrations": {
     "eyebrow": "Интеграции и SDK",
     "title": "Подключайте idwick к приложениям, API, MCP и прокси",
-    "subtitle": "Используйте официальные SDK v1.0.0 (с поддержкой PAR, PAT и MCP), любую стандартную OIDC/OAuth 2.1 библиотеку или встроенные пресеты для homelab.",
-    "sdkTitle": "Официальные SDK (v1.0.0) и OIDC Discovery",
-    "presetsTitle": "Пресеты приложений в один клик (v1.0.0)",
+    "subtitle": "Используйте официальные SDK v1.1.0 (с поддержкой PAR, PAT и MCP), любую стандартную OIDC/OAuth 2.1 библиотеку или встроенные пресеты для homelab.",
+    "sdkTitle": "Официальные SDK (v1.1.0) и OIDC Discovery",
+    "presetsTitle": "Пресеты приложений в один клик (v1.1.0)",
     "presetsSubtitle": "9 шаблонов в /admin/clients с точными redirect URI, включая MCP Server и нативные схемы RFC 8252.",
     "filterLabel": "Фильтр пресетов по режиму интеграции",
     "searchLabel": "Поиск по пресетам",
