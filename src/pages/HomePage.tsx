@@ -15,7 +15,7 @@ export function HomePage() {
       <section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
           <a
-            href={LINKS.releaseV08}
+            href={LINKS.releaseV09}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-md border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-300 transition-colors hover:border-amber-400/60"
@@ -141,7 +141,7 @@ export function HomePage() {
 
         <div
           translate="no"
-          className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4"
+          className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3"
         >
           {APP_PRESETS.map((preset) => (
             <div key={preset.id} className="flex items-center justify-between gap-2 bg-card px-4 py-3.5">

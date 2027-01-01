@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 type PresetModeFilter = 'all' | PresetApp['mode'];
 const SDK_KEYS: SdkKey[] = ['typescript', 'python', 'rust', 'oidc'];
-const PRESET_MODES: PresetApp['mode'][] = ['OIDC', 'ForwardAuth', 'Native RFC 8252'];
+const PRESET_MODES: PresetApp['mode'][] = ['OIDC', 'ForwardAuth', 'Native RFC 8252', 'MCP OAuth 2.1'];
 
 export function IntegrationsPage() {
   const { t } = useTranslation();

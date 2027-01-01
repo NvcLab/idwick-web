@@ -9,6 +9,7 @@ export const LINKS = {
   releaseV06: 'https://github.com/NvcLab/idwick/releases/tag/v0.6.0',
   releaseV07: 'https://github.com/NvcLab/idwick/releases/tag/v0.7.0',
   releaseV08: 'https://github.com/NvcLab/idwick/releases/tag/v0.8.0',
+  releaseV09: 'https://github.com/NvcLab/idwick/releases/tag/v0.9.0',
   issues: 'https://github.com/NvcLab/idwick/issues',
   milestones: 'https://github.com/NvcLab/idwick/milestones',
   discussions: 'https://github.com/NvcLab/idwick/discussions',
@@ -34,7 +35,7 @@ export type HeroCommandKey = 'sqlite' | 'docker' | 'cli' | 'sandbox';
 export const HERO_COMMANDS: { key: HeroCommandKey; label: string; command: string }[] = [
   { key: 'sqlite', label: 'SQLite', command: 'docker compose -f docker-compose.sqlite.yml up -d' },
   { key: 'docker', label: 'Postgres', command: 'docker compose pull && docker compose up -d' },
-  { key: 'cli', label: 'CLI', command: 'idwick keys generate-kek && idwick doctor' },
+  { key: 'cli', label: 'CLI', command: 'idwick init && idwick doctor' },
   { key: 'sandbox', label: 'Sandbox', command: 'idwick serve --dev' },
 ];
 
@@ -58,7 +59,7 @@ export const FEATURE_ORDER: FeatureKey[] = [
 export interface PresetApp {
   id: string;
   name: string;
-  mode: 'OIDC' | 'ForwardAuth' | 'Native RFC 8252';
+  mode: 'OIDC' | 'ForwardAuth' | 'Native RFC 8252' | 'MCP OAuth 2.1';
   redirectExample: string;
 }
 
@@ -110,6 +111,12 @@ export const APP_PRESETS: PresetApp[] = [
     name: 'Caddy / Nginx / Traefik',
     mode: 'ForwardAuth',
     redirectExample: 'GET /api/v1/auth/forward?mode=redirect',
+  },
+  {
+    id: 'mcp-server',
+    name: 'MCP Server',
+    mode: 'MCP OAuth 2.1',
+    redirectExample: 'https://mcp.example.com/.well-known/oauth-protected-resource',
   },
 ];
 
@@ -174,9 +181,9 @@ let claims = validator.verify_access_token(&token).await?;`,
     code: `GET /.well-known/openid-configuration HTTP/1.1
 Host: auth.example.com
 
-# Works with any standard OIDC 1.0 / OAuth 2.1 client:
+# Works with any standard OIDC 1.0 / OAuth 2.1 / MCP client:
 # NextAuth / Auth.js, Passport, Spring Security, Go oidc, Grafana, Forgejo
-# Mandatory PKCE S256 · EdDSA JWKS · RFC 7662 Introspection`,
+# Mandatory PKCE S256 · PAR (RFC 9126) · EdDSA JWKS · RFC 7662 Introspection`,
   },
 };
 
@@ -186,7 +193,10 @@ export interface ModuleItem {
 }
 
 export const MODULES: ModuleItem[] = [
-  { name: 'OIDC 1.0 + PKCE S256', category: 'Core' },
+  { name: 'OIDC 1.0 + OAuth 2.1 PAR', category: 'Core' },
+  { name: 'MCP OAuth 2.1 + Guarded DCR', category: 'Core' },
+  { name: 'Unified MCP Gateway', category: 'Proxy' },
+  { name: 'Personal Access Tokens (PAT)', category: 'Auth' },
   { name: 'Passkeys (WebAuthn)', category: 'Auth' },
   { name: 'Two-Factor (TOTP)', category: 'Auth' },
   { name: 'Magic Links', category: 'Auth' },
@@ -306,7 +316,7 @@ export const COMPARE_ROWS: CompareRow[] = [
   },
   {
     key: 'protocols',
-    idwick: 'OIDC 1.0, OAuth 2.1, Passkeys',
+    idwick: 'OIDC 1.0, OAuth 2.1 (PAR), MCP, Passkeys',
     keycloak: 'OIDC, SAML, LDAP, Kerberos',
     authentik: 'OIDC, SAML, LDAP, SCIM, Proxy',
     ory: 'OIDC, OAuth 2.0',
@@ -350,8 +360,8 @@ export const ROADMAP_MILESTONES: {
   { key: 'v06', version: 'v0.6', status: 'done', releaseTag: 'v0.6.0', releaseUrl: LINKS.releaseV06 },
   { key: 'v07', version: 'v0.7', status: 'done', releaseTag: 'v0.7.0', releaseUrl: LINKS.releaseV07 },
   { key: 'v08', version: 'v0.8', status: 'done', releaseTag: 'v0.8.0', releaseUrl: LINKS.releaseV08 },
-  { key: 'v09', version: 'v0.9', status: 'active' },
-  { key: 'v10', version: 'v1.0', status: 'planned' },
+  { key: 'v09', version: 'v0.9', status: 'done', releaseTag: 'v0.9.0', releaseUrl: LINKS.releaseV09 },
+  { key: 'v10', version: 'v1.0', status: 'active' },
   { key: 'v20', version: 'v2.0+', status: 'future' },
 ];
 
@@ -363,7 +373,7 @@ export const CODE_SNIPPETS: Record<ConfigTabKey, { file: string; code: string }>
     code: `# Single-container zero-dependency mode (~15 MB RAM)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.8.0
+    image: ghcr.io/nvclab/idwick:v0.9.0
     restart: unless-stopped
     read_only: true
     environment:
@@ -412,7 +422,7 @@ webauthn:
     code: `# Isolated self-host stack (signed multi-arch GHCR image)
 services:
   idwick:
-    image: ghcr.io/nvclab/idwick:v0.8.0
+    image: ghcr.io/nvclab/idwick:v0.9.0
     restart: unless-stopped
     read_only: true
     environment:
@@ -460,6 +470,7 @@ Host: auth.example.com
 {
   "issuer": "https://auth.example.com",
   "authorization_endpoint": "https://auth.example.com/oauth/authorize",
+  "pushed_authorization_request_endpoint": "https://auth.example.com/oauth/par",
   "token_endpoint": "https://auth.example.com/oauth/token",
   "userinfo_endpoint": "https://auth.example.com/oauth/userinfo",
   "revocation_endpoint": "https://auth.example.com/oauth/revoke",
@@ -471,11 +482,15 @@ Host: auth.example.com
   },
   cli: {
     file: 'idwick CLI',
-    code: `# Generate a 256-bit Key Encryption Key (AES-256-GCM)
-idwick keys generate-kek
+    code: `# Interactive setup wizard (generates KEK, .env, and config)
+idwick init
 
 # Verify PostgreSQL/SQLite, Valkey, KEK, and GeoIP settings
 idwick doctor
+
+# Manage OIDC clients & inspect JWT/PAT tokens from CLI
+idwick client list
+idwick token inspect <token>
 
 # Rotate JWKS signing keys or KEK encryption without downtime
 idwick keys rotate

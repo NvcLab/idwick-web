@@ -30,10 +30,10 @@
     "quickCommandsLabel": "Команды быстрого старта"
   },
   "hero": {
-    "statusPill": "v0.8.0 · MPL-2.0 · До v1.0",
+    "statusPill": "v0.9.0 · MPL-2.0 · До v1.0",
     "title": "Self-hosted OIDC в ~18\u00A0МБ RAM.",
     "subtitle": "— это OpenID Connect 1.0 и OAuth 2.1 провайдер на Rust. Запускайте только OpenAPI-бэкенд, раздавайте встроенный React UI из того же бинарника или закрывайте сервисы в homelab через ForwardAuth.",
-    "wipNotice": "В v0.8.0 вышли однофайловый режим SQLite WAL в одном контейнере, 8 пресетов OIDC и ForwardAuth в админке (Grafana, Forgejo, Nextcloud, OpenCloud, Immich, Outline, Portainer) с RFC 8252 native redirect URI, zero-downtime keys rotate-kek, декларативный config export/import и опциональный офлайн MaxMind .mmdb GeoIP. Далее v0.9 (PAR, PAT и MCP Auth). API может меняться до v1.0.",
+    "wipNotice": "В v0.9.0 вышли OAuth 2.1 PAR (RFC 9126) и RFC 8414 discovery, личные токены доступа (PAT, idw_pat_...), MCP OAuth 2.1 (RFC 8707/9728) с защищённым DCR, опциональный Unified MCP Gateway с AES-256-GCM хранилищем и tool-level RBAC, 9 пресетов в админке (включая mcp-server), CLI idwick init/client/token и SDK v0.9. Далее v1.0.",
     "ctaStart": "Быстрый старт",
     "ctaDemo": "Живое демо",
     "ctaGithub": "GitHub",
@@ -45,7 +45,7 @@
       "signingLabel": "Подпись токенов",
       "signingValue": "Ed25519 (EdDSA)",
       "flowLabel": "Auth Code Flow",
-      "flowValue": "PKCE S256 + GETDEL",
+      "flowValue": "PKCE S256 · PAR · GETDEL",
       "storageLabel": "Хранилище",
       "storageValue": "PostgreSQL 16+ · Valkey 9",
       "uiLabel": "Встроенный UI",
@@ -58,8 +58,8 @@
     "subtitle": "Один Rust-бинарник для OIDC-входа, сессий, 2FA и авторизации за обратным прокси.",
     "items": {
       "stack": {
-        "title": "Работает с вашим прокси и софтом.",
-        "description": "Подключайте Grafana, Forgejo, Immich или свои бэкенды через OIDC 1.0 и ForwardAuth в Caddy, Nginx и Traefik."
+        "title": "Работает с прокси, приложениями и MCP.",
+        "description": "Подключайте Grafana, Forgejo, Immich, MCP-серверы или свои бэкенды через OIDC 1.0, OAuth 2.1 PAR и ForwardAuth в Caddy, Nginx и Traefik."
       },
       "api": {
         "title": "Сначала API, UI по желанию.",
@@ -70,8 +70,8 @@
         "description": "Google, GitHub, Discord, Apple, свой OIDC, Telegram Mini App/OTP и WebAuthn Passkeys. Без автослияния по email."
       },
       "credentials": {
-        "title": "Почта, пароли и 2FA из коробки.",
-        "description": "Magic Links, Email OTP, опциональные пароли Argon2id с проверкой HIBP, TOTP, WebAuthn 2FA и резервные коды."
+        "title": "Почта, пароли, PAT и 2FA из коробки.",
+        "description": "Magic Links, Email OTP, личные API-токены (PAT), опциональные пароли Argon2id с проверкой HIBP, TOTP, WebAuthn 2FA и резервные коды."
       },
       "security": {
         "title": "Защита от ботов и строгий OIDC.",
@@ -230,8 +230,8 @@
         "description": "Готовые OIDC-пресеты для Grafana, Forgejo, Nextcloud, Immich, Outline и Portainer; однофайловый режим SQLite WAL без внешних БД; ротация KEK через CLI; офлайн MaxMind GeoIP."
       },
       "v09": {
-        "title": "OAuth 2.1, PAT и MCP Auth",
-        "description": "Pushed Authorization Requests (PAR, RFC 9126), личные API-ключи (PAT) в /profile и MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591)."
+        "title": "OAuth 2.1 PAR, PAT, MCP Auth и Unified MCP Gateway",
+        "description": "Pushed Authorization Requests (RFC 9126), личные API-ключи (PAT, idw_pat_...) в /profile, MCP OAuth 2.1 (RFC 8707/9728) с защищённым DCR, опциональный Unified MCP Gateway с AES-256-GCM vault и tool-level RBAC, CLI idwick init/client и SDK v0.9."
       },
       "v10": {
         "title": "Стабильный релиз",
@@ -297,20 +297,20 @@
   },
   "ecosystem": {
     "eyebrow": "Работает с вашим стеком",
-    "title": "Готовые пресеты для self-hosted сервисов и SDK",
-    "subtitle": "Пресеты OIDC и ForwardAuth в один клик в /admin/clients и тонкие SDK для TypeScript, Python и Rust.",
+    "title": "Готовые пресеты для self-hosted сервисов, MCP и SDK",
+    "subtitle": "9 пресетов OIDC, ForwardAuth и MCP Server в один клик в /admin/clients и SDK v0.9 для TypeScript, Python и Rust.",
     "viewAll": "Все SDK, пресеты и модули"
   },
   "integrations": {
     "eyebrow": "Интеграции и SDK",
-    "title": "Подключайте idwick к приложениям, API и прокси",
-    "subtitle": "Используйте официальные тонкие SDK, любую стандартную OIDC 1.0 библиотеку или встроенные пресеты для homelab.",
-    "sdkTitle": "Официальные SDK и OIDC Discovery",
-    "presetsTitle": "Пресеты приложений в один клик (v0.8.0)",
-    "presetsSubtitle": "Генерируются из /admin/clients с точными redirect URI, включая нативные схемы RFC 8252.",
+    "title": "Подключайте idwick к приложениям, API, MCP и прокси",
+    "subtitle": "Используйте официальные SDK v0.9 (с поддержкой PAR, PAT и MCP), любую стандартную OIDC/OAuth 2.1 библиотеку или встроенные пресеты для homelab.",
+    "sdkTitle": "Официальные SDK (v0.9.0) и OIDC Discovery",
+    "presetsTitle": "Пресеты приложений в один клик (v0.9.0)",
+    "presetsSubtitle": "9 шаблонов в /admin/clients с точными redirect URI, включая MCP Server и нативные схемы RFC 8252.",
     "filterLabel": "Фильтр пресетов по режиму интеграции",
     "searchLabel": "Поиск по пресетам",
-    "searchPlaceholder": "Поиск Grafana, Immich, Caddy...",
+    "searchPlaceholder": "Поиск Grafana, Immich, MCP, Caddy...",
     "emptyTitle": "Пресеты не найдены",
     "emptyDescription": "Сбросьте фильтр или поисковый запрос, чтобы увидеть все пресеты."
   },
@@ -332,7 +332,7 @@
     "chooseItems": [
       "Нужен OIDC 1.0 / OAuth 2.1 провайдер в ~15–18 МБ RAM для компактного VPS или homelab.",
       "Нужен и headless OpenAPI 3.1 API, и опциональный встроенный UI в одном бинарнике.",
-      "Важны Passkeys, Telegram Mini App/OTP и встроенный ForwardAuth для Caddy/Nginx без тяжёлой JVM или Python."
+      "Важны Passkeys, PAT-токены, MCP OAuth 2.1 / Unified MCP Gateway, Telegram и встроенный ForwardAuth для Caddy/Nginx без тяжёлой JVM или Python."
     ],
     "otherTitle": "Когда лучше выбрать другой IdP",
     "otherItems": [

@@ -30,10 +30,10 @@
     "quickCommandsLabel": "Quick start commands"
   },
   "hero": {
-    "statusPill": "v0.8.0 · MPL-2.0 · Pre-1.0 WIP",
+    "statusPill": "v0.9.0 · MPL-2.0 · Pre-1.0 WIP",
     "title": "Self-hosted OIDC in ~18\u00A0MB of RAM.",
     "subtitle": "is an OpenID Connect 1.0 and OAuth 2.1 provider written in Rust. Run a headless OpenAPI backend, serve the built-in React UI from the same binary, or protect homelab apps via ForwardAuth.",
-    "wipNotice": "v0.8.0 ships single-file SQLite WAL & zero-dependency single-container mode, one-click Admin OIDC & ForwardAuth presets (Grafana, Forgejo, Nextcloud, OpenCloud, Immich, Outline, Portainer) with RFC 8252 native redirect URIs, zero-downtime keys rotate-kek, declarative config export/import, and optional offline MaxMind .mmdb GeoIP. v0.9 (PAR, PATs & MCP Auth) is next.",
+    "wipNotice": "v0.9.0 ships OAuth 2.1 PAR (RFC 9126) & RFC 8414 discovery, scoped Personal Access Tokens (idw_pat_...), MCP OAuth 2.1 (RFC 8707/9728) + guarded DCR, optional Unified MCP Gateway with AES-256-GCM credential vault & tool-level RBAC, 9 Admin presets (including mcp-server), idwick init/client/token CLI, and v0.9 SDKs. v1.0 is next.",
     "ctaStart": "Quick start",
     "ctaDemo": "Live demo",
     "ctaGithub": "GitHub",
@@ -45,7 +45,7 @@
       "signingLabel": "Default signing",
       "signingValue": "Ed25519 (EdDSA)",
       "flowLabel": "Auth code flow",
-      "flowValue": "PKCE S256 + GETDEL",
+      "flowValue": "PKCE S256 · PAR · GETDEL",
       "storageLabel": "Storage",
       "storageValue": "PostgreSQL 16+ · Valkey 9",
       "uiLabel": "Built-in UI",
@@ -58,8 +58,8 @@
     "subtitle": "One Rust binary for OIDC login, sessions, 2FA, and reverse-proxy authentication.",
     "items": {
       "stack": {
-        "title": "Works with your proxy and apps.",
-        "description": "Connect Grafana, Forgejo, Immich, or custom backends via OIDC 1.0 or Caddy/Nginx/Traefik ForwardAuth."
+        "title": "Works with your proxy, apps, and MCP.",
+        "description": "Connect Grafana, Forgejo, Immich, MCP servers, or custom backends via OIDC 1.0, OAuth 2.1 PAR, or Caddy/Nginx/Traefik ForwardAuth."
       },
       "api": {
         "title": "API first, optional UI.",
@@ -70,8 +70,8 @@
         "description": "Google, GitHub, Discord, Apple, custom OIDC, Telegram Mini App/OTP, and WebAuthn Passkeys. No silent email merging."
       },
       "credentials": {
-        "title": "Built-in credentials and 2FA.",
-        "description": "Magic Links, Email OTP, optional Argon2id passwords with HIBP breach checks, TOTP, WebAuthn 2FA, and backup codes."
+        "title": "Built-in credentials, PATs, and 2FA.",
+        "description": "Magic Links, Email OTP, scoped Personal Access Tokens (PATs), optional Argon2id passwords with HIBP checks, TOTP, WebAuthn 2FA, and backup codes."
       },
       "security": {
         "title": "Anti-abuse and strict OIDC.",
@@ -230,8 +230,8 @@
         "description": "One-click OIDC presets for Grafana, Forgejo, Nextcloud, Immich, Outline, and Portainer; single-file SQLite WAL mode with no external DB; keys rotate-kek CLI; offline MaxMind GeoIP."
       },
       "v09": {
-        "title": "OAuth 2.1, PATs, and MCP auth",
-        "description": "Pushed Authorization Requests (PAR, RFC 9126), user Personal Access Tokens in /profile, and MCP OAuth 2.1 + Dynamic Client Registration (RFC 7591)."
+        "title": "OAuth 2.1 PAR, PATs, MCP Auth & Unified MCP Gateway",
+        "description": "Pushed Authorization Requests (RFC 9126), scoped Personal Access Tokens (idw_pat_...) in /profile, MCP OAuth 2.1 (RFC 8707/9728) + guarded DCR, optional Unified MCP Gateway with AES-256-GCM vault & tool-level RBAC, idwick init/client CLI, and v0.9 SDKs."
       },
       "v10": {
         "title": "Stable release",
@@ -297,20 +297,20 @@
   },
   "ecosystem": {
     "eyebrow": "Works with your stack",
-    "title": "Built-in presets for self-hosted apps & SDKs",
-    "subtitle": "One-click OIDC and ForwardAuth templates in /admin/clients plus thin SDKs for TypeScript, Python, and Rust.",
+    "title": "Built-in presets for self-hosted apps, MCP & SDKs",
+    "subtitle": "9 one-click OIDC, ForwardAuth, and MCP Server templates in /admin/clients plus v0.9 SDKs for TypeScript, Python, and Rust.",
     "viewAll": "All SDKs, presets & modules"
   },
   "integrations": {
     "eyebrow": "Integrations & SDKs",
-    "title": "Plug idwick into apps, APIs, and proxies",
-    "subtitle": "Use official thin SDKs, any standard OIDC 1.0 client library, or built-in homelab presets.",
-    "sdkTitle": "Official SDKs & OIDC Discovery",
-    "presetsTitle": "One-click app presets (v0.8.0)",
-    "presetsSubtitle": "Generated from /admin/clients with exact redirect URIs, including RFC 8252 native schemes.",
+    "title": "Plug idwick into apps, APIs, MCP servers, and proxies",
+    "subtitle": "Use official v0.9 SDKs (with PAR, PAT, and MCP helpers), any standard OIDC/OAuth 2.1 client library, or built-in homelab presets.",
+    "sdkTitle": "Official SDKs (v0.9.0) & OIDC Discovery",
+    "presetsTitle": "One-click app presets (v0.9.0)",
+    "presetsSubtitle": "9 templates in /admin/clients with exact redirect URIs, including MCP Server and RFC 8252 native schemes.",
     "filterLabel": "Filter presets by integration mode",
     "searchLabel": "Search presets",
-    "searchPlaceholder": "Search Grafana, Immich, Caddy...",
+    "searchPlaceholder": "Search Grafana, Immich, MCP, Caddy...",
     "emptyTitle": "No matching presets",
     "emptyDescription": "Reset the filter or search query to see all built-in presets."
   },
@@ -332,7 +332,7 @@
     "chooseItems": [
       "You want an OIDC 1.0 / OAuth 2.1 provider that fits in ~15–18 MB RAM on a small VPS or homelab.",
       "You need both headless OpenAPI 3.1 APIs and an optional built-in UI from one binary.",
-      "You need first-class Passkeys, Telegram Mini App/OTP auth, and Caddy/Nginx ForwardAuth without heavy JVM or Python stacks."
+      "You need first-class Passkeys, scoped PATs, MCP OAuth 2.1 / Unified MCP Gateway, Telegram auth, and Caddy/Nginx ForwardAuth without heavy JVM or Python stacks."
     ],
     "otherTitle": "When another IdP fits better",
     "otherItems": [

@@ -58,6 +58,9 @@ describe('idwick-web product site', () => {
     expect(screen.getByText('@idwick/sdk')).toBeInTheDocument();
     expect(screen.getByText('idwick[fastapi]')).toBeInTheDocument();
 
+    await user.click(screen.getByRole('button', { name: 'MCP OAuth 2.1' }));
+    expect(screen.getByText('MCP Server')).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: 'Native RFC 8252' }));
     expect(screen.getByText('Immich')).toBeInTheDocument();
 
@@ -94,7 +97,7 @@ describe('idwick-web product site', () => {
 
   it('renders /roadmap and 404 for unknown routes', () => {
     const { unmount } = renderRoute('/roadmap');
-    expect(screen.getByText('v0.8')).toBeInTheDocument();
+    expect(screen.getByText('v0.9')).toBeInTheDocument();
     unmount();
 
     renderRoute('/unknown-path');

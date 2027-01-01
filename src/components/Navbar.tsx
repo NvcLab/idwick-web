@@ -54,7 +54,7 @@ export function Navbar() {
               idwick
             </span>
             <span className="hidden rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-amber-300 tabular-nums sm:inline-flex">
-              v0.8.0
+              v0.9.0
             </span>
           </Link>
 
